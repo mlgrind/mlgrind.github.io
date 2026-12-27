@@ -610,6 +610,7 @@ Run with: `python3 test_script.py`
 - **Layout changes**: `src/components/Layout/`
 - **Problem page layout**: `src/pages/ProblemPage.tsx` (uses react-split for panes)
 - **Editor settings**: `src/components/CodeEditor/CodeEditor.tsx`
+- **Vim keys**: `src/lib/vim.ts` (monaco-vim, loaded only when the toggle under the editor is on; stored as `ml-grind-vim-mode`)
 - **Styling**: Tailwind classes, theme colors in `tailwind.config.js`
 
 ### Markdown Rendering

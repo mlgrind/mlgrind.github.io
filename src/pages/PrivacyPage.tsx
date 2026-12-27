@@ -44,7 +44,7 @@ export default function PrivacyPage() {
               <li><strong>Saved code:</strong> your code for each problem, in each track</li>
               <li><strong>Scratchpad code:</strong> code you've written in the Python scratchpad</li>
               <li><strong>Flash card progress:</strong> which cards you've reviewed and when each is next due (synced to your account too when you are signed in)</li>
-              <li><strong>Preferences:</strong> light or dark theme, your preferred track, which sidebar groups are open, and whether analytics is turned off</li>
+              <li><strong>Preferences:</strong> light or dark theme, your preferred track, whether Vim keys are on, which sidebar groups are open, and whether analytics is turned off</li>
               <li><strong>Analytics markers:</strong> your last visit date and whether you've run or passed a first exercise, used to count returning visits and first runs</li>
             </ul>
             <p className="text-gray-600 dark:text-dark-200 mb-4">

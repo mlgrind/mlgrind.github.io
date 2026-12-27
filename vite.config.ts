@@ -10,10 +10,15 @@ export default defineConfig({
       // Monaco vendors DOMPurify separately; use the audited dependency for it
       // as well as ordinary package imports.
       { find: /^\.\/dompurify\/dompurify\.js$/, replacement: fileURLToPath(new URL('./node_modules/dompurify/dist/purify.es.mjs', import.meta.url)) },
+      // monaco-vim's "browser" entry is a UMD bundle; use its ES module. It
+      // imports Monaco by the pre-0.56 deep paths, which the package's exports
+      // map no longer resolves, so point those at the instance the app uses.
+      { find: /^monaco-vim$/, replacement: fileURLToPath(new URL('./node_modules/monaco-vim/dist/index.mjs', import.meta.url)) },
+      { find: /^monaco-editor\/esm\/vs\/(.*)$/, replacement: 'monaco-editor/$1' },
     ],
   },
   optimizeDeps: {
-    exclude: ['pyodide']
+    exclude: ['pyodide', 'monaco-vim']
   },
   build: {
     rollupOptions: {

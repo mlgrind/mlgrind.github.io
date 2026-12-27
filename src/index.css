@@ -247,3 +247,8 @@ code {
 .card-stagger:nth-child(12) { animation-delay: 0.60s; }
 .card-stagger:nth-child(13) { animation-delay: 0.65s; }
 .card-stagger:nth-child(14) { animation-delay: 0.70s; }
+
+/* Vim status line under the code editor (built by monaco-vim) */
+.vim-status > span:first-child { margin-right: 0.75rem; }
+.vim-status .vim-notification { margin-left: 0.75rem; }
+.vim-status input { outline: none; background: transparent; color: inherit; }
