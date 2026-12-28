@@ -5032,8 +5032,14 @@ def create_arrays() -> dict:
             'linspace': 5 evenly spaced values from 0 to 1 inclusive
             'eye':      (4, 4) identity matrix
     """
-    # Your code here
-    pass
+    # Replace each None with a call to one torch constructor
+    return {
+        'zeros': None,
+        'ones': None,
+        'arange': None,
+        'linspace': None,
+        'eye': None,
+    }
 `,solution:`import torch
 
 def create_arrays() -> dict:
@@ -12866,8 +12872,14 @@ def create_arrays() -> dict:
             'linspace': 5 evenly spaced values from 0 to 1 inclusive
             'eye':      (4, 4) identity matrix
     """
-    # Your code here
-    pass
+    # Replace each None with a call to one NumPy constructor
+    return {
+        'zeros': None,
+        'ones': None,
+        'arange': None,
+        'linspace': None,
+        'eye': None,
+    }
 `,testCases:[{id:`1`,description:`Zeros shape correct`,input:`create_arrays()["zeros"].shape`,expected:`(3, 4)`,hidden:!1},{id:`2`,description:`Linspace length correct`,input:`len(create_arrays()["linspace"])`,expected:`5`,hidden:!1},{id:`3`,description:`Eye is identity`,input:`bool(np.allclose(create_arrays()["eye"], np.eye(4)))`,expected:`True`,hidden:!0},{id:`4`,description:`Ones shape and values`,input:`bool(np.allclose(create_arrays()["ones"], np.ones((2, 3))))`,expected:`True`,hidden:!0},{id:`5`,description:`Arange values correct`,input:`create_arrays()["arange"].tolist()`,expected:`[0, 1, 2, 3, 4, 5, 6, 7, 8, 9]`,hidden:!0},{id:`6`,description:`Linspace endpoints correct`,input:`bool(create_arrays()["linspace"][0] == 0.0 and create_arrays()["linspace"][-1] == 1.0)`,expected:`True`,hidden:!0},{id:`7`,description:`Zeros values are all zero`,input:`bool(np.allclose(create_arrays()["zeros"], 0))`,expected:`True`,hidden:!0},{id:`8`,description:`Eye shape correct`,input:`create_arrays()["eye"].shape`,expected:`(4, 4)`,hidden:!0},{id:`9`,description:`Linspace values are evenly spaced`,input:`create_arrays()["linspace"].tolist()`,expected:`[0.0, 0.25, 0.5, 0.75, 1.0]`,hidden:!0}],hints:[`Each key maps to exactly one NumPy constructor. Ask yourself: does it need a shape, or a range of values?`,`Shape-based: np.zeros, np.ones, np.eye. Range-based: np.arange (by step) and np.linspace (by count).`,`np.zeros((3, 4)) takes the shape as a tuple; np.arange(10) gives 0..9; np.linspace(0, 1, 5) includes both 0 and 1.`,`Pitfall: np.zeros(3, 4) raises a TypeError because the second argument is the dtype. Also, np.arange excludes its stop value while np.linspace includes it.`],solution:`import numpy as np
 
 def create_arrays() -> dict:
