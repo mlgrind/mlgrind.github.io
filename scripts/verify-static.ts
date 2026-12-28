@@ -17,6 +17,14 @@ for (const route of staticRoutes) {
     sitemap.includes(`<loc>https://mlgrind.dev${route}</loc>`),
     `Missing sitemap entry: ${route}`,
   );
+  if (route !== "/") {
+    const slash = readFileSync(`dist${route}/index.html`, "utf8");
+    assert(
+      slash.includes(`href="https://mlgrind.dev${route}"`) &&
+        slash.includes("history.replaceState"),
+      `Bad trailing-slash copy: ${route}`,
+    );
+  }
   assert(html.includes("<h1"), `Missing static text: ${route}`);
   assert(html.includes("og-card.png"), `Missing social card: ${route}`);
   assert(

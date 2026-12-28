@@ -74,6 +74,20 @@ for (const path of staticRoutes) {
     path === "/" ? resolve("dist", "index.html") : resolve("dist", `${path.slice(1)}.html`);
   mkdirSync(dirname(file), { recursive: true });
   writeFileSync(file, html);
+  if (path !== "/") {
+    // "/section/cnn/" needs its own <path>/index.html or GitHub Pages returns 404.
+    // With both files present, "/section/cnn" is still served from cnn.html. Same
+    // page and canonical; the script drops the slash before analytics reads the URL.
+    const dir = resolve("dist", path.slice(1));
+    mkdirSync(dir, { recursive: true });
+    writeFileSync(
+      resolve(dir, "index.html"),
+      html.replace(
+        "<head>",
+        `<head>\n<script>history.replaceState(null,"",location.pathname.replace(/\\/+$/,"")+location.search+location.hash)</script>`,
+      ),
+    );
+  }
 }
 writeFileSync(
   "dist/sitemap.xml",
