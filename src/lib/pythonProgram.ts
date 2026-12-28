@@ -22,6 +22,7 @@ export function testProgram(
 ): string {
   return `
 import ast as _ast, json as _json, math as _math, random as _random
+import functools as _functools, types as _types
 import numpy as _np
 
 def _plain(value):
@@ -52,6 +53,60 @@ def _equal(actual, expected):
         return len(actual) == len(expected) and all(_equal(a, b) for a, b in zip(actual, expected))
     return type(actual) is type(expected) and actual == expected
 
+# Plain-language hints for the mistakes beginners make most. They only add a
+# line above the raw result; they never affect whether a test passes.
+def _kind(value):
+    if hasattr(value, 'detach'):
+        return 'a tensor'
+    names = {'ndarray': 'a NumPy array', 'tuple': 'a tuple', 'list': 'a list', 'str': 'a string'}
+    if isinstance(value, (bool, int, float, _np.generic)):
+        return 'a single number'
+    return names.get(type(value).__name__)
+
+def _load_hint(error):
+    message = str(error)
+    if isinstance(error, SyntaxError):
+        if 'illegal target for annotation' in message:
+            return f"Line {error.lineno}: a line like 'name': value only works inside curly braces. To return named values, write return {{'name': value, ...}}."
+        if 'expected an indented block' in message:
+            return 'The function has no code yet. Write something under it, or put pass there for now.'
+        return f'Python could not read your code, so no tests ran. Check line {error.lineno} and the line above it.'
+    return 'Your code stopped with an error before any test could run.'
+
+def _test_hint(error, tree, calls, fn_name):
+    hint = _specific_hint(error, tree, calls, fn_name)
+    if hint is None and "'NoneType'" in str(error):
+        return 'Something here was None. A common cause is a function or method with no return statement.'
+    return hint
+
+def _specific_hint(error, tree, calls, fn_name):
+    for name, value in calls:
+        if value is None:
+            return f'{name}() returned nothing. Does it end with a return statement?'
+    if isinstance(error, (NameError, KeyError)) and fn_name in (getattr(error, 'name', None), *error.args):
+        return f'The tests call {fn_name}(). Keep that function name in your code.'
+    if 'as a data type' in str(error) and isinstance(error, TypeError):
+        return 'NumPy read the second number as a dtype. Pass the shape as one tuple, such as np.zeros((3, 4)).'
+    if not calls or tree is None:
+        return None
+    name, value = calls[-1]
+    keys = [n.slice.value for n in _ast.walk(tree) if isinstance(n, _ast.Subscript) and isinstance(n.slice, _ast.Constant) and isinstance(n.slice.value, str)]
+    if not keys:
+        return None
+    if isinstance(value, dict):
+        if isinstance(error, KeyError) and error.args and error.args[0] in keys and error.args[0] not in value:
+            have = ', '.join(repr(k) for k in list(value)[:8]) or 'none yet'
+            return f'The dictionary from {name}() has no {error.args[0]!r} key. Its keys: {have}.'
+        for key in keys:
+            # Some answers are legitimately None, so only when the test crashed on it.
+            if error is not None and key in value and value[key] is None:
+                return f'{key!r} is still None in the dictionary from {name}(). Replace it with your value.'
+        return None
+    kind = _kind(value)
+    if error is not None and kind:
+        return f'{name}() should return a dictionary with named keys such as {keys[0]!r}, but it returned {kind}.'
+    return None
+
 def _run_submission(payload):
     torch = None
     if payload['language'] == 'pytorch':
@@ -71,18 +126,38 @@ def _run_submission(payload):
     try:
         exec(compile(payload['code'], '<solution>', 'exec'), ns)
     except Exception as error:
-        return [{**test, 'passed': False, 'actual': f'{type(error).__name__}: {error}'} for test in payload['tests']]
+        hint = _load_hint(error)
+        return [{**test, 'passed': False, 'actual': f'{type(error).__name__}: {error}', 'hint': hint} for test in payload['tests']]
+    # Tests call the submission's functions through wrappers that note what each
+    # returned, for the hints. The submission itself still calls the originals.
+    calls = []
+    def watch(name, fn):
+        @_functools.wraps(fn)
+        def call(*args, **kwargs):
+            value = fn(*args, **kwargs)
+            calls.append((name, value))
+            return value
+        return call
+    watched = {k: watch(k, v) for k, v in ns.items() if isinstance(v, _types.FunctionType) and v.__code__.co_filename == '<solution>'}
+    def hint_for(error, tree):
+        try:
+            return _test_hint(error, tree, calls, payload['functionName'])
+        except Exception:
+            return None
     for test in payload['tests']:
         seed()
+        calls.clear()
+        tree = None
+        test_ns = {**ns, **watched}
         try:
             expression = test['input'].strip()
             tree = _ast.parse(expression, mode='eval').body
             # Lists, tuples and numeric literals describe function arguments;
             # calls, indexing, comparisons and lambdas are complete expressions.
             arguments = isinstance(tree, (_ast.List, _ast.Tuple, _ast.Constant)) or (isinstance(tree, _ast.UnaryOp) and isinstance(tree.op, (_ast.UAdd, _ast.USub)))
-            value = eval(compile(expression, '<test>', 'eval'), ns)
+            value = eval(compile(expression, '<test>', 'eval'), test_ns)
             if arguments:
-                fn = ns[payload['functionName']]
+                fn = test_ns[payload['functionName']]
                 if isinstance(value, tuple):
                     actual = fn(*[as_array(v) if isinstance(v, list) else v for v in value])
                 elif isinstance(value, list):
@@ -97,9 +172,9 @@ def _run_submission(payload):
                 passed = _equal(actual, expected)
             except (ValueError, SyntaxError):
                 passed = str(actual).strip() == test['expected'].strip()
-            results.append({**test, 'passed': bool(passed), 'actual': str(actual)})
+            results.append({**test, 'passed': bool(passed), 'actual': str(actual), 'hint': None if passed else hint_for(None, tree)})
         except Exception as error:
-            results.append({**test, 'passed': False, 'actual': f'{type(error).__name__}: {error}'})
+            results.append({**test, 'passed': False, 'actual': f'{type(error).__name__}: {error}', 'hint': hint_for(error, tree)})
     return results
 
 _json.dumps(_run_submission(_json.loads(${JSON.stringify(JSON.stringify({ code, tests, functionName, language, seed: TEST_SEED }))})))

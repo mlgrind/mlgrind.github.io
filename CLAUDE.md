@@ -667,6 +667,7 @@ The left panel uses the `.problem-panel` CSS class (defined in `src/index.css`) 
 ### Fixing Python Execution Issues
 
 - Test evaluation (expression vs argument tests, comparison, tensor conversion, seeding): `src/lib/pythonProgram.ts`
+- Plain-language hints on failed tests (`hint` on `TestResult`): `_load_hint` / `_test_hint` in `src/lib/pythonProgram.ts`, checked against every reference solution in `testHints.test.ts`
 - Worker protocol, Pyodide loading, lazy torch shim install: `public/python-worker.js`
 - Timeout, Stop, restart: `src/hooks/usePyodide.ts`
 - torch API gaps or wrong gradients: `public/py/torch_shim.py`, then `scripts/test_torch_shim.py`

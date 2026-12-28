@@ -139,6 +139,8 @@ export default function Console({
   const passedCount = testResults?.filter(r => r.passed).length ?? 0;
   const totalCount = testResults?.length ?? 0;
   const visibleResults = testResults?.filter(r => !r.hidden) ?? [];
+  // Once the visible tests pass, explain a recognised mistake in the hidden ones.
+  const hiddenHint = visibleResults.every(r => r.passed) ? testResults?.find(r => r.hidden && r.hint)?.hint : undefined;
 
   return (
     <div className="bg-white dark:bg-dark-800 border border-gray-200 dark:border-dark-500 rounded-lg h-full flex flex-col">
@@ -257,6 +259,7 @@ export default function Console({
 
                 {!result.passed && (
                   <div className="ml-7 space-y-1 text-sm">
+                    {result.hint && <p className="text-gray-900 dark:text-dark-100">{result.hint}</p>}
                     <div>
                       <span className="text-gray-500 dark:text-dark-300">Expected: </span>
                       <span className="text-green-600 dark:text-green-400 font-mono">{result.expected}</span>
@@ -281,6 +284,7 @@ export default function Console({
                     ({testResults.filter(r => r.hidden && !r.passed).length} failed)
                   </span>
                 )}
+                {hiddenHint && <p className="mt-1 not-italic text-gray-900 dark:text-dark-100">{hiddenHint}</p>}
               </div>
             )}
           </div>

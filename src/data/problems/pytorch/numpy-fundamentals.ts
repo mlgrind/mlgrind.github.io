@@ -22,8 +22,14 @@ def create_arrays() -> dict:
             'linspace': 5 evenly spaced values from 0 to 1 inclusive
             'eye':      (4, 4) identity matrix
     """
-    # Your code here
-    pass
+    # Replace each None with a call to one torch constructor
+    return {
+        'zeros': None,
+        'ones': None,
+        'arange': None,
+        'linspace': None,
+        'eye': None,
+    }
 `,
     solution: `import torch
 

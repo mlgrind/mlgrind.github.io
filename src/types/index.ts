@@ -23,6 +23,8 @@ export interface TestResult {
   expected: string;
   actual: string;
   hidden: boolean;
+  /** Plain-language explanation of a common mistake, when one is recognised. */
+  hint?: string | null;
 }
 
 export type Language = 'numpy' | 'pytorch';
