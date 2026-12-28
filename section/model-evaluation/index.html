@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+  <head>
+<script>history.replaceState(null,"",location.pathname.replace(/\/+$/,"")+location.search+location.hash)</script>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+    <!-- Primary Meta Tags -->
+    
+    
+    
+    <meta name="keywords" content="machine learning, ML, deep learning, neural networks, Python, NumPy, transformers, CNN, PyTorch, coding practice, interview prep, AI, artificial intelligence, learn ML, ML tutorials" />
+    <meta name="author" content="Siddharth Choudhary" />
+    <meta name="robots" content="index, follow" />
+    
+
+    <!-- Copyright -->
+    <meta name="copyright" content="Copyright 2024-2026 Siddharth Choudhary. All rights reserved." />
+    <meta name="rights" content="Educational content may not be reproduced without permission." />
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website" />
+    
+    
+    
+    
+    <meta property="og:site_name" content="ML Grind" />
+
+    <!-- Twitter -->
+    
+    
+    
+    
+    
+
+    <!-- Structured Data - Course/Learning Platform -->
+    
+    
+
+    <!-- Google Analytics (gtag.js) -->
+    <script>
+      (function() {
+        try {
+          if (navigator.doNotTrack === '1' || localStorage.getItem('mlgrind-analytics-disabled') === 'true') return;
+        } catch (_) { return; }
+        if (location.hostname === 'localhost' || location.hostname === '127.0.0.1') return;
+        window.dataLayer = window.dataLayer || [];
+        window.gtag = function(){dataLayer.push(arguments);};
+        gtag('js', new Date());
+        var config = {send_page_view: false, page_location: location.origin + location.pathname, allow_google_signals: false, allow_ad_personalization_signals: false};
+        var campaign = new URLSearchParams(location.search);
+        var fields = {utm_source: 'campaign_source', utm_medium: 'campaign_medium', utm_campaign: 'campaign_name', utm_content: 'campaign_content'};
+        Object.keys(fields).forEach(function(key) {
+          var value = campaign.get(key);
+          if (value && /^[a-zA-Z0-9_-]{1,64}$/.test(value)) config[fields[key]] = value;
+        });
+        gtag('config', 'G-08K80C8WQX', config);
+        var script = document.createElement('script');
+        script.async = true;
+        script.src = 'https://www.googletagmanager.com/gtag/js?id=G-08K80C8WQX';
+        document.head.appendChild(script);
+      })();
+    </script>
+
+    <!-- Single Page Apps for GitHub Pages -->
+    <script type="text/javascript">
+      (function(l) {
+        if (l.search[1] === '/' ) {
+          var decoded = l.search.slice(1).split('&').map(function(s) {
+            return s.replace(/~and~/g, '&')
+          }).join('?');
+          window.history.replaceState(null, null,
+              l.pathname.slice(0, -1) + decoded + l.hash
+          );
+        }
+      }(window.location))
+    </script>
+    <style>#boot-splash{z-index:9999;background:#f9fafb;justify-content:center;align-items:center;transition:opacity .2s;animation:.3s 8s forwards boot-hide;display:flex;position:fixed;inset:0}html.dark #boot-splash{background:#0c0f14}#boot-splash span{border:3px solid #6c5ce740;border-top-color:#6c5ce7;border-radius:50%;width:28px;height:28px;animation:.8s linear infinite boot-spin}@keyframes boot-spin{to{transform:rotate(360deg)}}@keyframes boot-hide{to{opacity:0;visibility:hidden}}</style>
+    <noscript><style>#boot-splash{display:none}</style></noscript>
+    <script type="module" crossorigin src="/assets/index-D9T1P59t.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/rolldown-runtime-BLXQ4ufn.js">
+    <link rel="modulepreload" crossorigin href="/assets/vendor-editor-wdsf-bJZ.js">
+    <link rel="modulepreload" crossorigin href="/assets/vendor-react-DJVwNNaf.js">
+    <link rel="modulepreload" crossorigin href="/assets/vendor-firebase-Bokn20pp.js">
+    <link rel="modulepreload" crossorigin href="/assets/problem-data-BG7MmzfT.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-Cv29USYb.css">
+  <title>Model Evaluation | ML Grind</title>
+<meta name="description" content="Compute classification metrics, k-fold splits, ROC/AUC, PR curves and calibration error, with the edge cases done right." data-rh="true" />
+<link rel="canonical" href="https://mlgrind.dev/section/model-evaluation" data-rh="true" />
+<meta property="og:title" content="Model Evaluation | ML Grind" data-rh="true" />
+<meta property="og:description" content="Compute classification metrics, k-fold splits, ROC/AUC, PR curves and calibration error, with the edge cases done right." data-rh="true" />
+<meta property="og:url" content="https://mlgrind.dev/section/model-evaluation" data-rh="true" />
+<meta property="og:image" content="https://mlgrind.dev/og-card.png" />
+<meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Model Evaluation | ML Grind" data-rh="true" />
+<meta name="twitter:description" content="Compute classification metrics, k-fold splits, ROC/AUC, PR curves and calibration error, with the edge cases done right." data-rh="true" />
+<meta name="twitter:image" content="https://mlgrind.dev/og-card.png" />
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Model Evaluation","description":"Compute classification metrics, k-fold splits, ROC/AUC, PR curves and calibration error, with the edge cases done right.","url":"https://mlgrind.dev/section/model-evaluation","isAccessibleForFree":true,"inLanguage":"en"}</script></head>
+  <body>
+    <div id="boot-splash" aria-hidden="true"><span></span></div>
+    <div id="root"><div class="min-h-screen bg-gray-50 dark:bg-dark-900 text-gray-900 dark:text-dark-100"><header class="p-6 border-b border-gray-200 dark:border-dark-500"><a href="/" class="font-semibold text-xl">ML Grind</a><nav class="flex flex-wrap gap-5 mt-3 text-sm"><a href="/">Curriculum</a><a href="/challenge">Seven-day challenge</a><a href="/scratchpad">Python scratchpad</a></nav></header><main class="max-w-4xl mx-auto p-6 space-y-6"><h1 class="font-display text-4xl">Model Evaluation</h1><p class="text-lg text-gray-600 dark:text-dark-200">Compute classification metrics, k-fold splits, ROC/AUC, PR curves and calibration error, with the edge cases done right.</p><p><a href="https://www.youtube.com/watch?v=HLRu2ipr-Eo">Watch the animated Model Evaluation lecture (4 min) →</a></p><div class="prose dark:prose-invert max-w-none"><h2>Model Evaluation</h2>
+<h2>Why it matters</h2>
+<p>A model is only as good as the number you use to judge it. Choosing the wrong metric (accuracy on a 1%-positive fraud dataset), the wrong threshold, or a leaky validation scheme ships models that look great offline and fail in production. Interviewers probe this constantly: &quot;Which metric would you use, and why?&quot; is part of almost every ML system design round.</p>
+<h2>Core ideas</h2>
+<h3>The confusion matrix</h3>
+<p>For binary labels (positive = 1), every prediction falls into one cell:</p>
+<table><thead><tr><th></th><th>Predicted 1</th><th>Predicted 0</th></tr></thead><tbody><tr><td><strong>Actual 1</strong></td><td>TP (true positive)</td><td>FN (false negative)</td></tr><tr><td><strong>Actual 0</strong></td><td>FP (false positive)</td><td>TN (true negative)</td></tr></tbody></table>
+<pre><code class="language-text">accuracy  = (TP + TN) / n               # the diagonal over the total
+precision = TP / (TP + FP)              # of the predicted positives, how many are right?
+recall    = TP / (TP + FN)              # of the actual positives, how many did we find? (= TPR)
+F1        = 2 * P * R / (P + R) = 2TP / (2TP + FP + FN)
+FPR       = FP / (FP + TN)
+</code></pre>
+<h3>Thresholds, ROC and PR curves</h3>
+<p>Most classifiers output a score; a threshold <code>t</code> turns it into a label (<code>score &gt;= t</code>). Sweeping <code>t</code> over every distinct score traces:</p>
+<ul>
+<li>the <strong>ROC curve</strong> (FPR on x, TPR on y). Its area, <strong>AUC</strong>, is the probability that a random positive scores higher than a random negative (ties count one half). It ignores the class balance.</li>
+<li>the <strong>precision-recall curve</strong>, which focuses on the positive class and is more informative when positives are rare.</li>
+</ul>
+<h3>Calibration</h3>
+<p>A model is calibrated if its 0.8-confidence predictions are right 80% of the time. <strong>Expected calibration error (ECE)</strong> bins predictions by confidence and averages <code>|accuracy - confidence|</code>, weighted by bin size. A model can rank perfectly (AUC 1) and still be badly calibrated.</p>
+<h3>Cross-validation</h3>
+<p>A single split gives a noisy estimate. <strong>K-fold</strong> cross-validation splits the data into <code>k</code> folds, trains on <code>k - 1</code> and validates on the remaining one, rotating so that every sample is validated exactly once, and averages the <code>k</code> scores. Use stratified folds for imbalanced classes and grouped folds when rows from one user or session are correlated.</p>
+<h2>Worked micro-example</h2>
+<p>Ten samples with 4 positives; the model predicts 5 positives, 3 of them correct: <code>TP = 3, FN = 1, FP = 2, TN = 4</code>.</p>
+<pre><code class="language-text">accuracy  = (3 + 4) / 10        = 0.70
+precision = 3 / (3 + 2)         = 0.60
+recall    = 3 / (3 + 1)         = 0.75
+F1        = 6 / (6 + 2 + 1)     = 0.6667
+</code></pre>
+<p>Ranking: with labels <code>[0, 0, 1, 1]</code> and scores <code>[0.1, 0.4, 0.35, 0.8]</code> there are <code>2 x 2 = 4</code> positive/negative pairs. Three are ordered correctly (<code>0.8 &gt; 0.1</code>, <code>0.8 &gt; 0.4</code>, <code>0.35 &gt; 0.1</code>) and one is not (<code>0.35 &lt; 0.4</code>), so AUC = <code>3 / 4 = 0.75</code>.</p>
+<h2>Common pitfalls</h2>
+<ul>
+<li><strong>Accuracy on imbalanced data</strong>: always predicting the majority class gets 99% when positives are 1%.</li>
+<li><strong>Zero division</strong>: precision is undefined with no predicted positives and recall with no actual positives; pick a convention (scikit-learn&#x27;s <code>zero_division</code> parameter defaults to returning 0 with a warning) and state it.</li>
+<li><strong>Ties in scores</strong>: tied scores must cross a threshold together; sorting and breaking ties by index changes the AUC.</li>
+<li><strong>Tuning the threshold on the test set</strong>: choose it on validation data, then report on test.</li>
+<li><strong>Leakage across folds</strong>: preprocessing fitted before splitting, or the same user in train and validation folds.</li>
+<li><strong>Threshold-dependent vs ranking metrics</strong>: F1 changes with the threshold, AUC doesn&#x27;t.</li>
+</ul>
+<h2>Interview angle</h2>
+<ul>
+<li>&quot;Precision or recall?&quot; Depends on the costs: spam filtering favours precision, cancer screening favours recall. Know F-beta.</li>
+<li>&quot;ROC-AUC or PR-AUC for a 0.1%-positive problem?&quot; PR-AUC: ROC-AUC can look excellent while precision is tiny.</li>
+<li>&quot;Explain AUC to a product manager&quot;, and why it is equivalent to the Mann-Whitney U statistic. Sorting makes it <code>O(n log n)</code>.</li>
+<li>&quot;How do you pick the operating threshold?&quot; (maximise F1 or expected value on validation data, or meet a precision/recall constraint).</li>
+<li>&quot;Your model says 90% confident: can you trust that?&quot; (calibration, temperature scaling, Platt scaling).</li>
+</ul>
+<h2>Problems in this section</h2>
+<ol>
+<li><strong>Precision and Recall</strong>: count TP, FP and FN, the building blocks of F1, with a zero-division convention.</li>
+<li><strong>K-Fold Cross-Validation Indices</strong>: generate contiguous train/validation index folds like <code>KFold(shuffle=False)</code>.</li>
+<li><strong>Accuracy from the Confusion Matrix</strong>: the fraction of correct predictions, binary or multi-class.</li>
+<li><strong>ROC Curve &amp; AUC (with Ties)</strong>: the full ROC curve over distinct thresholds and the trapezoidal AUC, matching <code>roc_auc_score</code>.</li>
+<li><strong>Expected Calibration Error</strong>: equal-width confidence bins with a precise edge convention.</li>
+<li><strong>Precision-Recall Curve and Best-F1 Threshold</strong>: precision, recall and F1 at every threshold, and the best operating point.</li>
+</ol>
+<p>Related: the stratified split and leakage-safe preprocessing in <strong>Data Preprocessing</strong>, and the classifiers in <strong>Supervised Learning</strong> whose scores these metrics evaluate.</p></div><h2 class="text-2xl">Practice exercises</h2><ol><li><a href="/problem/model-evaluation/precision-recall-f1">Precision and Recall →</a></li><li><a href="/problem/model-evaluation/cross-validation">K-Fold Cross-Validation Indices →</a></li><li><a href="/problem/model-evaluation/confusion-matrix">Accuracy from the Confusion Matrix →</a></li><li><a href="/problem/model-evaluation/roc-auc">ROC Curve &amp; AUC (with Ties) →</a></li><li><a href="/problem/model-evaluation/calibration-ece">Expected Calibration Error →</a></li><li><a href="/problem/model-evaluation/pr-curve-thresholds">Precision-Recall Curve and Best-F1 Threshold →</a></li></ol><noscript><p>JavaScript is required to execute Python, save progress, and use the interactive editor. Exercise descriptions and examples remain available here.</p></noscript></main><footer class="p-6 text-sm"><a href="https://itzsid.github.io/" target="_blank" rel="noopener noreferrer">Siddharth Choudhary</a> · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a> · <a href="https://github.com/mlgrind/mlgrind.github.io">GitHub</a></footer></div></div>
+    <script>
+      // Apply theme before React loads to prevent flash
+      (function() {
+        var saved = null;
+        try { saved = localStorage.getItem('ml-lab-dark-mode'); } catch (_) {}
+        if (saved === 'false') {
+          document.documentElement.classList.remove('dark');
+        }
+      })();
+    </script>
+  </body>
+</html>

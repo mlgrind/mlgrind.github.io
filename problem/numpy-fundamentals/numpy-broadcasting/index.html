@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+  <head>
+<script>history.replaceState(null,"",location.pathname.replace(/\/+$/,"")+location.search+location.hash)</script>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+    <!-- Primary Meta Tags -->
+    
+    
+    
+    <meta name="keywords" content="machine learning, ML, deep learning, neural networks, Python, NumPy, transformers, CNN, PyTorch, coding practice, interview prep, AI, artificial intelligence, learn ML, ML tutorials" />
+    <meta name="author" content="Siddharth Choudhary" />
+    <meta name="robots" content="index, follow" />
+    
+
+    <!-- Copyright -->
+    <meta name="copyright" content="Copyright 2024-2026 Siddharth Choudhary. All rights reserved." />
+    <meta name="rights" content="Educational content may not be reproduced without permission." />
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website" />
+    
+    
+    
+    
+    <meta property="og:site_name" content="ML Grind" />
+
+    <!-- Twitter -->
+    
+    
+    
+    
+    
+
+    <!-- Structured Data - Course/Learning Platform -->
+    
+    
+
+    <!-- Google Analytics (gtag.js) -->
+    <script>
+      (function() {
+        try {
+          if (navigator.doNotTrack === '1' || localStorage.getItem('mlgrind-analytics-disabled') === 'true') return;
+        } catch (_) { return; }
+        if (location.hostname === 'localhost' || location.hostname === '127.0.0.1') return;
+        window.dataLayer = window.dataLayer || [];
+        window.gtag = function(){dataLayer.push(arguments);};
+        gtag('js', new Date());
+        var config = {send_page_view: false, page_location: location.origin + location.pathname, allow_google_signals: false, allow_ad_personalization_signals: false};
+        var campaign = new URLSearchParams(location.search);
+        var fields = {utm_source: 'campaign_source', utm_medium: 'campaign_medium', utm_campaign: 'campaign_name', utm_content: 'campaign_content'};
+        Object.keys(fields).forEach(function(key) {
+          var value = campaign.get(key);
+          if (value && /^[a-zA-Z0-9_-]{1,64}$/.test(value)) config[fields[key]] = value;
+        });
+        gtag('config', 'G-08K80C8WQX', config);
+        var script = document.createElement('script');
+        script.async = true;
+        script.src = 'https://www.googletagmanager.com/gtag/js?id=G-08K80C8WQX';
+        document.head.appendChild(script);
+      })();
+    </script>
+
+    <!-- Single Page Apps for GitHub Pages -->
+    <script type="text/javascript">
+      (function(l) {
+        if (l.search[1] === '/' ) {
+          var decoded = l.search.slice(1).split('&').map(function(s) {
+            return s.replace(/~and~/g, '&')
+          }).join('?');
+          window.history.replaceState(null, null,
+              l.pathname.slice(0, -1) + decoded + l.hash
+          );
+        }
+      }(window.location))
+    </script>
+    <style>#boot-splash{z-index:9999;background:#f9fafb;justify-content:center;align-items:center;transition:opacity .2s;animation:.3s 8s forwards boot-hide;display:flex;position:fixed;inset:0}html.dark #boot-splash{background:#0c0f14}#boot-splash span{border:3px solid #6c5ce740;border-top-color:#6c5ce7;border-radius:50%;width:28px;height:28px;animation:.8s linear infinite boot-spin}@keyframes boot-spin{to{transform:rotate(360deg)}}@keyframes boot-hide{to{opacity:0;visibility:hidden}}</style>
+    <noscript><style>#boot-splash{display:none}</style></noscript>
+    <script type="module" crossorigin src="/assets/index-D9T1P59t.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/rolldown-runtime-BLXQ4ufn.js">
+    <link rel="modulepreload" crossorigin href="/assets/vendor-editor-wdsf-bJZ.js">
+    <link rel="modulepreload" crossorigin href="/assets/vendor-react-DJVwNNaf.js">
+    <link rel="modulepreload" crossorigin href="/assets/vendor-firebase-Bokn20pp.js">
+    <link rel="modulepreload" crossorigin href="/assets/problem-data-BG7MmzfT.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-Cv29USYb.css">
+  <title>Broadcasting Operations - NumPy Fundamentals | ML Grind</title>
+<meta name="description" content="Implement Broadcasting Operations from scratch in NumPy or PyTorch. A medium exercise with examples, hints and tests that run in your browser. No install or account needed." data-rh="true" />
+<link rel="canonical" href="https://mlgrind.dev/problem/numpy-fundamentals/numpy-broadcasting" data-rh="true" />
+<meta property="og:title" content="Broadcasting Operations - NumPy Fundamentals | ML Grind" data-rh="true" />
+<meta property="og:description" content="Implement Broadcasting Operations from scratch in NumPy or PyTorch. A medium exercise with examples, hints and tests that run in your browser. No install or account needed." data-rh="true" />
+<meta property="og:url" content="https://mlgrind.dev/problem/numpy-fundamentals/numpy-broadcasting" data-rh="true" />
+<meta property="og:image" content="https://mlgrind.dev/og-card.png" />
+<meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Broadcasting Operations - NumPy Fundamentals | ML Grind" data-rh="true" />
+<meta name="twitter:description" content="Implement Broadcasting Operations from scratch in NumPy or PyTorch. A medium exercise with examples, hints and tests that run in your browser. No install or account needed." data-rh="true" />
+<meta name="twitter:image" content="https://mlgrind.dev/og-card.png" />
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Broadcasting Operations - NumPy Fundamentals","description":"Implement Broadcasting Operations from scratch in NumPy or PyTorch. A medium exercise with examples, hints and tests that run in your browser. No install or account needed.","url":"https://mlgrind.dev/problem/numpy-fundamentals/numpy-broadcasting","isAccessibleForFree":true,"inLanguage":"en"}</script></head>
+  <body>
+    <div id="boot-splash" aria-hidden="true"><span></span></div>
+    <div id="root"><div class="min-h-screen bg-gray-50 dark:bg-dark-900 text-gray-900 dark:text-dark-100"><header class="p-6 border-b border-gray-200 dark:border-dark-500"><a href="/" class="font-semibold text-xl">ML Grind</a><nav class="flex flex-wrap gap-5 mt-3 text-sm"><a href="/">Curriculum</a><a href="/challenge">Seven-day challenge</a><a href="/scratchpad">Python scratchpad</a></nav></header><main class="max-w-4xl mx-auto p-6 space-y-6"><h1 class="font-display text-4xl">Broadcasting Operations - NumPy Fundamentals</h1><p class="text-lg text-gray-600 dark:text-dark-200">Implement Broadcasting Operations from scratch in NumPy or PyTorch. A medium exercise with examples, hints and tests that run in your browser. No install or account needed.</p><div class="prose dark:prose-invert max-w-none"><h2>Broadcasting Operations</h2>
+<h3>What you&#x27;ll build</h3>
+<p>A function <code>broadcasting_ops(arr, bias, scale)</code> that performs four <strong>independent</strong> operations on the same matrix, each using broadcasting instead of loops.</p>
+<h3>Background</h3>
+<p>Broadcasting is how a bias vector gets added to every row of a layer&#x27;s output, how features are standardised with per-column statistics, and how per-sample weights scale a batch. It lets NumPy combine arrays of different shapes without copying data.</p>
+<h3>Broadcasting rules</h3>
+<ol>
+<li>Line the two shapes up from the <strong>right</strong> (trailing dimensions first).</li>
+<li>Each pair of dimensions must be equal, or one of them must be 1. A missing leading dimension counts as 1.</li>
+<li>Dimensions of size 1 are stretched to match the other array.</li>
+</ol>
+<table><thead><tr><th>Operation</th><th>Shapes</th><th>Result</th></tr></thead><tbody><tr><td><code>arr - arr.mean(axis=1, keepdims=True)</code></td><td><code>(m, n)</code> and <code>(m, 1)</code></td><td><code>(m, n)</code></td></tr><tr><td><code>arr - arr.mean(axis=0)</code></td><td><code>(m, n)</code> and <code>(n,)</code></td><td><code>(m, n)</code></td></tr><tr><td><code>arr + bias</code></td><td><code>(m, n)</code> and <code>(n,)</code></td><td><code>(m, n)</code></td></tr><tr><td><code>arr * scale</code></td><td><code>(m, n)</code> and <code>(m, 1)</code></td><td><code>(m, n)</code></td></tr></tbody></table>
+<h3>Inputs</h3>
+<ul>
+<li><code>arr</code>: 2D numeric array of shape <code>(m, n)</code>, e.g. <code>(3, 4)</code></li>
+<li><code>bias</code>: 1D array of shape <code>(n,)</code></li>
+<li><code>scale</code>: 2D array of shape <code>(m, 1)</code> (a column vector)</li>
+</ul>
+<h3>Expected Return Format</h3>
+<p>Return a dictionary with these keys. Each value is computed from the <strong>original</strong> <code>arr</code> (the operations are not chained) and has shape <code>(m, n)</code>:</p>
+<ul>
+<li><code>&#x27;row_centered&#x27;</code>: <code>arr</code> minus each row&#x27;s mean, so every row of the result has mean 0</li>
+<li><code>&#x27;col_centered&#x27;</code>: <code>arr</code> minus each column&#x27;s mean, so every column of the result has mean 0</li>
+<li><code>&#x27;biased&#x27;</code>: <code>arr + bias</code>, i.e. <code>bias[j]</code> added to column <code>j</code> of every row</li>
+<li><code>&#x27;scaled&#x27;</code>: <code>arr * scale</code>, i.e. row <code>i</code> multiplied by <code>scale[i, 0]</code></li>
+</ul>
+<h3>Edge cases and conventions</h3>
+<ul>
+<li>Means are floats, so the centred outputs are float even for integer input.</li>
+<li><code>arr.mean(axis=1)</code> has shape <code>(m,)</code>. Subtracting it from an <code>(m, n)</code> array either fails (when <code>m != n</code>) or, for a square matrix, silently subtracts along the <strong>wrong axis</strong>. Keep the reduced axis with <code>keepdims=True</code>.</li>
+</ul>
+<h3>Constraints</h3>
+<p>Use broadcasting; no Python loops, <code>np.tile</code> or <code>np.repeat</code>.</p>
+<h3>Follow-up</h3>
+<ul>
+<li>Standardise each column to mean 0 and standard deviation 1. What goes wrong for a constant column?</li>
+<li>What shape does <code>np.ones((3, 1)) + np.ones((1, 4))</code> have, and why?</li>
+</ul></div><h2 class="text-2xl">Examples</h2><div><pre class="overflow-auto">Input: arr = np.array([[1, 2, 3, 4], [5, 6, 7, 8], [9, 10, 11, 12]])
+broadcasting_ops(arr, np.zeros(4), np.ones((3, 1)))[&quot;row_centered&quot;][0]
+Output: array([-1.5, -0.5,  0.5,  1.5])</pre><p>Row 0 has mean 2.5, which is subtracted from each of its entries.</p></div><div><pre class="overflow-auto">Input: broadcasting_ops(arr, np.zeros(4), np.ones((3, 1)))[&quot;col_centered&quot;]
+Output: array([[-4., -4., -4., -4.],
+       [ 0.,  0.,  0.,  0.],
+       [ 4.,  4.,  4.,  4.]])</pre><p>The column means are [5, 6, 7, 8]; each row sits 4 below, at, or 4 above them.</p></div><div><pre class="overflow-auto">Input: broadcasting_ops(arr, np.array([10, 20, 30, 40]), np.array([[1], [2], [3]]))[&quot;scaled&quot;]
+Output: array([[ 1,  2,  3,  4],
+       [10, 12, 14, 16],
+       [27, 30, 33, 36]])</pre><p>The (3, 1) column scales row i by scale[i, 0].</p></div><h2 id="practice" class="text-2xl">Practice in Python</h2><pre class="overflow-auto p-4 bg-gray-100 dark:bg-dark-800">import numpy as np
+
+def broadcasting_ops(arr: np.ndarray, bias: np.ndarray, scale: np.ndarray) -&gt; dict:
+    &quot;&quot;&quot;
+    Four independent broadcasting operations on arr.
+
+    Args:
+        arr:   2D array of shape (m, n), e.g. (3, 4)
+        bias:  1D array of shape (n,)
+        scale: 2D array of shape (m, 1)
+
+    Returns:
+        dict with keys (each computed from the original arr, shape (m, n)):
+            &#x27;row_centered&#x27;: arr minus each row&#x27;s mean
+            &#x27;col_centered&#x27;: arr minus each column&#x27;s mean
+            &#x27;biased&#x27;:       arr + bias (bias added to every row)
+            &#x27;scaled&#x27;:       arr * scale (row i multiplied by scale[i, 0])
+    &quot;&quot;&quot;
+    # Your code here
+    pass
+</pre><p>The interactive editor loads with Python and NumPy. Run your implementation against 9 tests, or use the progressive hints.</p><p><a href="/section/numpy-fundamentals">More exercises in this section →</a></p><noscript><p>JavaScript is required to execute Python, save progress, and use the interactive editor. Exercise descriptions and examples remain available here.</p></noscript></main><footer class="p-6 text-sm"><a href="https://itzsid.github.io/" target="_blank" rel="noopener noreferrer">Siddharth Choudhary</a> · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a> · <a href="https://github.com/mlgrind/mlgrind.github.io">GitHub</a></footer></div></div>
+    <script>
+      // Apply theme before React loads to prevent flash
+      (function() {
+        var saved = null;
+        try { saved = localStorage.getItem('ml-lab-dark-mode'); } catch (_) {}
+        if (saved === 'false') {
+          document.documentElement.classList.remove('dark');
+        }
+      })();
+    </script>
+  </body>
+</html>

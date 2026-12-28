@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+  <head>
+<script>history.replaceState(null,"",location.pathname.replace(/\/+$/,"")+location.search+location.hash)</script>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+    <!-- Primary Meta Tags -->
+    
+    
+    
+    <meta name="keywords" content="machine learning, ML, deep learning, neural networks, Python, NumPy, transformers, CNN, PyTorch, coding practice, interview prep, AI, artificial intelligence, learn ML, ML tutorials" />
+    <meta name="author" content="Siddharth Choudhary" />
+    <meta name="robots" content="index, follow" />
+    
+
+    <!-- Copyright -->
+    <meta name="copyright" content="Copyright 2024-2026 Siddharth Choudhary. All rights reserved." />
+    <meta name="rights" content="Educational content may not be reproduced without permission." />
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website" />
+    
+    
+    
+    
+    <meta property="og:site_name" content="ML Grind" />
+
+    <!-- Twitter -->
+    
+    
+    
+    
+    
+
+    <!-- Structured Data - Course/Learning Platform -->
+    
+    
+
+    <!-- Google Analytics (gtag.js) -->
+    <script>
+      (function() {
+        try {
+          if (navigator.doNotTrack === '1' || localStorage.getItem('mlgrind-analytics-disabled') === 'true') return;
+        } catch (_) { return; }
+        if (location.hostname === 'localhost' || location.hostname === '127.0.0.1') return;
+        window.dataLayer = window.dataLayer || [];
+        window.gtag = function(){dataLayer.push(arguments);};
+        gtag('js', new Date());
+        var config = {send_page_view: false, page_location: location.origin + location.pathname, allow_google_signals: false, allow_ad_personalization_signals: false};
+        var campaign = new URLSearchParams(location.search);
+        var fields = {utm_source: 'campaign_source', utm_medium: 'campaign_medium', utm_campaign: 'campaign_name', utm_content: 'campaign_content'};
+        Object.keys(fields).forEach(function(key) {
+          var value = campaign.get(key);
+          if (value && /^[a-zA-Z0-9_-]{1,64}$/.test(value)) config[fields[key]] = value;
+        });
+        gtag('config', 'G-08K80C8WQX', config);
+        var script = document.createElement('script');
+        script.async = true;
+        script.src = 'https://www.googletagmanager.com/gtag/js?id=G-08K80C8WQX';
+        document.head.appendChild(script);
+      })();
+    </script>
+
+    <!-- Single Page Apps for GitHub Pages -->
+    <script type="text/javascript">
+      (function(l) {
+        if (l.search[1] === '/' ) {
+          var decoded = l.search.slice(1).split('&').map(function(s) {
+            return s.replace(/~and~/g, '&')
+          }).join('?');
+          window.history.replaceState(null, null,
+              l.pathname.slice(0, -1) + decoded + l.hash
+          );
+        }
+      }(window.location))
+    </script>
+    <style>#boot-splash{z-index:9999;background:#f9fafb;justify-content:center;align-items:center;transition:opacity .2s;animation:.3s 8s forwards boot-hide;display:flex;position:fixed;inset:0}html.dark #boot-splash{background:#0c0f14}#boot-splash span{border:3px solid #6c5ce740;border-top-color:#6c5ce7;border-radius:50%;width:28px;height:28px;animation:.8s linear infinite boot-spin}@keyframes boot-spin{to{transform:rotate(360deg)}}@keyframes boot-hide{to{opacity:0;visibility:hidden}}</style>
+    <noscript><style>#boot-splash{display:none}</style></noscript>
+    <script type="module" crossorigin src="/assets/index-D9T1P59t.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/rolldown-runtime-BLXQ4ufn.js">
+    <link rel="modulepreload" crossorigin href="/assets/vendor-editor-wdsf-bJZ.js">
+    <link rel="modulepreload" crossorigin href="/assets/vendor-react-DJVwNNaf.js">
+    <link rel="modulepreload" crossorigin href="/assets/vendor-firebase-Bokn20pp.js">
+    <link rel="modulepreload" crossorigin href="/assets/problem-data-BG7MmzfT.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-Cv29USYb.css">
+  <title>Multi-Head Attention - Transformer Architecture | ML Grind</title>
+<meta name="description" content="Implement Multi-Head Attention from scratch in NumPy or PyTorch. A hard exercise with examples, hints and tests that run in your browser. No install or account needed." data-rh="true" />
+<link rel="canonical" href="https://mlgrind.dev/problem/transformers/multi-head-attention" data-rh="true" />
+<meta property="og:title" content="Multi-Head Attention - Transformer Architecture | ML Grind" data-rh="true" />
+<meta property="og:description" content="Implement Multi-Head Attention from scratch in NumPy or PyTorch. A hard exercise with examples, hints and tests that run in your browser. No install or account needed." data-rh="true" />
+<meta property="og:url" content="https://mlgrind.dev/problem/transformers/multi-head-attention" data-rh="true" />
+<meta property="og:image" content="https://mlgrind.dev/og-card.png" />
+<meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Multi-Head Attention - Transformer Architecture | ML Grind" data-rh="true" />
+<meta name="twitter:description" content="Implement Multi-Head Attention from scratch in NumPy or PyTorch. A hard exercise with examples, hints and tests that run in your browser. No install or account needed." data-rh="true" />
+<meta name="twitter:image" content="https://mlgrind.dev/og-card.png" />
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Multi-Head Attention - Transformer Architecture","description":"Implement Multi-Head Attention from scratch in NumPy or PyTorch. A hard exercise with examples, hints and tests that run in your browser. No install or account needed.","url":"https://mlgrind.dev/problem/transformers/multi-head-attention","isAccessibleForFree":true,"inLanguage":"en"}</script></head>
+  <body>
+    <div id="boot-splash" aria-hidden="true"><span></span></div>
+    <div id="root"><div class="min-h-screen bg-gray-50 dark:bg-dark-900 text-gray-900 dark:text-dark-100"><header class="p-6 border-b border-gray-200 dark:border-dark-500"><a href="/" class="font-semibold text-xl">ML Grind</a><nav class="flex flex-wrap gap-5 mt-3 text-sm"><a href="/">Curriculum</a><a href="/challenge">Seven-day challenge</a><a href="/scratchpad">Python scratchpad</a></nav></header><main class="max-w-4xl mx-auto p-6 space-y-6"><h1 class="font-display text-4xl">Multi-Head Attention - Transformer Architecture</h1><p class="text-lg text-gray-600 dark:text-dark-200">Implement Multi-Head Attention from scratch in NumPy or PyTorch. A hard exercise with examples, hints and tests that run in your browser. No install or account needed.</p><div class="prose dark:prose-invert max-w-none"><h2>Multi-Head Attention</h2>
+<h3>What you&#x27;ll build</h3>
+<p>The head-splitting core of multi-head attention: cut the model dimension into <code>num_heads</code> slices, run scaled dot-product attention on every slice in parallel, and concatenate the results.</p>
+<h3>Background</h3>
+<p>One attention head produces one weighted average per query, so it can only &quot;look&quot; one way at a time. Several smaller heads let the model attend to different things at once (for example, the previous token in one head and the subject of the sentence in another) for the same cost as one big head. In a full layer, <code>Q</code>, <code>K</code>, <code>V</code> come from learned projections <code>X @ W_Q</code> etc. and the concatenated heads go through an output projection <code>W_O</code>. Here the inputs are <strong>already projected</strong> and there is <strong>no output projection</strong>: the task is the reshape-attend-merge part, which is where the shape bugs live.</p>
+<h3>Formula</h3>
+<p>With <code>d_k = d_model / num_heads</code>, head <code>h</code> uses columns <code>h*d_k : (h+1)*d_k</code>:</p>
+<pre><code class="language-text">head_h = softmax(Q_h @ K_h.T / sqrt(d_k)) @ V_h          # (seq_len, d_k)
+output = concat(head_0, ..., head_{H-1}, axis=-1)        # (seq_len, d_model)
+</code></pre>
+<p>Vectorised: reshape <code>(seq_len, d_model) -&gt; (seq_len, H, d_k)</code>, transpose to <code>(H, seq_len, d_k)</code>, do batched attention, then undo both steps.</p>
+<h3>Inputs</h3>
+<ul>
+<li><code>Q</code>, <code>K</code>, <code>V</code>: float arrays <code>(seq_len, d_model)</code></li>
+<li><code>num_heads</code>: int that divides <code>d_model</code></li>
+</ul>
+<h3>Expected Return Format</h3>
+<p><code>output</code>: array <code>(seq_len, d_model)</code>, head <code>h</code>&#x27;s result in columns <code>h*d_k : (h+1)*d_k</code>.</p>
+<h3>Edge cases and conventions</h3>
+<ul>
+<li>Scale by <code>sqrt(d_k)</code> (the <strong>per-head</strong> width), not <code>sqrt(d_model)</code>.</li>
+<li><code>num_heads = 1</code> is plain scaled dot-product attention.</li>
+<li>Stable softmax (subtract the row max).</li>
+</ul>
+<h3>Constraints</h3>
+<p>NumPy only. Use reshape/transpose and batched matmul; no loop over heads is needed.</p>
+<h3>Follow-up</h3>
+<ul>
+<li>Add learned <code>W_Q, W_K, W_V, W_O</code>. How many parameters does the layer have? (Answer: <code>4 · d_model^2</code>, independent of <code>num_heads</code>.)</li>
+<li>Why does <code>reshape(seq_len, d_model)</code> directly on the <code>(H, seq_len, d_k)</code> array give the wrong answer?</li>
+</ul></div><h2 class="text-2xl">Examples</h2><div><pre class="overflow-auto">Input: Q = K = np.array([[1.0, 0.0, 0.0, 1.0], [0.0, 1.0, 1.0, 0.0]]), V = np.array([[1.0, 2.0, 3.0, 4.0], [5.0, 6.0, 7.0, 8.0]]), num_heads = 2
+Output: [[2.321, 3.321, 4.321, 5.321], [3.679, 4.679, 5.679, 6.679]]</pre><p>Each head sees a 2-dim slice; in both heads token i matches itself best, so the weights are [[0.6698, 0.3302], [0.3302, 0.6698]].</p></div><div><pre class="overflow-auto">Input: Q (4, 64), K (4, 64), V (4, 64), num_heads = 8
+Output: output shape (4, 64)</pre><p>8 heads of width d_k = 8, concatenated back to 64.</p></div><h2 id="practice" class="text-2xl">Practice in Python</h2><pre class="overflow-auto p-4 bg-gray-100 dark:bg-dark-800">import numpy as np
+
+def multi_head_attention(Q, K, V, num_heads):
+    &quot;&quot;&quot;
+    Multi-head attention on already-projected Q, K, V (no learned weights).
+
+    Args:
+        Q: Queries (seq_len, d_model)
+        K: Keys (seq_len, d_model)
+        V: Values (seq_len, d_model)
+        num_heads: Number of attention heads (divides d_model)
+
+    Returns:
+        output: (seq_len, d_model), head h in columns h*d_k:(h+1)*d_k
+    &quot;&quot;&quot;
+    seq_len, d_model = Q.shape
+    assert d_model % num_heads == 0
+    d_k = d_model // num_heads
+
+    # Your code here
+    pass
+</pre><p>The interactive editor loads with Python and NumPy. Run your implementation against 6 tests, or use the progressive hints.</p><p><a href="/section/transformers">More exercises in this section →</a></p><noscript><p>JavaScript is required to execute Python, save progress, and use the interactive editor. Exercise descriptions and examples remain available here.</p></noscript></main><footer class="p-6 text-sm"><a href="https://itzsid.github.io/" target="_blank" rel="noopener noreferrer">Siddharth Choudhary</a> · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a> · <a href="https://github.com/mlgrind/mlgrind.github.io">GitHub</a></footer></div></div>
+    <script>
+      // Apply theme before React loads to prevent flash
+      (function() {
+        var saved = null;
+        try { saved = localStorage.getItem('ml-lab-dark-mode'); } catch (_) {}
+        if (saved === 'false') {
+          document.documentElement.classList.remove('dark');
+        }
+      })();
+    </script>
+  </body>
+</html>

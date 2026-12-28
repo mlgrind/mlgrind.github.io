@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+  <head>
+<script>history.replaceState(null,"",location.pathname.replace(/\/+$/,"")+location.search+location.hash)</script>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+    <!-- Primary Meta Tags -->
+    
+    
+    
+    <meta name="keywords" content="machine learning, ML, deep learning, neural networks, Python, NumPy, transformers, CNN, PyTorch, coding practice, interview prep, AI, artificial intelligence, learn ML, ML tutorials" />
+    <meta name="author" content="Siddharth Choudhary" />
+    <meta name="robots" content="index, follow" />
+    
+
+    <!-- Copyright -->
+    <meta name="copyright" content="Copyright 2024-2026 Siddharth Choudhary. All rights reserved." />
+    <meta name="rights" content="Educational content may not be reproduced without permission." />
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website" />
+    
+    
+    
+    
+    <meta property="og:site_name" content="ML Grind" />
+
+    <!-- Twitter -->
+    
+    
+    
+    
+    
+
+    <!-- Structured Data - Course/Learning Platform -->
+    
+    
+
+    <!-- Google Analytics (gtag.js) -->
+    <script>
+      (function() {
+        try {
+          if (navigator.doNotTrack === '1' || localStorage.getItem('mlgrind-analytics-disabled') === 'true') return;
+        } catch (_) { return; }
+        if (location.hostname === 'localhost' || location.hostname === '127.0.0.1') return;
+        window.dataLayer = window.dataLayer || [];
+        window.gtag = function(){dataLayer.push(arguments);};
+        gtag('js', new Date());
+        var config = {send_page_view: false, page_location: location.origin + location.pathname, allow_google_signals: false, allow_ad_personalization_signals: false};
+        var campaign = new URLSearchParams(location.search);
+        var fields = {utm_source: 'campaign_source', utm_medium: 'campaign_medium', utm_campaign: 'campaign_name', utm_content: 'campaign_content'};
+        Object.keys(fields).forEach(function(key) {
+          var value = campaign.get(key);
+          if (value && /^[a-zA-Z0-9_-]{1,64}$/.test(value)) config[fields[key]] = value;
+        });
+        gtag('config', 'G-08K80C8WQX', config);
+        var script = document.createElement('script');
+        script.async = true;
+        script.src = 'https://www.googletagmanager.com/gtag/js?id=G-08K80C8WQX';
+        document.head.appendChild(script);
+      })();
+    </script>
+
+    <!-- Single Page Apps for GitHub Pages -->
+    <script type="text/javascript">
+      (function(l) {
+        if (l.search[1] === '/' ) {
+          var decoded = l.search.slice(1).split('&').map(function(s) {
+            return s.replace(/~and~/g, '&')
+          }).join('?');
+          window.history.replaceState(null, null,
+              l.pathname.slice(0, -1) + decoded + l.hash
+          );
+        }
+      }(window.location))
+    </script>
+    <style>#boot-splash{z-index:9999;background:#f9fafb;justify-content:center;align-items:center;transition:opacity .2s;animation:.3s 8s forwards boot-hide;display:flex;position:fixed;inset:0}html.dark #boot-splash{background:#0c0f14}#boot-splash span{border:3px solid #6c5ce740;border-top-color:#6c5ce7;border-radius:50%;width:28px;height:28px;animation:.8s linear infinite boot-spin}@keyframes boot-spin{to{transform:rotate(360deg)}}@keyframes boot-hide{to{opacity:0;visibility:hidden}}</style>
+    <noscript><style>#boot-splash{display:none}</style></noscript>
+    <script type="module" crossorigin src="/assets/index-D9T1P59t.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/rolldown-runtime-BLXQ4ufn.js">
+    <link rel="modulepreload" crossorigin href="/assets/vendor-editor-wdsf-bJZ.js">
+    <link rel="modulepreload" crossorigin href="/assets/vendor-react-DJVwNNaf.js">
+    <link rel="modulepreload" crossorigin href="/assets/vendor-firebase-Bokn20pp.js">
+    <link rel="modulepreload" crossorigin href="/assets/problem-data-BG7MmzfT.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-Cv29USYb.css">
+  <title>Int8 Weight Quantization (absmax) - Post-training &amp; Efficiency | ML Grind</title>
+<meta name="description" content="Implement Int8 Weight Quantization (absmax) from scratch in NumPy or PyTorch. A medium exercise with examples, hints and tests that run in your browser. No install or account needed." data-rh="true" />
+<link rel="canonical" href="https://mlgrind.dev/problem/post-training/int8-quantization" data-rh="true" />
+<meta property="og:title" content="Int8 Weight Quantization (absmax) - Post-training &amp; Efficiency | ML Grind" data-rh="true" />
+<meta property="og:description" content="Implement Int8 Weight Quantization (absmax) from scratch in NumPy or PyTorch. A medium exercise with examples, hints and tests that run in your browser. No install or account needed." data-rh="true" />
+<meta property="og:url" content="https://mlgrind.dev/problem/post-training/int8-quantization" data-rh="true" />
+<meta property="og:image" content="https://mlgrind.dev/og-card.png" />
+<meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Int8 Weight Quantization (absmax) - Post-training &amp; Efficiency | ML Grind" data-rh="true" />
+<meta name="twitter:description" content="Implement Int8 Weight Quantization (absmax) from scratch in NumPy or PyTorch. A medium exercise with examples, hints and tests that run in your browser. No install or account needed." data-rh="true" />
+<meta name="twitter:image" content="https://mlgrind.dev/og-card.png" />
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Int8 Weight Quantization (absmax) - Post-training & Efficiency","description":"Implement Int8 Weight Quantization (absmax) from scratch in NumPy or PyTorch. A medium exercise with examples, hints and tests that run in your browser. No install or account needed.","url":"https://mlgrind.dev/problem/post-training/int8-quantization","isAccessibleForFree":true,"inLanguage":"en"}</script></head>
+  <body>
+    <div id="boot-splash" aria-hidden="true"><span></span></div>
+    <div id="root"><div class="min-h-screen bg-gray-50 dark:bg-dark-900 text-gray-900 dark:text-dark-100"><header class="p-6 border-b border-gray-200 dark:border-dark-500"><a href="/" class="font-semibold text-xl">ML Grind</a><nav class="flex flex-wrap gap-5 mt-3 text-sm"><a href="/">Curriculum</a><a href="/challenge">Seven-day challenge</a><a href="/scratchpad">Python scratchpad</a></nav></header><main class="max-w-4xl mx-auto p-6 space-y-6"><h1 class="font-display text-4xl">Int8 Weight Quantization (absmax) - Post-training &amp; Efficiency</h1><p class="text-lg text-gray-600 dark:text-dark-200">Implement Int8 Weight Quantization (absmax) from scratch in NumPy or PyTorch. A medium exercise with examples, hints and tests that run in your browser. No install or account needed.</p><div class="prose dark:prose-invert max-w-none"><h2>Int8 Weight Quantization (absmax)</h2>
+<h3>What you&#x27;ll build</h3>
+<p>Symmetric (absmax) int8 quantization of a weight matrix, per output channel and per tensor; dequantization; an int8 matmul that rescales an int32 accumulator; and a report comparing the two schemes&#x27; errors.</p>
+<h3>Background</h3>
+<p>Storing weights as int8 instead of float32 cuts memory by 4×, and int8 matmuls are fast on modern hardware. Absmax quantization maps the largest magnitude to ±127 and rounds everything else to the nearest step. The catch is outliers: one large weight sets a large step for everything sharing its scale. Giving each output row its own scale (<strong>per-channel</strong>, the &quot;vector-wise&quot; quantization of LLM.int8()) contains that damage.</p>
+<h3>Formula</h3>
+<p>For a group of weights w that share one scale:</p>
+<pre><code class="language-text">scale = max(max|w|, 1e-8) / 127
+w_q   = clip(round(w / scale), -127, 127)      stored as int8
+w_hat = w_q · scale                            dequantized
+</code></pre>
+<p>Rounding is round-half-to-even (<code>np.round</code> / <code>torch.round</code>), so the per-weight error is at most scale / 2.</p>
+<ul>
+<li><strong>Per-tensor</strong>: one scale for the whole matrix.</li>
+<li><strong>Per-channel</strong>: one scale per <strong>row</strong> of W, which has shape (d_out, d_in).</li>
+</ul>
+<p><strong>Int8 matmul</strong> for y = x · Wᵀ:</p>
+<ol>
+<li>Quantize the activations <strong>per row</strong> of x (one scale per token): x_q of shape (n, d_in) and s_x of shape (n,).</li>
+<li>Accumulate the integer products in int32: acc = x_q · W_qᵀ, shape (n, d_out).</li>
+<li>Rescale with both scales: y ≈ acc · s_x[:, None] · s_w[None, :].</li>
+</ol>
+<h3>Inputs</h3>
+<ul>
+<li><code>W</code>: (d_out, d_in) float array</li>
+<li><code>x</code>: (n, d_in) float array</li>
+<li><code>W_q</code>: (d_out, d_in) int8 array; <code>w_scales</code> / <code>scales</code>: (d_out,) float array (or a Python float in <code>dequantize</code>)</li>
+</ul>
+<h3>Expected return format</h3>
+<ul>
+<li><code>quantize_per_channel(W)</code> returns a tuple <code>(W_q, scales)</code>: an <strong>int8</strong> array of shape (d_out, d_in) and a float array of shape (d_out,)</li>
+<li><code>quantize_per_tensor(W)</code> returns <code>(W_q, scale)</code>: an int8 array and a Python float</li>
+<li><code>dequantize(W_q, scales)</code> returns a float array of W_q&#x27;s shape; <code>scales</code> is a (d_out,) array (one per row) or a scalar</li>
+<li><code>int8_matmul(x, W_q, w_scales)</code> returns an (n, d_out) float array approximating x · Wᵀ</li>
+<li><code>quantization_report(W)</code> returns a dictionary:
+<ul>
+<li><code>&#x27;per_channel_error&#x27;</code>: max |W - dequantize(*quantize_per_channel(W))| as a Python float</li>
+<li><code>&#x27;per_tensor_error&#x27;</code>: max |W - dequantize(*quantize_per_tensor(W))| as a Python float</li>
+</ul>
+</li>
+</ul>
+<h3>Edge cases and conventions</h3>
+<ul>
+<li>An all-zero row must not divide by zero: the 1e-8 floor on the absmax keeps it at 0.</li>
+<li>The symmetric range is [-127, 127]; -128 is never used.</li>
+<li>Exact halves round to even, e.g. 63.5 becomes 64 and 62.5 becomes 62.</li>
+</ul>
+<h3>Constraints</h3>
+<p>NumPy only, vectorized. Cast to int32 before the integer matmul: int8 products overflow int8 immediately.</p>
+<h3>Follow-up</h3>
+<ul>
+<li>Why do LLM activations need special care (outlier features), and how does LLM.int8() handle them with mixed precision?</li>
+<li>How do zero-point (asymmetric) quantization and 4-bit group-wise quantization (e.g. block size 64) change the error?</li>
+</ul></div><h2 class="text-2xl">Examples</h2><div><pre class="overflow-auto">Input: quantize_per_channel(np.array([[0.7, -1.2, 0.3], [2.0, 0.1, -0.5]]))
+Output: (array([[74, -127, 32], [127, 6, -32]], dtype=int8), array([0.009449, 0.015748]))</pre><p>Each row&#x27;s largest magnitude maps to ±127: scales are 1.2/127 and 2.0/127, and 0.7/0.009449 = 74.08 rounds to 74</p></div><div><pre class="overflow-auto">Input: quantization_report(np.array([[0.01, -0.02, 0.013], [5.0, -3.0, 1.7]]))
+Output: {&#x27;per_channel_error&#x27;: 0.007874, &#x27;per_tensor_error&#x27;: 0.01937}</pre><p>With one scale (5/127 = 0.039) the small first row quantizes to [0, -1, 0] and is nearly erased; per-row scales keep it</p></div><h2 id="practice" class="text-2xl">Practice in Python</h2><pre class="overflow-auto p-4 bg-gray-100 dark:bg-dark-800">import numpy as np
+
+def quantize_per_channel(W):
+    &quot;&quot;&quot;
+    Absmax-quantize each row of W with its own scale.
+
+    Args:
+        W: (d_out, d_in) float weights
+
+    Returns:
+        (W_q, scales): W_q int8 (d_out, d_in), scales float (d_out,)
+        with scales = max(row absmax, 1e-8) / 127
+    &quot;&quot;&quot;
+    # Your code here
+    pass
+
+
+def quantize_per_tensor(W):
+    &quot;&quot;&quot;
+    Absmax-quantize all of W with one scale.
+
+    Returns:
+        (W_q, scale): W_q int8 with W&#x27;s shape, scale a Python float
+    &quot;&quot;&quot;
+    # Your code here
+    pass
+
+
+def dequantize(W_q, scales):
+    &quot;&quot;&quot;
+    Map int8 values back to floats.
+
+    Args:
+        W_q: (d_out, d_in) int8 array
+        scales: (d_out,) per-row scales, or a single scalar
+
+    Returns:
+        (d_out, d_in) float array W_q * scale
+    &quot;&quot;&quot;
+    # Your code here
+    pass
+
+
+def int8_matmul(x, W_q, w_scales):
+    &quot;&quot;&quot;
+    Approximate x @ W.T with int8 operands.
+
+    Args:
+        x: (n, d_in) float activations (quantize per row)
+        W_q: (d_out, d_in) int8 weights
+        w_scales: (d_out,) per-row weight scales
+
+    Returns:
+        (n, d_out) float array
+    &quot;&quot;&quot;
+    # Your code here
+    pass
+
+
+def quantization_report(W):
+    &quot;&quot;&quot;Returns {&#x27;per_channel_error&#x27;: float, &#x27;per_tensor_error&#x27;: float} (max abs errors).&quot;&quot;&quot;
+    # Your code here
+    pass
+</pre><p>The interactive editor loads with Python and NumPy. Run your implementation against 8 tests, or use the progressive hints.</p><p><a href="/section/post-training">More exercises in this section →</a></p><noscript><p>JavaScript is required to execute Python, save progress, and use the interactive editor. Exercise descriptions and examples remain available here.</p></noscript></main><footer class="p-6 text-sm"><a href="https://itzsid.github.io/" target="_blank" rel="noopener noreferrer">Siddharth Choudhary</a> · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a> · <a href="https://github.com/mlgrind/mlgrind.github.io">GitHub</a></footer></div></div>
+    <script>
+      // Apply theme before React loads to prevent flash
+      (function() {
+        var saved = null;
+        try { saved = localStorage.getItem('ml-lab-dark-mode'); } catch (_) {}
+        if (saved === 'false') {
+          document.documentElement.classList.remove('dark');
+        }
+      })();
+    </script>
+  </body>
+</html>

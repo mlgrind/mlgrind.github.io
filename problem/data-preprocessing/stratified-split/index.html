@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+  <head>
+<script>history.replaceState(null,"",location.pathname.replace(/\/+$/,"")+location.search+location.hash)</script>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+    <!-- Primary Meta Tags -->
+    
+    
+    
+    <meta name="keywords" content="machine learning, ML, deep learning, neural networks, Python, NumPy, transformers, CNN, PyTorch, coding practice, interview prep, AI, artificial intelligence, learn ML, ML tutorials" />
+    <meta name="author" content="Siddharth Choudhary" />
+    <meta name="robots" content="index, follow" />
+    
+
+    <!-- Copyright -->
+    <meta name="copyright" content="Copyright 2024-2026 Siddharth Choudhary. All rights reserved." />
+    <meta name="rights" content="Educational content may not be reproduced without permission." />
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website" />
+    
+    
+    
+    
+    <meta property="og:site_name" content="ML Grind" />
+
+    <!-- Twitter -->
+    
+    
+    
+    
+    
+
+    <!-- Structured Data - Course/Learning Platform -->
+    
+    
+
+    <!-- Google Analytics (gtag.js) -->
+    <script>
+      (function() {
+        try {
+          if (navigator.doNotTrack === '1' || localStorage.getItem('mlgrind-analytics-disabled') === 'true') return;
+        } catch (_) { return; }
+        if (location.hostname === 'localhost' || location.hostname === '127.0.0.1') return;
+        window.dataLayer = window.dataLayer || [];
+        window.gtag = function(){dataLayer.push(arguments);};
+        gtag('js', new Date());
+        var config = {send_page_view: false, page_location: location.origin + location.pathname, allow_google_signals: false, allow_ad_personalization_signals: false};
+        var campaign = new URLSearchParams(location.search);
+        var fields = {utm_source: 'campaign_source', utm_medium: 'campaign_medium', utm_campaign: 'campaign_name', utm_content: 'campaign_content'};
+        Object.keys(fields).forEach(function(key) {
+          var value = campaign.get(key);
+          if (value && /^[a-zA-Z0-9_-]{1,64}$/.test(value)) config[fields[key]] = value;
+        });
+        gtag('config', 'G-08K80C8WQX', config);
+        var script = document.createElement('script');
+        script.async = true;
+        script.src = 'https://www.googletagmanager.com/gtag/js?id=G-08K80C8WQX';
+        document.head.appendChild(script);
+      })();
+    </script>
+
+    <!-- Single Page Apps for GitHub Pages -->
+    <script type="text/javascript">
+      (function(l) {
+        if (l.search[1] === '/' ) {
+          var decoded = l.search.slice(1).split('&').map(function(s) {
+            return s.replace(/~and~/g, '&')
+          }).join('?');
+          window.history.replaceState(null, null,
+              l.pathname.slice(0, -1) + decoded + l.hash
+          );
+        }
+      }(window.location))
+    </script>
+    <style>#boot-splash{z-index:9999;background:#f9fafb;justify-content:center;align-items:center;transition:opacity .2s;animation:.3s 8s forwards boot-hide;display:flex;position:fixed;inset:0}html.dark #boot-splash{background:#0c0f14}#boot-splash span{border:3px solid #6c5ce740;border-top-color:#6c5ce7;border-radius:50%;width:28px;height:28px;animation:.8s linear infinite boot-spin}@keyframes boot-spin{to{transform:rotate(360deg)}}@keyframes boot-hide{to{opacity:0;visibility:hidden}}</style>
+    <noscript><style>#boot-splash{display:none}</style></noscript>
+    <script type="module" crossorigin src="/assets/index-D9T1P59t.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/rolldown-runtime-BLXQ4ufn.js">
+    <link rel="modulepreload" crossorigin href="/assets/vendor-editor-wdsf-bJZ.js">
+    <link rel="modulepreload" crossorigin href="/assets/vendor-react-DJVwNNaf.js">
+    <link rel="modulepreload" crossorigin href="/assets/vendor-firebase-Bokn20pp.js">
+    <link rel="modulepreload" crossorigin href="/assets/problem-data-BG7MmzfT.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-Cv29USYb.css">
+  <title>Stratified Train/Val/Test Split - Data Preprocessing | ML Grind</title>
+<meta name="description" content="Implement Stratified Train/Val/Test Split from scratch in NumPy or PyTorch. A medium exercise with examples, hints and tests that run in your browser. No install or account needed." data-rh="true" />
+<link rel="canonical" href="https://mlgrind.dev/problem/data-preprocessing/stratified-split" data-rh="true" />
+<meta property="og:title" content="Stratified Train/Val/Test Split - Data Preprocessing | ML Grind" data-rh="true" />
+<meta property="og:description" content="Implement Stratified Train/Val/Test Split from scratch in NumPy or PyTorch. A medium exercise with examples, hints and tests that run in your browser. No install or account needed." data-rh="true" />
+<meta property="og:url" content="https://mlgrind.dev/problem/data-preprocessing/stratified-split" data-rh="true" />
+<meta property="og:image" content="https://mlgrind.dev/og-card.png" />
+<meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Stratified Train/Val/Test Split - Data Preprocessing | ML Grind" data-rh="true" />
+<meta name="twitter:description" content="Implement Stratified Train/Val/Test Split from scratch in NumPy or PyTorch. A medium exercise with examples, hints and tests that run in your browser. No install or account needed." data-rh="true" />
+<meta name="twitter:image" content="https://mlgrind.dev/og-card.png" />
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Stratified Train/Val/Test Split - Data Preprocessing","description":"Implement Stratified Train/Val/Test Split from scratch in NumPy or PyTorch. A medium exercise with examples, hints and tests that run in your browser. No install or account needed.","url":"https://mlgrind.dev/problem/data-preprocessing/stratified-split","isAccessibleForFree":true,"inLanguage":"en"}</script></head>
+  <body>
+    <div id="boot-splash" aria-hidden="true"><span></span></div>
+    <div id="root"><div class="min-h-screen bg-gray-50 dark:bg-dark-900 text-gray-900 dark:text-dark-100"><header class="p-6 border-b border-gray-200 dark:border-dark-500"><a href="/" class="font-semibold text-xl">ML Grind</a><nav class="flex flex-wrap gap-5 mt-3 text-sm"><a href="/">Curriculum</a><a href="/challenge">Seven-day challenge</a><a href="/scratchpad">Python scratchpad</a></nav></header><main class="max-w-4xl mx-auto p-6 space-y-6"><h1 class="font-display text-4xl">Stratified Train/Val/Test Split - Data Preprocessing</h1><p class="text-lg text-gray-600 dark:text-dark-200">Implement Stratified Train/Val/Test Split from scratch in NumPy or PyTorch. A medium exercise with examples, hints and tests that run in your browser. No install or account needed.</p><div class="prose dark:prose-invert max-w-none"><h2>Stratified Train/Val/Test Split</h2>
+<h3>What you&#x27;ll build</h3>
+<p><code>stratified_split(y, val_frac, test_frac, seed)</code>, which splits the sample indices <code>0 .. n-1</code> into train, validation and test sets <strong>class by class</strong>, so every split keeps the class proportions of the full dataset.</p>
+<h3>Background</h3>
+<p>A plain random split can leave a rare class badly under-represented, or missing entirely, from the validation or test set, which makes the metrics on those splits noisy or meaningless. Stratifying fixes the count of each class in each split. scikit-learn does this with <code>train_test_split(..., stratify=y)</code> (called twice for three splits); here the rounding rule is explicit so results are reproducible.</p>
+<h3>Algorithm</h3>
+<ol>
+<li>Create <strong>one</strong> generator before the loop: <code>rng = np.random.default_rng(seed)</code>.</li>
+<li>For each class <code>c</code> in <strong>ascending</strong> order (<code>np.unique(y)</code>):
+<ol>
+<li><code>idx_c = np.where(y == c)[0]</code> and <code>perm = rng.permutation(idx_c)</code>; let <code>n_c = len(idx_c)</code>.</li>
+<li><code>n_test = min(round_half_up(n_c * test_frac), n_c)</code></li>
+<li><code>n_val = min(round_half_up(n_c * val_frac), n_c - n_test)</code> (validation gives way when the class is too small)</li>
+<li>The first <code>n_test</code> entries of <code>perm</code> go to <strong>test</strong>, the next <code>n_val</code> to <strong>val</strong>, and the rest to <strong>train</strong>.</li>
+</ol>
+</li>
+<li>Concatenate the per-class pieces and <strong>sort</strong> each split&#x27;s indices in ascending order.</li>
+</ol>
+<h3>Rounding rule</h3>
+<p>Counts are rounded <strong>half up</strong>, per class: <code>round_half_up(v) = int(np.floor(v + 0.5))</code>, so <code>2.5 -&gt; 3</code> and <code>0.5 -&gt; 1</code>. Python&#x27;s built-in <code>round</code> uses banker&#x27;s rounding (<code>round(2.5) == 2</code>), so don&#x27;t use it here.</p>
+<h3>Inputs</h3>
+<ul>
+<li><code>y</code>: integer class labels, shape <code>(n,)</code></li>
+<li><code>val_frac</code>, <code>test_frac</code>: fractions in <code>[0, 1]</code> of <strong>each class</strong> to put in validation and test</li>
+<li><code>seed</code>: int seed for <code>np.random.default_rng</code></li>
+</ul>
+<h3>Expected Return Format</h3>
+<p>Return a dictionary with these keys:</p>
+<ul>
+<li><code>&#x27;train&#x27;</code>: sorted int array of training indices</li>
+<li><code>&#x27;val&#x27;</code>: sorted int array of validation indices</li>
+<li><code>&#x27;test&#x27;</code>: sorted int array of test indices</li>
+</ul>
+<h3>Guarantees and conventions</h3>
+<ul>
+<li>The three arrays are <strong>disjoint</strong> and together contain every index <code>0 .. n-1</code> exactly once.</li>
+<li>Each class&#x27;s count in each split is fixed by the rule above; only <em>which</em> samples go where depends on the seed.</li>
+<li>The same <code>seed</code> always gives the same split. The exact indices depend on drawing the permutations in ascending class order from a single generator.</li>
+</ul>
+<h3>Constraints</h3>
+<ul>
+<li>NumPy only; no sklearn.</li>
+</ul>
+<h3>Follow-up</h3>
+<ul>
+<li>How would you stratify a regression target? (Bin it into quantiles first.)</li>
+<li>How do you split when several rows belong to the same user? (Group-aware splits, e.g. <code>GroupKFold</code>, so a user never appears in both train and test.)</li>
+</ul></div><h2 class="text-2xl">Examples</h2><div><pre class="overflow-auto">Input: stratified_split(np.array([0]*10 + [1]*5), val_frac=0.2, test_frac=0.2, seed=0)
+Output: {&#x27;train&#x27;: [0, 1, 3, 5, 8, 9, 11, 13, 14], &#x27;val&#x27;: [2, 7, 12], &#x27;test&#x27;: [4, 6, 10]}</pre><p>Class 0 (10 samples): 2 test, 2 val, 6 train. Class 1 (5 samples): 1 test, 1 val, 3 train. Each split keeps the 2:1 ratio (arrays shown as lists).</p></div><div><pre class="overflow-auto">Input: stratified_split(np.array([0, 0, 0, 0, 0, 1, 1]), val_frac=0.1, test_frac=0.3, seed=0)
+Output: {&#x27;train&#x27;: [0, 1, 6], &#x27;val&#x27;: [3], &#x27;test&#x27;: [2, 4, 5]}</pre><p>Class 0: 5 * 0.3 = 1.5 rounds up to 2 test, 5 * 0.1 = 0.5 rounds up to 1 val. Class 1: 2 * 0.3 = 0.6 gives 1 test, 2 * 0.1 = 0.2 gives 0 val.</p></div><h2 id="practice" class="text-2xl">Practice in Python</h2><pre class="overflow-auto p-4 bg-gray-100 dark:bg-dark-800">import numpy as np
+
+def stratified_split(y, val_frac=0.15, test_frac=0.15, seed=0):
+    &quot;&quot;&quot;
+    Stratified train/val/test split.
+
+    Args:
+        y: Integer class labels, shape (n,)
+        val_frac: Fraction of each class to put in the validation set
+        test_frac: Fraction of each class to put in the test set
+        seed: Seed for np.random.default_rng
+
+    Returns:
+        dict with sorted int index arrays &#x27;train&#x27;, &#x27;val&#x27;, &#x27;test&#x27;
+    &quot;&quot;&quot;
+    # Your code here
+    pass
+</pre><p>The interactive editor loads with Python and NumPy. Run your implementation against 7 tests, or use the progressive hints.</p><p><a href="/section/data-preprocessing">More exercises in this section →</a></p><noscript><p>JavaScript is required to execute Python, save progress, and use the interactive editor. Exercise descriptions and examples remain available here.</p></noscript></main><footer class="p-6 text-sm"><a href="https://itzsid.github.io/" target="_blank" rel="noopener noreferrer">Siddharth Choudhary</a> · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a> · <a href="https://github.com/mlgrind/mlgrind.github.io">GitHub</a></footer></div></div>
+    <script>
+      // Apply theme before React loads to prevent flash
+      (function() {
+        var saved = null;
+        try { saved = localStorage.getItem('ml-lab-dark-mode'); } catch (_) {}
+        if (saved === 'false') {
+          document.documentElement.classList.remove('dark');
+        }
+      })();
+    </script>
+  </body>
+</html>

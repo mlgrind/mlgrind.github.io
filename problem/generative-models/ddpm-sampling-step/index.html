@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+  <head>
+<script>history.replaceState(null,"",location.pathname.replace(/\/+$/,"")+location.search+location.hash)</script>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+    <!-- Primary Meta Tags -->
+    
+    
+    
+    <meta name="keywords" content="machine learning, ML, deep learning, neural networks, Python, NumPy, transformers, CNN, PyTorch, coding practice, interview prep, AI, artificial intelligence, learn ML, ML tutorials" />
+    <meta name="author" content="Siddharth Choudhary" />
+    <meta name="robots" content="index, follow" />
+    
+
+    <!-- Copyright -->
+    <meta name="copyright" content="Copyright 2024-2026 Siddharth Choudhary. All rights reserved." />
+    <meta name="rights" content="Educational content may not be reproduced without permission." />
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website" />
+    
+    
+    
+    
+    <meta property="og:site_name" content="ML Grind" />
+
+    <!-- Twitter -->
+    
+    
+    
+    
+    
+
+    <!-- Structured Data - Course/Learning Platform -->
+    
+    
+
+    <!-- Google Analytics (gtag.js) -->
+    <script>
+      (function() {
+        try {
+          if (navigator.doNotTrack === '1' || localStorage.getItem('mlgrind-analytics-disabled') === 'true') return;
+        } catch (_) { return; }
+        if (location.hostname === 'localhost' || location.hostname === '127.0.0.1') return;
+        window.dataLayer = window.dataLayer || [];
+        window.gtag = function(){dataLayer.push(arguments);};
+        gtag('js', new Date());
+        var config = {send_page_view: false, page_location: location.origin + location.pathname, allow_google_signals: false, allow_ad_personalization_signals: false};
+        var campaign = new URLSearchParams(location.search);
+        var fields = {utm_source: 'campaign_source', utm_medium: 'campaign_medium', utm_campaign: 'campaign_name', utm_content: 'campaign_content'};
+        Object.keys(fields).forEach(function(key) {
+          var value = campaign.get(key);
+          if (value && /^[a-zA-Z0-9_-]{1,64}$/.test(value)) config[fields[key]] = value;
+        });
+        gtag('config', 'G-08K80C8WQX', config);
+        var script = document.createElement('script');
+        script.async = true;
+        script.src = 'https://www.googletagmanager.com/gtag/js?id=G-08K80C8WQX';
+        document.head.appendChild(script);
+      })();
+    </script>
+
+    <!-- Single Page Apps for GitHub Pages -->
+    <script type="text/javascript">
+      (function(l) {
+        if (l.search[1] === '/' ) {
+          var decoded = l.search.slice(1).split('&').map(function(s) {
+            return s.replace(/~and~/g, '&')
+          }).join('?');
+          window.history.replaceState(null, null,
+              l.pathname.slice(0, -1) + decoded + l.hash
+          );
+        }
+      }(window.location))
+    </script>
+    <style>#boot-splash{z-index:9999;background:#f9fafb;justify-content:center;align-items:center;transition:opacity .2s;animation:.3s 8s forwards boot-hide;display:flex;position:fixed;inset:0}html.dark #boot-splash{background:#0c0f14}#boot-splash span{border:3px solid #6c5ce740;border-top-color:#6c5ce7;border-radius:50%;width:28px;height:28px;animation:.8s linear infinite boot-spin}@keyframes boot-spin{to{transform:rotate(360deg)}}@keyframes boot-hide{to{opacity:0;visibility:hidden}}</style>
+    <noscript><style>#boot-splash{display:none}</style></noscript>
+    <script type="module" crossorigin src="/assets/index-D9T1P59t.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/rolldown-runtime-BLXQ4ufn.js">
+    <link rel="modulepreload" crossorigin href="/assets/vendor-editor-wdsf-bJZ.js">
+    <link rel="modulepreload" crossorigin href="/assets/vendor-react-DJVwNNaf.js">
+    <link rel="modulepreload" crossorigin href="/assets/vendor-firebase-Bokn20pp.js">
+    <link rel="modulepreload" crossorigin href="/assets/problem-data-BG7MmzfT.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-Cv29USYb.css">
+  <title>DDPM Reverse Sampling Step - Generative Models | ML Grind</title>
+<meta name="description" content="Implement DDPM Reverse Sampling Step from scratch in NumPy or PyTorch. A medium exercise with examples, hints and tests that run in your browser. No install or account needed." data-rh="true" />
+<link rel="canonical" href="https://mlgrind.dev/problem/generative-models/ddpm-sampling-step" data-rh="true" />
+<meta property="og:title" content="DDPM Reverse Sampling Step - Generative Models | ML Grind" data-rh="true" />
+<meta property="og:description" content="Implement DDPM Reverse Sampling Step from scratch in NumPy or PyTorch. A medium exercise with examples, hints and tests that run in your browser. No install or account needed." data-rh="true" />
+<meta property="og:url" content="https://mlgrind.dev/problem/generative-models/ddpm-sampling-step" data-rh="true" />
+<meta property="og:image" content="https://mlgrind.dev/og-card.png" />
+<meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="DDPM Reverse Sampling Step - Generative Models | ML Grind" data-rh="true" />
+<meta name="twitter:description" content="Implement DDPM Reverse Sampling Step from scratch in NumPy or PyTorch. A medium exercise with examples, hints and tests that run in your browser. No install or account needed." data-rh="true" />
+<meta name="twitter:image" content="https://mlgrind.dev/og-card.png" />
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"DDPM Reverse Sampling Step - Generative Models","description":"Implement DDPM Reverse Sampling Step from scratch in NumPy or PyTorch. A medium exercise with examples, hints and tests that run in your browser. No install or account needed.","url":"https://mlgrind.dev/problem/generative-models/ddpm-sampling-step","isAccessibleForFree":true,"inLanguage":"en"}</script></head>
+  <body>
+    <div id="boot-splash" aria-hidden="true"><span></span></div>
+    <div id="root"><div class="min-h-screen bg-gray-50 dark:bg-dark-900 text-gray-900 dark:text-dark-100"><header class="p-6 border-b border-gray-200 dark:border-dark-500"><a href="/" class="font-semibold text-xl">ML Grind</a><nav class="flex flex-wrap gap-5 mt-3 text-sm"><a href="/">Curriculum</a><a href="/challenge">Seven-day challenge</a><a href="/scratchpad">Python scratchpad</a></nav></header><main class="max-w-4xl mx-auto p-6 space-y-6"><h1 class="font-display text-4xl">DDPM Reverse Sampling Step - Generative Models</h1><p class="text-lg text-gray-600 dark:text-dark-200">Implement DDPM Reverse Sampling Step from scratch in NumPy or PyTorch. A medium exercise with examples, hints and tests that run in your browser. No install or account needed.</p><div class="prose dark:prose-invert max-w-none"><h2>One Reverse Step of DDPM</h2>
+<h3>What you&#x27;ll build</h3>
+<p>A single denoising step of DDPM sampling (Ho et al., 2020, Algorithm 2): given the current noisy sample <code>x_t</code> and the network&#x27;s noise prediction, produce <code>x_{t-1}</code>.</p>
+<h3>Background</h3>
+<p>Sampling starts from pure noise <code>x_T ~ N(0, I)</code> and applies this step T times. A network <code>ε_θ(x_t, t)</code> predicts the noise contained in <code>x_t</code>; the step removes the right fraction of it, rescales, and (except at the very end) injects a little fresh noise so the chain stays stochastic.</p>
+<h3>Formula</h3>
+<p>Schedule, with timesteps <strong>0-indexed</strong> into <code>betas</code> (t = 0 is the last, least noisy step):</p>
+<pre><code class="language-text">α_t = 1 − β_t
+ᾱ_t = α_0 · α_1 · ... · α_t                    # cumulative product
+</code></pre>
+<p>Reverse step:</p>
+<pre><code class="language-text">mean    = ( x_t − β_t / sqrt(1 − ᾱ_t) · ε_θ ) / sqrt(α_t)
+x_{t-1} = mean + σ_t · z,     σ_t = sqrt(β_t),  z ~ N(0, I)
+</code></pre>
+<ul>
+<li>Use <strong>σ_t² = β_t</strong> (the paper&#x27;s first choice; the alternative is the posterior variance <code>β̃_t = (1 − ᾱ_{t−1}) / (1 − ᾱ_t) · β_t</code>).</li>
+<li>At <strong>t = 0</strong> add no noise: return <code>mean</code>, and ignore <code>z</code>.</li>
+<li><code>z</code> is passed in, so the step is deterministic and testable.</li>
+</ul>
+<h3>Inputs</h3>
+<ul>
+<li><code>x_t</code>, <code>eps_pred</code>, <code>z</code>: float arrays of the same (any) shape</li>
+<li><code>t</code>: int in <code>[0, T−1]</code></li>
+<li><code>betas</code>: float array <code>(T,)</code></li>
+</ul>
+<h3>Expected return format</h3>
+<p><code>x_{t-1}</code>: float array with the shape of <code>x_t</code>.</p>
+<h3>Sanity check</h3>
+<p>At t = 0, <code>ᾱ_0 = α_0</code>. If <code>x = sqrt(α_0)·x_0 + sqrt(β_0)·ε</code> and the model predicts ε exactly, the step returns <code>x_0</code> exactly.</p>
+<h3>Constraints</h3>
+<p>NumPy only, vectorised over the sample.</p>
+<h3>Follow-up</h3>
+<ul>
+<li>Why does DDIM allow 50 steps instead of 1000? (A deterministic, non-Markovian sampler on the same trained model.)</li>
+<li>Where would classifier-free guidance plug in? (Replace <code>eps_pred</code>; see the next problem.)</li>
+</ul></div><h2 class="text-2xl">Examples</h2><div><pre class="overflow-auto">Input: x_t = [1.0, -0.5], eps_pred = [0.2, 0.4], t = 2, betas = [0.1, 0.2, 0.3], z = [0.5, -1.0]
+Output: [1.3673, -1.349]</pre><p>ᾱ_2 = 0.9 · 0.8 · 0.7 = 0.504; mean = (x_t − 0.3 / sqrt(0.496) · ε) / sqrt(0.7), then add sqrt(0.3) · z</p></div><div><pre class="overflow-auto">Input: Same inputs with t = 0
+Output: [0.9874, -0.6604]</pre><p>Final step: mean = (x_t − 0.1 / sqrt(0.1) · ε) / sqrt(0.9), and z is ignored</p></div><h2 id="practice" class="text-2xl">Practice in Python</h2><pre class="overflow-auto p-4 bg-gray-100 dark:bg-dark-800">import numpy as np
+
+def ddpm_step(x_t, eps_pred, t, betas, z):
+    &quot;&quot;&quot;
+    One reverse DDPM step with sigma_t^2 = beta_t.
+
+    Args:
+        x_t: current noisy sample
+        eps_pred: predicted noise ε_θ(x_t, t), same shape as x_t
+        t: timestep (int, 0-indexed into betas)
+        betas: (T,) noise schedule
+        z: standard normal noise, same shape as x_t (ignored at t = 0)
+
+    Returns:
+        x_{t-1}, same shape as x_t
+    &quot;&quot;&quot;
+    # Your code here
+    pass
+</pre><p>The interactive editor loads with Python and NumPy. Run your implementation against 4 tests, or use the progressive hints.</p><p><a href="/section/generative-models">More exercises in this section →</a></p><noscript><p>JavaScript is required to execute Python, save progress, and use the interactive editor. Exercise descriptions and examples remain available here.</p></noscript></main><footer class="p-6 text-sm"><a href="https://itzsid.github.io/" target="_blank" rel="noopener noreferrer">Siddharth Choudhary</a> · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a> · <a href="https://github.com/mlgrind/mlgrind.github.io">GitHub</a></footer></div></div>
+    <script>
+      // Apply theme before React loads to prevent flash
+      (function() {
+        var saved = null;
+        try { saved = localStorage.getItem('ml-lab-dark-mode'); } catch (_) {}
+        if (saved === 'false') {
+          document.documentElement.classList.remove('dark');
+        }
+      })();
+    </script>
+  </body>
+</html>

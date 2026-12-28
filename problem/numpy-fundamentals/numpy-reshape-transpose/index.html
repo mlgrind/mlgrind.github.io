@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+  <head>
+<script>history.replaceState(null,"",location.pathname.replace(/\/+$/,"")+location.search+location.hash)</script>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+    <!-- Primary Meta Tags -->
+    
+    
+    
+    <meta name="keywords" content="machine learning, ML, deep learning, neural networks, Python, NumPy, transformers, CNN, PyTorch, coding practice, interview prep, AI, artificial intelligence, learn ML, ML tutorials" />
+    <meta name="author" content="Siddharth Choudhary" />
+    <meta name="robots" content="index, follow" />
+    
+
+    <!-- Copyright -->
+    <meta name="copyright" content="Copyright 2024-2026 Siddharth Choudhary. All rights reserved." />
+    <meta name="rights" content="Educational content may not be reproduced without permission." />
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website" />
+    
+    
+    
+    
+    <meta property="og:site_name" content="ML Grind" />
+
+    <!-- Twitter -->
+    
+    
+    
+    
+    
+
+    <!-- Structured Data - Course/Learning Platform -->
+    
+    
+
+    <!-- Google Analytics (gtag.js) -->
+    <script>
+      (function() {
+        try {
+          if (navigator.doNotTrack === '1' || localStorage.getItem('mlgrind-analytics-disabled') === 'true') return;
+        } catch (_) { return; }
+        if (location.hostname === 'localhost' || location.hostname === '127.0.0.1') return;
+        window.dataLayer = window.dataLayer || [];
+        window.gtag = function(){dataLayer.push(arguments);};
+        gtag('js', new Date());
+        var config = {send_page_view: false, page_location: location.origin + location.pathname, allow_google_signals: false, allow_ad_personalization_signals: false};
+        var campaign = new URLSearchParams(location.search);
+        var fields = {utm_source: 'campaign_source', utm_medium: 'campaign_medium', utm_campaign: 'campaign_name', utm_content: 'campaign_content'};
+        Object.keys(fields).forEach(function(key) {
+          var value = campaign.get(key);
+          if (value && /^[a-zA-Z0-9_-]{1,64}$/.test(value)) config[fields[key]] = value;
+        });
+        gtag('config', 'G-08K80C8WQX', config);
+        var script = document.createElement('script');
+        script.async = true;
+        script.src = 'https://www.googletagmanager.com/gtag/js?id=G-08K80C8WQX';
+        document.head.appendChild(script);
+      })();
+    </script>
+
+    <!-- Single Page Apps for GitHub Pages -->
+    <script type="text/javascript">
+      (function(l) {
+        if (l.search[1] === '/' ) {
+          var decoded = l.search.slice(1).split('&').map(function(s) {
+            return s.replace(/~and~/g, '&')
+          }).join('?');
+          window.history.replaceState(null, null,
+              l.pathname.slice(0, -1) + decoded + l.hash
+          );
+        }
+      }(window.location))
+    </script>
+    <style>#boot-splash{z-index:9999;background:#f9fafb;justify-content:center;align-items:center;transition:opacity .2s;animation:.3s 8s forwards boot-hide;display:flex;position:fixed;inset:0}html.dark #boot-splash{background:#0c0f14}#boot-splash span{border:3px solid #6c5ce740;border-top-color:#6c5ce7;border-radius:50%;width:28px;height:28px;animation:.8s linear infinite boot-spin}@keyframes boot-spin{to{transform:rotate(360deg)}}@keyframes boot-hide{to{opacity:0;visibility:hidden}}</style>
+    <noscript><style>#boot-splash{display:none}</style></noscript>
+    <script type="module" crossorigin src="/assets/index-D9T1P59t.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/rolldown-runtime-BLXQ4ufn.js">
+    <link rel="modulepreload" crossorigin href="/assets/vendor-editor-wdsf-bJZ.js">
+    <link rel="modulepreload" crossorigin href="/assets/vendor-react-DJVwNNaf.js">
+    <link rel="modulepreload" crossorigin href="/assets/vendor-firebase-Bokn20pp.js">
+    <link rel="modulepreload" crossorigin href="/assets/problem-data-BG7MmzfT.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-Cv29USYb.css">
+  <title>Reshape and Transpose - NumPy Fundamentals | ML Grind</title>
+<meta name="description" content="Implement Reshape and Transpose from scratch in NumPy or PyTorch. A medium exercise with examples, hints and tests that run in your browser. No install or account needed." data-rh="true" />
+<link rel="canonical" href="https://mlgrind.dev/problem/numpy-fundamentals/numpy-reshape-transpose" data-rh="true" />
+<meta property="og:title" content="Reshape and Transpose - NumPy Fundamentals | ML Grind" data-rh="true" />
+<meta property="og:description" content="Implement Reshape and Transpose from scratch in NumPy or PyTorch. A medium exercise with examples, hints and tests that run in your browser. No install or account needed." data-rh="true" />
+<meta property="og:url" content="https://mlgrind.dev/problem/numpy-fundamentals/numpy-reshape-transpose" data-rh="true" />
+<meta property="og:image" content="https://mlgrind.dev/og-card.png" />
+<meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Reshape and Transpose - NumPy Fundamentals | ML Grind" data-rh="true" />
+<meta name="twitter:description" content="Implement Reshape and Transpose from scratch in NumPy or PyTorch. A medium exercise with examples, hints and tests that run in your browser. No install or account needed." data-rh="true" />
+<meta name="twitter:image" content="https://mlgrind.dev/og-card.png" />
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Reshape and Transpose - NumPy Fundamentals","description":"Implement Reshape and Transpose from scratch in NumPy or PyTorch. A medium exercise with examples, hints and tests that run in your browser. No install or account needed.","url":"https://mlgrind.dev/problem/numpy-fundamentals/numpy-reshape-transpose","isAccessibleForFree":true,"inLanguage":"en"}</script></head>
+  <body>
+    <div id="boot-splash" aria-hidden="true"><span></span></div>
+    <div id="root"><div class="min-h-screen bg-gray-50 dark:bg-dark-900 text-gray-900 dark:text-dark-100"><header class="p-6 border-b border-gray-200 dark:border-dark-500"><a href="/" class="font-semibold text-xl">ML Grind</a><nav class="flex flex-wrap gap-5 mt-3 text-sm"><a href="/">Curriculum</a><a href="/challenge">Seven-day challenge</a><a href="/scratchpad">Python scratchpad</a></nav></header><main class="max-w-4xl mx-auto p-6 space-y-6"><h1 class="font-display text-4xl">Reshape and Transpose - NumPy Fundamentals</h1><p class="text-lg text-gray-600 dark:text-dark-200">Implement Reshape and Transpose from scratch in NumPy or PyTorch. A medium exercise with examples, hints and tests that run in your browser. No install or account needed.</p><div class="prose dark:prose-invert max-w-none"><h2>Reshape and Transpose</h2>
+<h3>What you&#x27;ll build</h3>
+<p>A function <code>reshape_transpose(arr)</code> that reshapes a 24-element vector into 2D and 3D arrays, transposes them, and flattens back.</p>
+<h3>Background</h3>
+<p>Shape changes glue ML pipelines together: flattening images before a linear layer, splitting <code>d_model</code> into attention heads, moving channels between <code>(N, H, W, C)</code> and <code>(N, C, H, W)</code>. Mixing up <strong>reshape</strong> (same order, new grouping) and <strong>transpose</strong> (same data, axes reordered) is one of the most common silent bugs.</p>
+<h3>Key ideas</h3>
+<ul>
+<li>NumPy stores arrays in row-major (C) order: the <strong>last</strong> axis changes fastest.</li>
+<li><code>reshape</code> keeps that order and regroups it. In a <code>(4, 6)</code> array, entry <code>[i, j]</code> is element <code>6*i + j</code> of the vector; in a <code>(2, 3, 4)</code> array, entry <code>[i, j, k]</code> is element <code>12*i + 4*j + k</code>. One dimension may be <code>-1</code> (&quot;infer it&quot;).</li>
+<li><code>transpose</code> reorders axes: <code>out = a.transpose(2, 1, 0)</code> means <code>out[k, j, i] = a[i, j, k]</code>. For 2D, <code>a.T[j, i] = a[i, j]</code>. No data moves; only the strides change.</li>
+<li><code>flatten()</code> reads an array back out in row-major order (always a copy); <code>ravel()</code> does the same but returns a view when it can.</li>
+</ul>
+<h3>Inputs</h3>
+<ul>
+<li><code>arr</code>: 1D array of exactly 24 elements (the tests mostly use <code>np.arange(24)</code>).</li>
+</ul>
+<h3>Expected Return Format</h3>
+<p>Return a dictionary with these keys:</p>
+<ul>
+<li><code>&#x27;arr_2d&#x27;</code>: <code>arr</code> reshaped to <code>(4, 6)</code></li>
+<li><code>&#x27;arr_3d&#x27;</code>: <code>arr</code> reshaped to <code>(2, 3, 4)</code></li>
+<li><code>&#x27;arr_2d_transposed&#x27;</code>: transpose of <code>arr_2d</code>, shape <code>(6, 4)</code></li>
+<li><code>&#x27;arr_3d_swapped&#x27;</code>: <code>arr_3d</code> with its axes reversed, <code>transpose(2, 1, 0)</code>, shape <code>(4, 3, 2)</code></li>
+<li><code>&#x27;arr_flat&#x27;</code>: <code>arr_2d</code> flattened back to 1D in row-major order, shape <code>(24,)</code> (equal to the input)</li>
+</ul>
+<h3>Edge cases and conventions</h3>
+<ul>
+<li><code>arr_2d.reshape(6, 4)</code> has the right shape but is <strong>not</strong> the transpose: its first row is <code>[0, 1, 2, 3]</code>, while the transpose&#x27;s first row is <code>[0, 6, 12, 18]</code>.</li>
+<li>Flattening the transposed array gives a different order (<code>[0, 6, 12, 18, 1, ...]</code>), which is why <code>&#x27;arr_flat&#x27;</code> flattens <code>arr_2d</code>.</li>
+</ul>
+<h3>Constraints</h3>
+<p>Use <code>reshape</code>, <code>transpose</code>/<code>.T</code> and <code>flatten</code>/<code>ravel</code>; no loops.</p>
+<h3>Follow-up</h3>
+<ul>
+<li>Convert a batch of images from <code>(N, H, W, C)</code> to <code>(N, C, H, W)</code>. Which axis order do you pass to <code>transpose</code>?</li>
+<li>Why does <code>.view(...)</code> on a transposed tensor fail in PyTorch, while <code>.reshape(...)</code> works?</li>
+</ul></div><h2 class="text-2xl">Examples</h2><div><pre class="overflow-auto">Input: reshape_transpose(np.arange(24))[&quot;arr_2d_transposed&quot;][:2]
+Output: array([[ 0,  6, 12, 18],
+       [ 1,  7, 13, 19]])</pre><p>Row j of the transpose is column j of arr_2d.</p></div><div><pre class="overflow-auto">Input: reshape_transpose(np.arange(24))[&quot;arr_3d_swapped&quot;][:, 0, :]
+Output: array([[ 0, 12],
+       [ 1, 13],
+       [ 2, 14],
+       [ 3, 15]])</pre><p>out[k, 0, i] = arr_3d[i, 0, k] = 12*i + k.</p></div><div><pre class="overflow-auto">Input: reshape_transpose(np.arange(24))[&quot;arr_3d&quot;].shape
+Output: (2, 3, 4)</pre><p>The same 24 values, grouped as 2 blocks of 3 rows of 4.</p></div><h2 id="practice" class="text-2xl">Practice in Python</h2><pre class="overflow-auto p-4 bg-gray-100 dark:bg-dark-800">import numpy as np
+
+def reshape_transpose(arr: np.ndarray) -&gt; dict:
+    &quot;&quot;&quot;
+    Reshape, transpose and flatten a 24-element array.
+
+    Args:
+        arr: 1D array of 24 elements
+
+    Returns:
+        dict with keys:
+            &#x27;arr_2d&#x27;:            arr reshaped to (4, 6)
+            &#x27;arr_3d&#x27;:            arr reshaped to (2, 3, 4)
+            &#x27;arr_2d_transposed&#x27;: arr_2d transposed, shape (6, 4)
+            &#x27;arr_3d_swapped&#x27;:    arr_3d with axes reversed (2, 1, 0), shape (4, 3, 2)
+            &#x27;arr_flat&#x27;:          arr_2d flattened back to shape (24,)
+    &quot;&quot;&quot;
+    # Your code here
+    pass
+</pre><p>The interactive editor loads with Python and NumPy. Run your implementation against 9 tests, or use the progressive hints.</p><p><a href="/section/numpy-fundamentals">More exercises in this section →</a></p><noscript><p>JavaScript is required to execute Python, save progress, and use the interactive editor. Exercise descriptions and examples remain available here.</p></noscript></main><footer class="p-6 text-sm"><a href="https://itzsid.github.io/" target="_blank" rel="noopener noreferrer">Siddharth Choudhary</a> · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a> · <a href="https://github.com/mlgrind/mlgrind.github.io">GitHub</a></footer></div></div>
+    <script>
+      // Apply theme before React loads to prevent flash
+      (function() {
+        var saved = null;
+        try { saved = localStorage.getItem('ml-lab-dark-mode'); } catch (_) {}
+        if (saved === 'false') {
+          document.documentElement.classList.remove('dark');
+        }
+      })();
+    </script>
+  </body>
+</html>

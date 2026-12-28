@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+  <head>
+<script>history.replaceState(null,"",location.pathname.replace(/\/+$/,"")+location.search+location.hash)</script>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+    <!-- Primary Meta Tags -->
+    
+    
+    
+    <meta name="keywords" content="machine learning, ML, deep learning, neural networks, Python, NumPy, transformers, CNN, PyTorch, coding practice, interview prep, AI, artificial intelligence, learn ML, ML tutorials" />
+    <meta name="author" content="Siddharth Choudhary" />
+    <meta name="robots" content="index, follow" />
+    
+
+    <!-- Copyright -->
+    <meta name="copyright" content="Copyright 2024-2026 Siddharth Choudhary. All rights reserved." />
+    <meta name="rights" content="Educational content may not be reproduced without permission." />
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website" />
+    
+    
+    
+    
+    <meta property="og:site_name" content="ML Grind" />
+
+    <!-- Twitter -->
+    
+    
+    
+    
+    
+
+    <!-- Structured Data - Course/Learning Platform -->
+    
+    
+
+    <!-- Google Analytics (gtag.js) -->
+    <script>
+      (function() {
+        try {
+          if (navigator.doNotTrack === '1' || localStorage.getItem('mlgrind-analytics-disabled') === 'true') return;
+        } catch (_) { return; }
+        if (location.hostname === 'localhost' || location.hostname === '127.0.0.1') return;
+        window.dataLayer = window.dataLayer || [];
+        window.gtag = function(){dataLayer.push(arguments);};
+        gtag('js', new Date());
+        var config = {send_page_view: false, page_location: location.origin + location.pathname, allow_google_signals: false, allow_ad_personalization_signals: false};
+        var campaign = new URLSearchParams(location.search);
+        var fields = {utm_source: 'campaign_source', utm_medium: 'campaign_medium', utm_campaign: 'campaign_name', utm_content: 'campaign_content'};
+        Object.keys(fields).forEach(function(key) {
+          var value = campaign.get(key);
+          if (value && /^[a-zA-Z0-9_-]{1,64}$/.test(value)) config[fields[key]] = value;
+        });
+        gtag('config', 'G-08K80C8WQX', config);
+        var script = document.createElement('script');
+        script.async = true;
+        script.src = 'https://www.googletagmanager.com/gtag/js?id=G-08K80C8WQX';
+        document.head.appendChild(script);
+      })();
+    </script>
+
+    <!-- Single Page Apps for GitHub Pages -->
+    <script type="text/javascript">
+      (function(l) {
+        if (l.search[1] === '/' ) {
+          var decoded = l.search.slice(1).split('&').map(function(s) {
+            return s.replace(/~and~/g, '&')
+          }).join('?');
+          window.history.replaceState(null, null,
+              l.pathname.slice(0, -1) + decoded + l.hash
+          );
+        }
+      }(window.location))
+    </script>
+    <style>#boot-splash{z-index:9999;background:#f9fafb;justify-content:center;align-items:center;transition:opacity .2s;animation:.3s 8s forwards boot-hide;display:flex;position:fixed;inset:0}html.dark #boot-splash{background:#0c0f14}#boot-splash span{border:3px solid #6c5ce740;border-top-color:#6c5ce7;border-radius:50%;width:28px;height:28px;animation:.8s linear infinite boot-spin}@keyframes boot-spin{to{transform:rotate(360deg)}}@keyframes boot-hide{to{opacity:0;visibility:hidden}}</style>
+    <noscript><style>#boot-splash{display:none}</style></noscript>
+    <script type="module" crossorigin src="/assets/index-D9T1P59t.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/rolldown-runtime-BLXQ4ufn.js">
+    <link rel="modulepreload" crossorigin href="/assets/vendor-editor-wdsf-bJZ.js">
+    <link rel="modulepreload" crossorigin href="/assets/vendor-react-DJVwNNaf.js">
+    <link rel="modulepreload" crossorigin href="/assets/vendor-firebase-Bokn20pp.js">
+    <link rel="modulepreload" crossorigin href="/assets/problem-data-BG7MmzfT.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-Cv29USYb.css">
+  <title>VAE Loss Function - Generative Models | ML Grind</title>
+<meta name="description" content="Implement VAE Loss Function from scratch in NumPy or PyTorch. A medium exercise with examples, hints and tests that run in your browser. No install or account needed." data-rh="true" />
+<link rel="canonical" href="https://mlgrind.dev/problem/generative-models/vae-loss" data-rh="true" />
+<meta property="og:title" content="VAE Loss Function - Generative Models | ML Grind" data-rh="true" />
+<meta property="og:description" content="Implement VAE Loss Function from scratch in NumPy or PyTorch. A medium exercise with examples, hints and tests that run in your browser. No install or account needed." data-rh="true" />
+<meta property="og:url" content="https://mlgrind.dev/problem/generative-models/vae-loss" data-rh="true" />
+<meta property="og:image" content="https://mlgrind.dev/og-card.png" />
+<meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="VAE Loss Function - Generative Models | ML Grind" data-rh="true" />
+<meta name="twitter:description" content="Implement VAE Loss Function from scratch in NumPy or PyTorch. A medium exercise with examples, hints and tests that run in your browser. No install or account needed." data-rh="true" />
+<meta name="twitter:image" content="https://mlgrind.dev/og-card.png" />
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"VAE Loss Function - Generative Models","description":"Implement VAE Loss Function from scratch in NumPy or PyTorch. A medium exercise with examples, hints and tests that run in your browser. No install or account needed.","url":"https://mlgrind.dev/problem/generative-models/vae-loss","isAccessibleForFree":true,"inLanguage":"en"}</script></head>
+  <body>
+    <div id="boot-splash" aria-hidden="true"><span></span></div>
+    <div id="root"><div class="min-h-screen bg-gray-50 dark:bg-dark-900 text-gray-900 dark:text-dark-100"><header class="p-6 border-b border-gray-200 dark:border-dark-500"><a href="/" class="font-semibold text-xl">ML Grind</a><nav class="flex flex-wrap gap-5 mt-3 text-sm"><a href="/">Curriculum</a><a href="/challenge">Seven-day challenge</a><a href="/scratchpad">Python scratchpad</a></nav></header><main class="max-w-4xl mx-auto p-6 space-y-6"><h1 class="font-display text-4xl">VAE Loss Function - Generative Models</h1><p class="text-lg text-gray-600 dark:text-dark-200">Implement VAE Loss Function from scratch in NumPy or PyTorch. A medium exercise with examples, hints and tests that run in your browser. No install or account needed.</p><div class="prose dark:prose-invert max-w-none"><h2>VAE Loss (Negative ELBO)</h2>
+<h3>What you&#x27;ll build</h3>
+<p>The training loss of a Gaussian VAE: a reconstruction term plus the KL divergence between the encoder&#x27;s distribution and the standard-normal prior.</p>
+<h3>Background</h3>
+<p>Maximising the evidence lower bound (ELBO) is the same as minimising</p>
+<pre><code class="language-text">L = E_q[ -log p(x | z) ] + KL( q(z | x) || N(0, I) )
+</code></pre>
+<p>The first term makes the decoder reproduce its input; the second keeps every posterior close to the prior, so random <code>z ~ N(0, I)</code> decode to realistic samples. With a Gaussian decoder the first term becomes a squared error; with a diagonal-Gaussian encoder the KL has a closed form.</p>
+<h3>Formula</h3>
+<p>For example <code>i</code> with latent dimension <code>d</code>:</p>
+<pre><code class="language-text">KL_i = -0.5 · Σ_{j=1..d} ( 1 + log_var_ij − mu_ij² − exp(log_var_ij) )
+</code></pre>
+<p>This course uses the standard convention (Kingma &amp; Welling; the official PyTorch VAE example), averaged over the batch:</p>
+<ul>
+<li><code>recon_loss = mean((x − x_reconstructed)²)</code> over <strong>all</strong> elements (plain MSE)</li>
+<li><code>kl_loss = mean_i KL_i</code>: <strong>sum over latent dims, mean over the batch</strong></li>
+<li><code>total_loss = recon_loss + kl_loss</code></li>
+</ul>
+<p>The capstone <strong>E2E: Variational Autoencoder</strong> uses exactly the same convention.</p>
+<h3>Inputs</h3>
+<ul>
+<li><code>x</code>, <code>x_reconstructed</code>: float arrays <code>(batch, features)</code></li>
+<li><code>mu</code>, <code>log_var</code>: float arrays <code>(batch, latent_dim)</code></li>
+</ul>
+<h3>Expected return format</h3>
+<p>A tuple of three Python floats, each rounded to 4 decimals, in this order:
+<code>(total_loss, recon_loss, kl_loss)</code></p>
+<h3>Edge cases</h3>
+<ul>
+<li><code>mu = 0</code>, <code>log_var = 0</code> (posterior equals the prior) gives <code>kl_loss = 0.0</code>.</li>
+<li>Each latent dim&#x27;s KL is ≥ 0, so <code>kl_loss ≥ 0</code>.</li>
+</ul>
+<h3>Constraints</h3>
+<p>NumPy only, vectorised.</p>
+<h3>Follow-up</h3>
+<ul>
+<li>Why weight the KL with β (β-VAE), and what is &quot;posterior collapse&quot;?</li>
+<li>How does the loss change for binary data (BCE reconstruction)?</li>
+</ul></div><h2 class="text-2xl">Examples</h2><div><pre class="overflow-auto">Input: x = [[1.0, 2.0]], x_reconstructed = [[0.0, 0.0]], mu = [[0.5, -0.5]], log_var = [[0.0, 1.0]]
+Output: (3.1091, 2.5, 0.6091)</pre><p>recon = (1 + 4) / 2 = 2.5; KL = -0.5·[(1 + 0 − 0.25 − 1) + (1 + 1 − 0.25 − e)] = 0.6091</p></div><div><pre class="overflow-auto">Input: x = x_reconstructed = zeros((2, 3)), mu = [[1.0, 1.0], [0.0, 0.0]], log_var = zeros((2, 2))
+Output: (0.5, 0.0, 0.5)</pre><p>Row 0 has KL 0.5 + 0.5 = 1 (summed over latent dims), row 1 has 0; the batch mean is 0.5</p></div><h2 id="practice" class="text-2xl">Practice in Python</h2><pre class="overflow-auto p-4 bg-gray-100 dark:bg-dark-800">import numpy as np
+
+def vae_loss(x, x_reconstructed, mu, log_var):
+    &quot;&quot;&quot;
+    Compute the VAE loss (negative ELBO).
+
+    Args:
+        x: Original input, shape (batch, features)
+        x_reconstructed: Decoder output, shape (batch, features)
+        mu: Latent mean, shape (batch, latent_dim)
+        log_var: Latent log variance, shape (batch, latent_dim)
+
+    Returns:
+        (total_loss, recon_loss, kl_loss): Python floats rounded to 4 decimals.
+        recon_loss is the MSE over all elements; kl_loss sums over latent dims
+        and averages over the batch; total_loss = recon_loss + kl_loss.
+    &quot;&quot;&quot;
+    # Your code here
+    pass
+</pre><p>The interactive editor loads with Python and NumPy. Run your implementation against 7 tests, or use the progressive hints.</p><p><a href="/section/generative-models">More exercises in this section →</a></p><noscript><p>JavaScript is required to execute Python, save progress, and use the interactive editor. Exercise descriptions and examples remain available here.</p></noscript></main><footer class="p-6 text-sm"><a href="https://itzsid.github.io/" target="_blank" rel="noopener noreferrer">Siddharth Choudhary</a> · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a> · <a href="https://github.com/mlgrind/mlgrind.github.io">GitHub</a></footer></div></div>
+    <script>
+      // Apply theme before React loads to prevent flash
+      (function() {
+        var saved = null;
+        try { saved = localStorage.getItem('ml-lab-dark-mode'); } catch (_) {}
+        if (saved === 'false') {
+          document.documentElement.classList.remove('dark');
+        }
+      })();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+  <head>
+<script>history.replaceState(null,"",location.pathname.replace(/\/+$/,"")+location.search+location.hash)</script>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+    <!-- Primary Meta Tags -->
+    
+    
+    
+    <meta name="keywords" content="machine learning, ML, deep learning, neural networks, Python, NumPy, transformers, CNN, PyTorch, coding practice, interview prep, AI, artificial intelligence, learn ML, ML tutorials" />
+    <meta name="author" content="Siddharth Choudhary" />
+    <meta name="robots" content="index, follow" />
+    
+
+    <!-- Copyright -->
+    <meta name="copyright" content="Copyright 2024-2026 Siddharth Choudhary. All rights reserved." />
+    <meta name="rights" content="Educational content may not be reproduced without permission." />
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website" />
+    
+    
+    
+    
+    <meta property="og:site_name" content="ML Grind" />
+
+    <!-- Twitter -->
+    
+    
+    
+    
+    
+
+    <!-- Structured Data - Course/Learning Platform -->
+    
+    
+
+    <!-- Google Analytics (gtag.js) -->
+    <script>
+      (function() {
+        try {
+          if (navigator.doNotTrack === '1' || localStorage.getItem('mlgrind-analytics-disabled') === 'true') return;
+        } catch (_) { return; }
+        if (location.hostname === 'localhost' || location.hostname === '127.0.0.1') return;
+        window.dataLayer = window.dataLayer || [];
+        window.gtag = function(){dataLayer.push(arguments);};
+        gtag('js', new Date());
+        var config = {send_page_view: false, page_location: location.origin + location.pathname, allow_google_signals: false, allow_ad_personalization_signals: false};
+        var campaign = new URLSearchParams(location.search);
+        var fields = {utm_source: 'campaign_source', utm_medium: 'campaign_medium', utm_campaign: 'campaign_name', utm_content: 'campaign_content'};
+        Object.keys(fields).forEach(function(key) {
+          var value = campaign.get(key);
+          if (value && /^[a-zA-Z0-9_-]{1,64}$/.test(value)) config[fields[key]] = value;
+        });
+        gtag('config', 'G-08K80C8WQX', config);
+        var script = document.createElement('script');
+        script.async = true;
+        script.src = 'https://www.googletagmanager.com/gtag/js?id=G-08K80C8WQX';
+        document.head.appendChild(script);
+      })();
+    </script>
+
+    <!-- Single Page Apps for GitHub Pages -->
+    <script type="text/javascript">
+      (function(l) {
+        if (l.search[1] === '/' ) {
+          var decoded = l.search.slice(1).split('&').map(function(s) {
+            return s.replace(/~and~/g, '&')
+          }).join('?');
+          window.history.replaceState(null, null,
+              l.pathname.slice(0, -1) + decoded + l.hash
+          );
+        }
+      }(window.location))
+    </script>
+    <style>#boot-splash{z-index:9999;background:#f9fafb;justify-content:center;align-items:center;transition:opacity .2s;animation:.3s 8s forwards boot-hide;display:flex;position:fixed;inset:0}html.dark #boot-splash{background:#0c0f14}#boot-splash span{border:3px solid #6c5ce740;border-top-color:#6c5ce7;border-radius:50%;width:28px;height:28px;animation:.8s linear infinite boot-spin}@keyframes boot-spin{to{transform:rotate(360deg)}}@keyframes boot-hide{to{opacity:0;visibility:hidden}}</style>
+    <noscript><style>#boot-splash{display:none}</style></noscript>
+    <script type="module" crossorigin src="/assets/index-D9T1P59t.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/rolldown-runtime-BLXQ4ufn.js">
+    <link rel="modulepreload" crossorigin href="/assets/vendor-editor-wdsf-bJZ.js">
+    <link rel="modulepreload" crossorigin href="/assets/vendor-react-DJVwNNaf.js">
+    <link rel="modulepreload" crossorigin href="/assets/vendor-firebase-Bokn20pp.js">
+    <link rel="modulepreload" crossorigin href="/assets/problem-data-BG7MmzfT.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-Cv29USYb.css">
+  <title>Multi-Head Attention with Einsum - Einstein Summation (Einsum) | ML Grind</title>
+<meta name="description" content="Implement Multi-Head Attention with Einsum from scratch in NumPy or PyTorch. A hard exercise with examples, hints and tests that run in your browser. No install or account needed." data-rh="true" />
+<link rel="canonical" href="https://mlgrind.dev/problem/einsum/einsum-advanced" data-rh="true" />
+<meta property="og:title" content="Multi-Head Attention with Einsum - Einstein Summation (Einsum) | ML Grind" data-rh="true" />
+<meta property="og:description" content="Implement Multi-Head Attention with Einsum from scratch in NumPy or PyTorch. A hard exercise with examples, hints and tests that run in your browser. No install or account needed." data-rh="true" />
+<meta property="og:url" content="https://mlgrind.dev/problem/einsum/einsum-advanced" data-rh="true" />
+<meta property="og:image" content="https://mlgrind.dev/og-card.png" />
+<meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Multi-Head Attention with Einsum - Einstein Summation (Einsum) | ML Grind" data-rh="true" />
+<meta name="twitter:description" content="Implement Multi-Head Attention with Einsum from scratch in NumPy or PyTorch. A hard exercise with examples, hints and tests that run in your browser. No install or account needed." data-rh="true" />
+<meta name="twitter:image" content="https://mlgrind.dev/og-card.png" />
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Multi-Head Attention with Einsum - Einstein Summation (Einsum)","description":"Implement Multi-Head Attention with Einsum from scratch in NumPy or PyTorch. A hard exercise with examples, hints and tests that run in your browser. No install or account needed.","url":"https://mlgrind.dev/problem/einsum/einsum-advanced","isAccessibleForFree":true,"inLanguage":"en"}</script></head>
+  <body>
+    <div id="boot-splash" aria-hidden="true"><span></span></div>
+    <div id="root"><div class="min-h-screen bg-gray-50 dark:bg-dark-900 text-gray-900 dark:text-dark-100"><header class="p-6 border-b border-gray-200 dark:border-dark-500"><a href="/" class="font-semibold text-xl">ML Grind</a><nav class="flex flex-wrap gap-5 mt-3 text-sm"><a href="/">Curriculum</a><a href="/challenge">Seven-day challenge</a><a href="/scratchpad">Python scratchpad</a></nav></header><main class="max-w-4xl mx-auto p-6 space-y-6"><h1 class="font-display text-4xl">Multi-Head Attention with Einsum - Einstein Summation (Einsum)</h1><p class="text-lg text-gray-600 dark:text-dark-200">Implement Multi-Head Attention with Einsum from scratch in NumPy or PyTorch. A hard exercise with examples, hints and tests that run in your browser. No install or account needed.</p><div class="prose dark:prose-invert max-w-none"><h2>Multi-Head Attention with Einsum</h2>
+<h3>What you&#x27;ll build</h3>
+<p>A function <code>multi_head_attention_einsum(Q, K, V, num_heads)</code> that splits <code>d_model</code> into heads, runs scaled dot-product attention in every head at once with einsum, and merges the heads back.</p>
+<h3>Background</h3>
+<p>Multi-head attention lets each head attend to different positions using its own slice of the features. The usual implementation reshapes to <code>(batch, seq, heads, d_k)</code> and then transposes to <code>(batch, heads, seq, d_k)</code> before two batched matmuls. With einsum you can skip the transposes: put the head letter <code>h</code> where it already is and let the subscripts reorder axes for you. This problem covers only the attention core; the learned projections <code>W_Q</code>, <code>W_K</code>, <code>W_V</code>, <code>W_O</code> of a full layer are left out (see <strong>Multi-Head Attention</strong> in the Transformers section).</p>
+<h3>Algorithm</h3>
+<p>Let <code>H = num_heads</code> and <code>d_k = d_model / H</code>.</p>
+<ol>
+<li><strong>Split heads</strong>: reshape <code>Q</code> to <code>(batch, seq_q, H, d_k)</code> and <code>K</code>, <code>V</code> to <code>(batch, seq_k, H, d_k)</code>. Head <code>h</code> owns feature channels <code>h*d_k</code> to <code>(h+1)*d_k - 1</code>.</li>
+<li><strong>Scores per head</strong>:
+<pre><code class="language-text">scores[b, h, q, k] = sum_d Q[b, q, h, d] * K[b, k, h, d] / sqrt(d_k)     einsum &#x27;bqhd,bkhd-&gt;bhqk&#x27;
+</code></pre>
+</li>
+<li><strong>Softmax</strong> over the key axis (last axis) of <code>scores</code>, giving <code>A</code> of shape <code>(batch, H, seq_q, seq_k)</code>.</li>
+<li><strong>Weighted values</strong>:
+<pre><code class="language-text">out[b, q, h, d] = sum_k A[b, h, q, k] * V[b, k, h, d]                   einsum &#x27;bhqk,bkhd-&gt;bqhd&#x27;
+</code></pre>
+</li>
+<li><strong>Merge heads</strong>: reshape <code>out</code> to <code>(batch, seq_q, d_model)</code>.</li>
+</ol>
+<h3>Inputs</h3>
+<ul>
+<li><code>Q</code>: queries, float array of shape <code>(batch, seq_q, d_model)</code></li>
+<li><code>K</code>: keys, float array of shape <code>(batch, seq_k, d_model)</code></li>
+<li><code>V</code>: values, float array of shape <code>(batch, seq_k, d_model)</code></li>
+<li><code>num_heads</code>: positive integer that divides <code>d_model</code></li>
+</ul>
+<h3>Expected Return Format</h3>
+<p>A float array of shape <code>(batch, seq_q, d_model)</code>. Output channels <code>h*d_k .. (h+1)*d_k - 1</code> come from head <code>h</code>.</p>
+<h3>Edge cases and conventions</h3>
+<ul>
+<li>Scale by <code>sqrt(d_k)</code> (the per-head size), not <code>sqrt(d_model)</code>.</li>
+<li>Use a numerically stable softmax (subtract the row max before <code>exp</code>).</li>
+<li>With <code>num_heads = 1</code> the result is plain single-head attention.</li>
+</ul>
+<h3>Constraints</h3>
+<p>Use <code>reshape</code> and <code>np.einsum</code>; no explicit <code>transpose</code>, no loops over heads.</p>
+<h3>Follow-up</h3>
+<ul>
+<li>Count the FLOPs: does splitting into <code>H</code> heads change the total cost compared with one head of size <code>d_model</code>?</li>
+<li>How would you add a causal mask, and in which step?</li>
+</ul></div><h2 class="text-2xl">Examples</h2><div><pre class="overflow-auto">Input: X = np.array([[[1., 0.], [0., 1.]]])    # (batch=1, seq=2, d_model=2)
+np.round(multi_head_attention_einsum(X, X, X, 2), 4)
+Output: array([[[0.7311, 0.5   ],
+        [0.5   , 0.7311]]])</pre><p>Head 0 sees channel 0: query 0 scores the keys [1, 0], softmax [0.731, 0.269], output 0.731. Head 1 sees channel 1: query 0 scores [0, 0], uniform weights, output 0.5.</p></div><div><pre class="overflow-auto">Input: np.round(multi_head_attention_einsum(X, X, X, 1), 4)
+Output: array([[[0.6698, 0.3302],
+        [0.3302, 0.6698]]])</pre><p>With one head every channel shares the same weights: softmax([1, 0] / sqrt(2)) = [0.670, 0.330].</p></div><h2 id="practice" class="text-2xl">Practice in Python</h2><pre class="overflow-auto p-4 bg-gray-100 dark:bg-dark-800">import numpy as np
+
+def multi_head_attention_einsum(Q: np.ndarray, K: np.ndarray, V: np.ndarray,
+                                 num_heads: int) -&gt; np.ndarray:
+    &quot;&quot;&quot;
+    Multi-head scaled dot-product attention using einsum (no projections).
+
+    Args:
+        Q: Queries (batch, seq_q, d_model)
+        K: Keys (batch, seq_k, d_model)
+        V: Values (batch, seq_k, d_model)
+        num_heads: Number of heads; divides d_model
+
+    Returns:
+        output: (batch, seq_q, d_model); channels h*d_k:(h+1)*d_k come from head h
+    &quot;&quot;&quot;
+    batch, seq_q, d_model = Q.shape
+    seq_k = K.shape[1]
+    d_k = d_model // num_heads
+
+    # Your code here
+    pass
+</pre><p>The interactive editor loads with Python and NumPy. Run your implementation against 7 tests, or use the progressive hints.</p><p><a href="/section/einsum">More exercises in this section →</a></p><noscript><p>JavaScript is required to execute Python, save progress, and use the interactive editor. Exercise descriptions and examples remain available here.</p></noscript></main><footer class="p-6 text-sm"><a href="https://itzsid.github.io/" target="_blank" rel="noopener noreferrer">Siddharth Choudhary</a> · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a> · <a href="https://github.com/mlgrind/mlgrind.github.io">GitHub</a></footer></div></div>
+    <script>
+      // Apply theme before React loads to prevent flash
+      (function() {
+        var saved = null;
+        try { saved = localStorage.getItem('ml-lab-dark-mode'); } catch (_) {}
+        if (saved === 'false') {
+          document.documentElement.classList.remove('dark');
+        }
+      })();
+    </script>
+  </body>
+</html>

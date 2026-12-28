@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+  <head>
+<script>history.replaceState(null,"",location.pathname.replace(/\/+$/,"")+location.search+location.hash)</script>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+    <!-- Primary Meta Tags -->
+    
+    
+    
+    <meta name="keywords" content="machine learning, ML, deep learning, neural networks, Python, NumPy, transformers, CNN, PyTorch, coding practice, interview prep, AI, artificial intelligence, learn ML, ML tutorials" />
+    <meta name="author" content="Siddharth Choudhary" />
+    <meta name="robots" content="index, follow" />
+    
+
+    <!-- Copyright -->
+    <meta name="copyright" content="Copyright 2024-2026 Siddharth Choudhary. All rights reserved." />
+    <meta name="rights" content="Educational content may not be reproduced without permission." />
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website" />
+    
+    
+    
+    
+    <meta property="og:site_name" content="ML Grind" />
+
+    <!-- Twitter -->
+    
+    
+    
+    
+    
+
+    <!-- Structured Data - Course/Learning Platform -->
+    
+    
+
+    <!-- Google Analytics (gtag.js) -->
+    <script>
+      (function() {
+        try {
+          if (navigator.doNotTrack === '1' || localStorage.getItem('mlgrind-analytics-disabled') === 'true') return;
+        } catch (_) { return; }
+        if (location.hostname === 'localhost' || location.hostname === '127.0.0.1') return;
+        window.dataLayer = window.dataLayer || [];
+        window.gtag = function(){dataLayer.push(arguments);};
+        gtag('js', new Date());
+        var config = {send_page_view: false, page_location: location.origin + location.pathname, allow_google_signals: false, allow_ad_personalization_signals: false};
+        var campaign = new URLSearchParams(location.search);
+        var fields = {utm_source: 'campaign_source', utm_medium: 'campaign_medium', utm_campaign: 'campaign_name', utm_content: 'campaign_content'};
+        Object.keys(fields).forEach(function(key) {
+          var value = campaign.get(key);
+          if (value && /^[a-zA-Z0-9_-]{1,64}$/.test(value)) config[fields[key]] = value;
+        });
+        gtag('config', 'G-08K80C8WQX', config);
+        var script = document.createElement('script');
+        script.async = true;
+        script.src = 'https://www.googletagmanager.com/gtag/js?id=G-08K80C8WQX';
+        document.head.appendChild(script);
+      })();
+    </script>
+
+    <!-- Single Page Apps for GitHub Pages -->
+    <script type="text/javascript">
+      (function(l) {
+        if (l.search[1] === '/' ) {
+          var decoded = l.search.slice(1).split('&').map(function(s) {
+            return s.replace(/~and~/g, '&')
+          }).join('?');
+          window.history.replaceState(null, null,
+              l.pathname.slice(0, -1) + decoded + l.hash
+          );
+        }
+      }(window.location))
+    </script>
+    <style>#boot-splash{z-index:9999;background:#f9fafb;justify-content:center;align-items:center;transition:opacity .2s;animation:.3s 8s forwards boot-hide;display:flex;position:fixed;inset:0}html.dark #boot-splash{background:#0c0f14}#boot-splash span{border:3px solid #6c5ce740;border-top-color:#6c5ce7;border-radius:50%;width:28px;height:28px;animation:.8s linear infinite boot-spin}@keyframes boot-spin{to{transform:rotate(360deg)}}@keyframes boot-hide{to{opacity:0;visibility:hidden}}</style>
+    <noscript><style>#boot-splash{display:none}</style></noscript>
+    <script type="module" crossorigin src="/assets/index-D9T1P59t.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/rolldown-runtime-BLXQ4ufn.js">
+    <link rel="modulepreload" crossorigin href="/assets/vendor-editor-wdsf-bJZ.js">
+    <link rel="modulepreload" crossorigin href="/assets/vendor-react-DJVwNNaf.js">
+    <link rel="modulepreload" crossorigin href="/assets/vendor-firebase-Bokn20pp.js">
+    <link rel="modulepreload" crossorigin href="/assets/problem-data-BG7MmzfT.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-Cv29USYb.css">
+  <title>Online Softmax (the FlashAttention Trick) - LLM Internals | ML Grind</title>
+<meta name="description" content="Implement Online Softmax (the FlashAttention Trick) from scratch in NumPy or PyTorch. A hard exercise with examples, hints and tests that run in your browser. No install or account needed." data-rh="true" />
+<link rel="canonical" href="https://mlgrind.dev/problem/llm-internals/online-softmax" data-rh="true" />
+<meta property="og:title" content="Online Softmax (the FlashAttention Trick) - LLM Internals | ML Grind" data-rh="true" />
+<meta property="og:description" content="Implement Online Softmax (the FlashAttention Trick) from scratch in NumPy or PyTorch. A hard exercise with examples, hints and tests that run in your browser. No install or account needed." data-rh="true" />
+<meta property="og:url" content="https://mlgrind.dev/problem/llm-internals/online-softmax" data-rh="true" />
+<meta property="og:image" content="https://mlgrind.dev/og-card.png" />
+<meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Online Softmax (the FlashAttention Trick) - LLM Internals | ML Grind" data-rh="true" />
+<meta name="twitter:description" content="Implement Online Softmax (the FlashAttention Trick) from scratch in NumPy or PyTorch. A hard exercise with examples, hints and tests that run in your browser. No install or account needed." data-rh="true" />
+<meta name="twitter:image" content="https://mlgrind.dev/og-card.png" />
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Online Softmax (the FlashAttention Trick) - LLM Internals","description":"Implement Online Softmax (the FlashAttention Trick) from scratch in NumPy or PyTorch. A hard exercise with examples, hints and tests that run in your browser. No install or account needed.","url":"https://mlgrind.dev/problem/llm-internals/online-softmax","isAccessibleForFree":true,"inLanguage":"en"}</script></head>
+  <body>
+    <div id="boot-splash" aria-hidden="true"><span></span></div>
+    <div id="root"><div class="min-h-screen bg-gray-50 dark:bg-dark-900 text-gray-900 dark:text-dark-100"><header class="p-6 border-b border-gray-200 dark:border-dark-500"><a href="/" class="font-semibold text-xl">ML Grind</a><nav class="flex flex-wrap gap-5 mt-3 text-sm"><a href="/">Curriculum</a><a href="/challenge">Seven-day challenge</a><a href="/scratchpad">Python scratchpad</a></nav></header><main class="max-w-4xl mx-auto p-6 space-y-6"><h1 class="font-display text-4xl">Online Softmax (the FlashAttention Trick) - LLM Internals</h1><p class="text-lg text-gray-600 dark:text-dark-200">Implement Online Softmax (the FlashAttention Trick) from scratch in NumPy or PyTorch. A hard exercise with examples, hints and tests that run in your browser. No install or account needed.</p><div class="prose dark:prose-invert max-w-none"><h2>Online Softmax: the trick behind FlashAttention</h2>
+<h3>What you&#x27;ll build</h3>
+<p>Two functions that compute a softmax <strong>in one streaming pass over blocks</strong>: <code>online_softmax</code> for a 1-D vector, and <code>online_attention</code>, which computes exact attention block by block over the keys without ever forming the full score matrix.</p>
+<h3>Background</h3>
+<p>Standard attention materializes the <code>(n_q, n_k)</code> score matrix, then takes a row softmax. For long sequences that matrix doesn&#x27;t fit in fast on-chip memory (SRAM), and moving it to and from slow memory (HBM) dominates the runtime. <strong>FlashAttention</strong> (Dao et al., 2022) walks over the keys in blocks and keeps three running statistics per query. It is <strong>exact</strong>, not an approximation; it saves memory traffic, not FLOPs. The enabling idea is the <strong>online softmax</strong> (Milakov &amp; Gimelshein, 2018): when the running max increases, rescale everything accumulated so far by <code>exp(m_old - m_new)</code>.</p>
+<h3>Formula: <code>online_softmax(x, block_size)</code></h3>
+<p>Start with a running max <code>m = -inf</code> and running sum <code>l = 0</code>. For each block <code>b</code> of <code>x</code> (the last block may be shorter):</p>
+<pre><code class="language-text">m_new = max(m, max(b))
+l     = l * exp(m - m_new) + sum(exp(b - m_new))     # rescale the old sum to the new max
+m     = m_new
+</code></pre>
+<p>After the pass: <code>softmax(x) = exp(x - m) / l</code>.</p>
+<h3>Formula: <code>online_attention(Q, K, V, block_size)</code></h3>
+<p>Keep per query row a running max <code>m</code> <code>(n_q, 1)</code>, a running denominator <code>l</code> <code>(n_q, 1)</code> and an unnormalized output <code>acc</code> <code>(n_q, d_v)</code>. For each block <code>(K_b, V_b)</code> of <code>block_size</code> keys:</p>
+<pre><code class="language-text">S     = Q @ K_b.T / sqrt(d)                # (n_q, B)
+m_new = maximum(m, rowmax(S))              # (n_q, 1)
+scale = exp(m - m_new)                     # shrink the old statistics
+P     = exp(S - m_new)                     # (n_q, B)
+l     = l * scale + rowsum(P)
+acc   = acc * scale + P @ V_b              # (n_q, d_v)
+m     = m_new
+</code></pre>
+<p>At the end, <code>output = acc / l</code>, which equals <code>softmax(Q K^T / sqrt(d)) @ V</code> up to float rounding.</p>
+<h3>Inputs</h3>
+<ul>
+<li><code>x</code>: 1-D float array; <code>block_size</code>: positive int</li>
+<li><code>Q</code> <code>(n_q, d)</code>, <code>K</code> <code>(n_k, d)</code>, <code>V</code> <code>(n_k, d_v)</code>; <code>block_size</code> keys per block</li>
+</ul>
+<h3>Expected Return Format</h3>
+<ul>
+<li><code>online_softmax(x, block_size)</code>: 1-D array, same shape as <code>x</code>, sums to 1</li>
+<li><code>online_attention(Q, K, V, block_size)</code>: array <code>(n_q, d_v)</code></li>
+</ul>
+<h3>Edge cases and conventions</h3>
+<ul>
+<li><code>exp(-inf - m_new) = 0</code>, so the first block needs no special case.</li>
+<li>Any <code>block_size</code> (1, a divisor of <code>n_k</code>, or larger than <code>n_k</code>) must give the same answer.</li>
+<li>Logits around 1000 must not overflow.</li>
+</ul>
+<h3>Constraints</h3>
+<p>NumPy only. Process the keys block by block; don&#x27;t take a softmax over a whole row of scores at once.</p>
+<h3>Follow-up</h3>
+<ul>
+<li>What is the memory footprint of the score matrix for <code>n = 32k</code> tokens and 32 heads in fp16? What does FlashAttention store instead?</li>
+<li>FlashAttention-2 delays the division by <code>l</code> to the very end and parallelises over query blocks. Why does that help?</li>
+</ul></div><h2 class="text-2xl">Examples</h2><div><pre class="overflow-auto">Input: online_softmax(np.array([1000.0, 1001.0, 1002.0]), block_size=2)
+Output: [0.09, 0.2447, 0.6652]</pre><p>Every exp is taken relative to the running max, so huge logits are fine.</p></div><div><pre class="overflow-auto">Input: online_softmax(np.array([0.0, 1.0, 5.0, 2.0, 9.0]), block_size=2)
+Output: [0.0001, 0.0003, 0.018, 0.0009, 0.9807]</pre><p>The max changes from 1 to 5 to 9; each time, the running sum is rescaled by exp(m_old - m_new).</p></div><h2 id="practice" class="text-2xl">Practice in Python</h2><pre class="overflow-auto p-4 bg-gray-100 dark:bg-dark-800">import numpy as np
+
+def online_softmax(x, block_size):
+    &quot;&quot;&quot;
+    Softmax of a 1-D array computed with one streaming pass over blocks
+    (running max + running sum), then one normalization pass.
+
+    Returns:
+        probs: same shape as x, sums to 1
+    &quot;&quot;&quot;
+    # Your code here
+    pass
+
+
+def online_attention(Q, K, V, block_size):
+    &quot;&quot;&quot;
+    Attention softmax(Q K^T / sqrt(d)) V computed block by block over the keys,
+    FlashAttention style.
+
+    Args:
+        Q: (n_q, d), K: (n_k, d), V: (n_k, d_v)
+        block_size: number of keys per block
+
+    Returns:
+        output: (n_q, d_v)
+    &quot;&quot;&quot;
+    # Your code here
+    pass
+</pre><p>The interactive editor loads with Python and NumPy. Run your implementation against 7 tests, or use the progressive hints.</p><p><a href="/section/llm-internals">More exercises in this section →</a></p><noscript><p>JavaScript is required to execute Python, save progress, and use the interactive editor. Exercise descriptions and examples remain available here.</p></noscript></main><footer class="p-6 text-sm"><a href="https://itzsid.github.io/" target="_blank" rel="noopener noreferrer">Siddharth Choudhary</a> · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a> · <a href="https://github.com/mlgrind/mlgrind.github.io">GitHub</a></footer></div></div>
+    <script>
+      // Apply theme before React loads to prevent flash
+      (function() {
+        var saved = null;
+        try { saved = localStorage.getItem('ml-lab-dark-mode'); } catch (_) {}
+        if (saved === 'false') {
+          document.documentElement.classList.remove('dark');
+        }
+      })();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+  <head>
+<script>history.replaceState(null,"",location.pathname.replace(/\/+$/,"")+location.search+location.hash)</script>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+    <!-- Primary Meta Tags -->
+    
+    
+    
+    <meta name="keywords" content="machine learning, ML, deep learning, neural networks, Python, NumPy, transformers, CNN, PyTorch, coding practice, interview prep, AI, artificial intelligence, learn ML, ML tutorials" />
+    <meta name="author" content="Siddharth Choudhary" />
+    <meta name="robots" content="index, follow" />
+    
+
+    <!-- Copyright -->
+    <meta name="copyright" content="Copyright 2024-2026 Siddharth Choudhary. All rights reserved." />
+    <meta name="rights" content="Educational content may not be reproduced without permission." />
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website" />
+    
+    
+    
+    
+    <meta property="og:site_name" content="ML Grind" />
+
+    <!-- Twitter -->
+    
+    
+    
+    
+    
+
+    <!-- Structured Data - Course/Learning Platform -->
+    
+    
+
+    <!-- Google Analytics (gtag.js) -->
+    <script>
+      (function() {
+        try {
+          if (navigator.doNotTrack === '1' || localStorage.getItem('mlgrind-analytics-disabled') === 'true') return;
+        } catch (_) { return; }
+        if (location.hostname === 'localhost' || location.hostname === '127.0.0.1') return;
+        window.dataLayer = window.dataLayer || [];
+        window.gtag = function(){dataLayer.push(arguments);};
+        gtag('js', new Date());
+        var config = {send_page_view: false, page_location: location.origin + location.pathname, allow_google_signals: false, allow_ad_personalization_signals: false};
+        var campaign = new URLSearchParams(location.search);
+        var fields = {utm_source: 'campaign_source', utm_medium: 'campaign_medium', utm_campaign: 'campaign_name', utm_content: 'campaign_content'};
+        Object.keys(fields).forEach(function(key) {
+          var value = campaign.get(key);
+          if (value && /^[a-zA-Z0-9_-]{1,64}$/.test(value)) config[fields[key]] = value;
+        });
+        gtag('config', 'G-08K80C8WQX', config);
+        var script = document.createElement('script');
+        script.async = true;
+        script.src = 'https://www.googletagmanager.com/gtag/js?id=G-08K80C8WQX';
+        document.head.appendChild(script);
+      })();
+    </script>
+
+    <!-- Single Page Apps for GitHub Pages -->
+    <script type="text/javascript">
+      (function(l) {
+        if (l.search[1] === '/' ) {
+          var decoded = l.search.slice(1).split('&').map(function(s) {
+            return s.replace(/~and~/g, '&')
+          }).join('?');
+          window.history.replaceState(null, null,
+              l.pathname.slice(0, -1) + decoded + l.hash
+          );
+        }
+      }(window.location))
+    </script>
+    <style>#boot-splash{z-index:9999;background:#f9fafb;justify-content:center;align-items:center;transition:opacity .2s;animation:.3s 8s forwards boot-hide;display:flex;position:fixed;inset:0}html.dark #boot-splash{background:#0c0f14}#boot-splash span{border:3px solid #6c5ce740;border-top-color:#6c5ce7;border-radius:50%;width:28px;height:28px;animation:.8s linear infinite boot-spin}@keyframes boot-spin{to{transform:rotate(360deg)}}@keyframes boot-hide{to{opacity:0;visibility:hidden}}</style>
+    <noscript><style>#boot-splash{display:none}</style></noscript>
+    <script type="module" crossorigin src="/assets/index-D9T1P59t.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/rolldown-runtime-BLXQ4ufn.js">
+    <link rel="modulepreload" crossorigin href="/assets/vendor-editor-wdsf-bJZ.js">
+    <link rel="modulepreload" crossorigin href="/assets/vendor-react-DJVwNNaf.js">
+    <link rel="modulepreload" crossorigin href="/assets/vendor-firebase-Bokn20pp.js">
+    <link rel="modulepreload" crossorigin href="/assets/problem-data-BG7MmzfT.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-Cv29USYb.css">
+  <title>Layer Normalization - Transformer Architecture | ML Grind</title>
+<meta name="description" content="Implement Layer Normalization from scratch in NumPy or PyTorch. A easy exercise with examples, hints and tests that run in your browser. No install or account needed." data-rh="true" />
+<link rel="canonical" href="https://mlgrind.dev/problem/transformers/layer-norm" data-rh="true" />
+<meta property="og:title" content="Layer Normalization - Transformer Architecture | ML Grind" data-rh="true" />
+<meta property="og:description" content="Implement Layer Normalization from scratch in NumPy or PyTorch. A easy exercise with examples, hints and tests that run in your browser. No install or account needed." data-rh="true" />
+<meta property="og:url" content="https://mlgrind.dev/problem/transformers/layer-norm" data-rh="true" />
+<meta property="og:image" content="https://mlgrind.dev/og-card.png" />
+<meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Layer Normalization - Transformer Architecture | ML Grind" data-rh="true" />
+<meta name="twitter:description" content="Implement Layer Normalization from scratch in NumPy or PyTorch. A easy exercise with examples, hints and tests that run in your browser. No install or account needed." data-rh="true" />
+<meta name="twitter:image" content="https://mlgrind.dev/og-card.png" />
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Layer Normalization - Transformer Architecture","description":"Implement Layer Normalization from scratch in NumPy or PyTorch. A easy exercise with examples, hints and tests that run in your browser. No install or account needed.","url":"https://mlgrind.dev/problem/transformers/layer-norm","isAccessibleForFree":true,"inLanguage":"en"}</script></head>
+  <body>
+    <div id="boot-splash" aria-hidden="true"><span></span></div>
+    <div id="root"><div class="min-h-screen bg-gray-50 dark:bg-dark-900 text-gray-900 dark:text-dark-100"><header class="p-6 border-b border-gray-200 dark:border-dark-500"><a href="/" class="font-semibold text-xl">ML Grind</a><nav class="flex flex-wrap gap-5 mt-3 text-sm"><a href="/">Curriculum</a><a href="/challenge">Seven-day challenge</a><a href="/scratchpad">Python scratchpad</a></nav></header><main class="max-w-4xl mx-auto p-6 space-y-6"><h1 class="font-display text-4xl">Layer Normalization - Transformer Architecture</h1><p class="text-lg text-gray-600 dark:text-dark-200">Implement Layer Normalization from scratch in NumPy or PyTorch. A easy exercise with examples, hints and tests that run in your browser. No install or account needed.</p><div class="prose dark:prose-invert max-w-none"><h2>Layer Normalization</h2>
+<h3>What you&#x27;ll build</h3>
+<p>LayerNorm over the last (feature) axis, with a learned scale <code>gamma</code> and shift <code>beta</code>. Every Transformer block uses it.</p>
+<h3>Background</h3>
+<p>BatchNorm normalizes each feature over the batch, which couples examples together and breaks down for variable-length sequences and batch size 1 at inference. LayerNorm normalizes each token&#x27;s feature vector on its own, so it behaves identically in training and inference and needs no running statistics. In pre-norm Transformers (GPT-2 onwards) it sits at the start of every residual branch: <code>x = x + Attn(LN(x))</code>. LLaMA-style models use the cheaper <strong>RMSNorm</strong> (see <strong>SwiGLU Feed-Forward Block</strong> in LLM Internals).</p>
+<h3>Formula</h3>
+<p>For each position (each vector <code>x</code> along the last axis, length <code>D</code>):</p>
+<pre><code class="language-text">mu      = mean(x)                          # scalar per position
+sigma^2 = mean((x - mu)^2)                 # population (biased) variance
+y       = gamma * (x - mu) / sqrt(sigma^2 + eps) + beta
+</code></pre>
+<h3>Inputs</h3>
+<ul>
+<li><code>X</code>: float array <code>(..., D)</code>, e.g. <code>(seq_len, D)</code> or <code>(batch, seq_len, D)</code></li>
+<li><code>gamma</code>, <code>beta</code>: float arrays <code>(D,)</code></li>
+<li><code>eps</code>: small float, default <code>1e-5</code></li>
+</ul>
+<h3>Expected Return Format</h3>
+<p>Array with the same shape as <code>X</code>.</p>
+<h3>Edge cases and conventions</h3>
+<ul>
+<li>Statistics are over <strong>axis=-1 only</strong>, never over the batch or sequence axes.</li>
+<li>Use the <strong>biased</strong> variance (<code>np.var</code> default, <code>ddof=0</code>), as PyTorch&#x27;s <code>nn.LayerNorm</code> does.</li>
+<li><code>eps</code> goes <strong>inside</strong> the square root. A constant row gives <code>x - mu = 0</code>, so the output is just <code>beta</code>.</li>
+</ul>
+<h3>Constraints</h3>
+<p>NumPy only; use <code>keepdims=True</code> so the statistics broadcast for any number of leading axes.</p>
+<h3>Follow-up</h3>
+<ul>
+<li>Write the backward pass. Why do the gradients with respect to <code>x</code> sum to zero along the feature axis?</li>
+<li>Pre-norm vs post-norm: which one trains stably without learning-rate warmup, and why?</li>
+</ul></div><h2 class="text-2xl">Examples</h2><div><pre class="overflow-auto">Input: layer_norm(np.array([[1.0, 2.0, 3.0, 4.0]]), np.ones(4), np.zeros(4))
+Output: [[-1.3416, -0.4472, 0.4472, 1.3416]]</pre><p>mean = 2.5, variance = 1.25, so (x - 2.5) / sqrt(1.25).</p></div><div><pre class="overflow-auto">Input: layer_norm(np.array([[2.0, 2.0, 2.0, 2.0]]), np.ones(4), np.array([0.0, 0.0, 0.0, 1.0]))
+Output: [[0.0, 0.0, 0.0, 1.0]]</pre><p>A constant row normalizes to 0 (eps avoids division by zero), leaving only beta.</p></div><h2 id="practice" class="text-2xl">Practice in Python</h2><pre class="overflow-auto p-4 bg-gray-100 dark:bg-dark-800">import numpy as np
+
+def layer_norm(X, gamma, beta, eps=1e-5):
+    &quot;&quot;&quot;
+    Apply layer normalization over the last axis.
+
+    Args:
+        X: Input (..., D), e.g. (batch, seq_len, D) or (seq_len, D)
+        gamma: Scale (D,)
+        beta: Shift (D,)
+        eps: Small constant added to the variance
+
+    Returns:
+        Array with the same shape as X
+    &quot;&quot;&quot;
+    # Your code here
+    pass
+</pre><p>The interactive editor loads with Python and NumPy. Run your implementation against 5 tests, or use the progressive hints.</p><p><a href="/section/transformers">More exercises in this section →</a></p><noscript><p>JavaScript is required to execute Python, save progress, and use the interactive editor. Exercise descriptions and examples remain available here.</p></noscript></main><footer class="p-6 text-sm"><a href="https://itzsid.github.io/" target="_blank" rel="noopener noreferrer">Siddharth Choudhary</a> · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a> · <a href="https://github.com/mlgrind/mlgrind.github.io">GitHub</a></footer></div></div>
+    <script>
+      // Apply theme before React loads to prevent flash
+      (function() {
+        var saved = null;
+        try { saved = localStorage.getItem('ml-lab-dark-mode'); } catch (_) {}
+        if (saved === 'false') {
+          document.documentElement.classList.remove('dark');
+        }
+      })();
+    </script>
+  </body>
+</html>

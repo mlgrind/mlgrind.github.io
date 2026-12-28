@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+  <head>
+<script>history.replaceState(null,"",location.pathname.replace(/\/+$/,"")+location.search+location.hash)</script>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+    <!-- Primary Meta Tags -->
+    
+    
+    
+    <meta name="keywords" content="machine learning, ML, deep learning, neural networks, Python, NumPy, transformers, CNN, PyTorch, coding practice, interview prep, AI, artificial intelligence, learn ML, ML tutorials" />
+    <meta name="author" content="Siddharth Choudhary" />
+    <meta name="robots" content="index, follow" />
+    
+
+    <!-- Copyright -->
+    <meta name="copyright" content="Copyright 2024-2026 Siddharth Choudhary. All rights reserved." />
+    <meta name="rights" content="Educational content may not be reproduced without permission." />
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website" />
+    
+    
+    
+    
+    <meta property="og:site_name" content="ML Grind" />
+
+    <!-- Twitter -->
+    
+    
+    
+    
+    
+
+    <!-- Structured Data - Course/Learning Platform -->
+    
+    
+
+    <!-- Google Analytics (gtag.js) -->
+    <script>
+      (function() {
+        try {
+          if (navigator.doNotTrack === '1' || localStorage.getItem('mlgrind-analytics-disabled') === 'true') return;
+        } catch (_) { return; }
+        if (location.hostname === 'localhost' || location.hostname === '127.0.0.1') return;
+        window.dataLayer = window.dataLayer || [];
+        window.gtag = function(){dataLayer.push(arguments);};
+        gtag('js', new Date());
+        var config = {send_page_view: false, page_location: location.origin + location.pathname, allow_google_signals: false, allow_ad_personalization_signals: false};
+        var campaign = new URLSearchParams(location.search);
+        var fields = {utm_source: 'campaign_source', utm_medium: 'campaign_medium', utm_campaign: 'campaign_name', utm_content: 'campaign_content'};
+        Object.keys(fields).forEach(function(key) {
+          var value = campaign.get(key);
+          if (value && /^[a-zA-Z0-9_-]{1,64}$/.test(value)) config[fields[key]] = value;
+        });
+        gtag('config', 'G-08K80C8WQX', config);
+        var script = document.createElement('script');
+        script.async = true;
+        script.src = 'https://www.googletagmanager.com/gtag/js?id=G-08K80C8WQX';
+        document.head.appendChild(script);
+      })();
+    </script>
+
+    <!-- Single Page Apps for GitHub Pages -->
+    <script type="text/javascript">
+      (function(l) {
+        if (l.search[1] === '/' ) {
+          var decoded = l.search.slice(1).split('&').map(function(s) {
+            return s.replace(/~and~/g, '&')
+          }).join('?');
+          window.history.replaceState(null, null,
+              l.pathname.slice(0, -1) + decoded + l.hash
+          );
+        }
+      }(window.location))
+    </script>
+    <style>#boot-splash{z-index:9999;background:#f9fafb;justify-content:center;align-items:center;transition:opacity .2s;animation:.3s 8s forwards boot-hide;display:flex;position:fixed;inset:0}html.dark #boot-splash{background:#0c0f14}#boot-splash span{border:3px solid #6c5ce740;border-top-color:#6c5ce7;border-radius:50%;width:28px;height:28px;animation:.8s linear infinite boot-spin}@keyframes boot-spin{to{transform:rotate(360deg)}}@keyframes boot-hide{to{opacity:0;visibility:hidden}}</style>
+    <noscript><style>#boot-splash{display:none}</style></noscript>
+    <script type="module" crossorigin src="/assets/index-D9T1P59t.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/rolldown-runtime-BLXQ4ufn.js">
+    <link rel="modulepreload" crossorigin href="/assets/vendor-editor-wdsf-bJZ.js">
+    <link rel="modulepreload" crossorigin href="/assets/vendor-react-DJVwNNaf.js">
+    <link rel="modulepreload" crossorigin href="/assets/vendor-firebase-Bokn20pp.js">
+    <link rel="modulepreload" crossorigin href="/assets/problem-data-BG7MmzfT.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-Cv29USYb.css">
+  <title>KV Cache for Efficient Generation - LLM Generation &amp; Decoding | ML Grind</title>
+<meta name="description" content="Implement KV Cache for Efficient Generation from scratch in NumPy or PyTorch. A medium exercise with examples, hints and tests that run in your browser. No install or account needed." data-rh="true" />
+<link rel="canonical" href="https://mlgrind.dev/problem/llm-generation/llm-kv-cache" data-rh="true" />
+<meta property="og:title" content="KV Cache for Efficient Generation - LLM Generation &amp; Decoding | ML Grind" data-rh="true" />
+<meta property="og:description" content="Implement KV Cache for Efficient Generation from scratch in NumPy or PyTorch. A medium exercise with examples, hints and tests that run in your browser. No install or account needed." data-rh="true" />
+<meta property="og:url" content="https://mlgrind.dev/problem/llm-generation/llm-kv-cache" data-rh="true" />
+<meta property="og:image" content="https://mlgrind.dev/og-card.png" />
+<meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="KV Cache for Efficient Generation - LLM Generation &amp; Decoding | ML Grind" data-rh="true" />
+<meta name="twitter:description" content="Implement KV Cache for Efficient Generation from scratch in NumPy or PyTorch. A medium exercise with examples, hints and tests that run in your browser. No install or account needed." data-rh="true" />
+<meta name="twitter:image" content="https://mlgrind.dev/og-card.png" />
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"KV Cache for Efficient Generation - LLM Generation & Decoding","description":"Implement KV Cache for Efficient Generation from scratch in NumPy or PyTorch. A medium exercise with examples, hints and tests that run in your browser. No install or account needed.","url":"https://mlgrind.dev/problem/llm-generation/llm-kv-cache","isAccessibleForFree":true,"inLanguage":"en"}</script></head>
+  <body>
+    <div id="boot-splash" aria-hidden="true"><span></span></div>
+    <div id="root"><div class="min-h-screen bg-gray-50 dark:bg-dark-900 text-gray-900 dark:text-dark-100"><header class="p-6 border-b border-gray-200 dark:border-dark-500"><a href="/" class="font-semibold text-xl">ML Grind</a><nav class="flex flex-wrap gap-5 mt-3 text-sm"><a href="/">Curriculum</a><a href="/challenge">Seven-day challenge</a><a href="/scratchpad">Python scratchpad</a></nav></header><main class="max-w-4xl mx-auto p-6 space-y-6"><h1 class="font-display text-4xl">KV Cache for Efficient Generation - LLM Generation &amp; Decoding</h1><p class="text-lg text-gray-600 dark:text-dark-200">Implement KV Cache for Efficient Generation from scratch in NumPy or PyTorch. A medium exercise with examples, hints and tests that run in your browser. No install or account needed.</p><div class="prose dark:prose-invert max-w-none"><h2>KV Cache for Efficient Generation</h2>
+<h3>What you&#x27;ll build</h3>
+<p>One decoding step of single-head attention with a <strong>KV cache</strong>: project only the new token, append its key and value to the cache, and let its query attend over every cached position.</p>
+<h3>Background</h3>
+<p>Generation is autoregressive: to produce token <code>t+1</code> the model needs attention over tokens <code>0..t</code>. The keys and values of tokens <code>0..t-1</code> don&#x27;t change once computed (causal attention never lets old tokens see new ones), so recomputing them every step is wasted work. Caching them turns each step from &quot;re-run the whole prefix&quot; into &quot;process one token&quot;. This is why LLM serving has two phases: <strong>prefill</strong> (run the prompt in parallel and fill the cache) and <strong>decode</strong> (one token per step, reading the whole cache). The cache, <code>2 · n_layers · n_kv_heads · d_head · seq_len</code> numbers per sequence, is often bigger than the model&#x27;s activations; <strong>GQA</strong> (Transformer Architecture) and sliding windows exist to shrink it.</p>
+<h3>Algorithm</h3>
+<p>For the new token embedding <code>x_new</code> <code>(1, d_model)</code>:</p>
+<pre><code class="language-text">q = x_new @ W_Q            # (1, d_k)   only the new token is projected
+k = x_new @ W_K            # (1, d_k)
+v = x_new @ W_V            # (1, d_v)
+k_cache = concat(k_cache, k)  -&gt; (t + 1, d_k)     (start from k if the cache is None)
+v_cache = concat(v_cache, v)  -&gt; (t + 1, d_v)
+output  = softmax(q @ k_cache.T / sqrt(d_k)) @ v_cache    # (1, d_v)
+</code></pre>
+<p>No mask is needed: the cache only contains the past and the current token, so this is exactly causal attention for the last position.</p>
+<h3>Inputs</h3>
+<ul>
+<li><code>x_new</code>: <code>(1, d_model)</code></li>
+<li><code>W_Q</code>, <code>W_K</code>: <code>(d_model, d_k)</code>; <code>W_V</code>: <code>(d_model, d_v)</code></li>
+<li><code>k_cache</code>: <code>(t, d_k)</code> or None; <code>v_cache</code>: <code>(t, d_v)</code> or None (None on the first step)</li>
+</ul>
+<h3>Expected Return Format</h3>
+<p>A tuple <code>(output, k_cache, v_cache)</code>:</p>
+<ul>
+<li><code>output</code>: <code>(1, d_v)</code></li>
+<li><code>k_cache</code>: <code>(t + 1, d_k)</code>, <code>v_cache</code>: <code>(t + 1, d_v)</code>, with the new row <strong>appended at the end</strong></li>
+</ul>
+<h3>Edge cases and conventions</h3>
+<ul>
+<li>First step (<code>None</code> caches): the new token attends only to itself, so <code>output = v</code>.</li>
+<li>Stable softmax; scale by <code>sqrt(d_k)</code> where <code>d_k = W_Q.shape[1]</code>.</li>
+</ul>
+<h3>Constraints</h3>
+<p>NumPy only. Don&#x27;t recompute keys or values for cached tokens.</p>
+<h3>Follow-up</h3>
+<ul>
+<li>Per generated token, attention with a cache costs <code>O(t · d)</code> instead of <code>O(t^2 · d)</code> (or <code>O(t · d^2)</code> for the projections). Over <code>n</code> tokens: <code>O(n^2 d)</code> vs <code>O(n^3 d)</code>.</li>
+<li>How big is the KV cache of a 32-layer, 8-KV-head, <code>d_head = 128</code> model at 32k tokens in fp16? (About 4 GiB per sequence.)</li>
+</ul></div><h2 class="text-2xl">Examples</h2><div><pre class="overflow-auto">Input: Step 1: kv_cache_attention(np.array([[1.0, 0.0]]), I, I, I); step 2 with x = [[0.0, 1.0]] and the returned caches (I = np.eye(2))
+Output: step 1 output [[1.0, 0.0]]; step 2 output [[0.3302, 0.6698]], caches of length 2</pre><p>Step 2: scores [0, 1] / sqrt(2) give weights [0.3302, 0.6698] over the two cached values.</p></div><div><pre class="overflow-auto">Input: x_new (1, 8), cache of 5 previous tokens, d_k = d_v = 4
+Output: output (1, 4), caches (6, 4)</pre><p>One new key/value is appended; the query attends over all 6 positions.</p></div><h2 id="practice" class="text-2xl">Practice in Python</h2><pre class="overflow-auto p-4 bg-gray-100 dark:bg-dark-800">import numpy as np
+
+def kv_cache_attention(x_new, W_Q, W_K, W_V, k_cache=None, v_cache=None):
+    &quot;&quot;&quot;
+    One decoding step of attention with a KV cache.
+
+    Args:
+        x_new: New token embedding (1, d_model)
+        W_Q: Query weights (d_model, d_k)
+        W_K: Key weights (d_model, d_k)
+        W_V: Value weights (d_model, d_v)
+        k_cache: Cached keys (t, d_k) or None on the first step
+        v_cache: Cached values (t, d_v) or None on the first step
+
+    Returns:
+        output: Attention output for the new token (1, d_v)
+        k_cache: Updated key cache (t + 1, d_k), new row last
+        v_cache: Updated value cache (t + 1, d_v), new row last
+    &quot;&quot;&quot;
+    # Your code here
+    pass
+</pre><p>The interactive editor loads with Python and NumPy. Run your implementation against 5 tests, or use the progressive hints.</p><p><a href="/section/llm-generation">More exercises in this section →</a></p><noscript><p>JavaScript is required to execute Python, save progress, and use the interactive editor. Exercise descriptions and examples remain available here.</p></noscript></main><footer class="p-6 text-sm"><a href="https://itzsid.github.io/" target="_blank" rel="noopener noreferrer">Siddharth Choudhary</a> · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a> · <a href="https://github.com/mlgrind/mlgrind.github.io">GitHub</a></footer></div></div>
+    <script>
+      // Apply theme before React loads to prevent flash
+      (function() {
+        var saved = null;
+        try { saved = localStorage.getItem('ml-lab-dark-mode'); } catch (_) {}
+        if (saved === 'false') {
+          document.documentElement.classList.remove('dark');
+        }
+      })();
+    </script>
+  </body>
+</html>

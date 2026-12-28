@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+  <head>
+<script>history.replaceState(null,"",location.pathname.replace(/\/+$/,"")+location.search+location.hash)</script>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+    <!-- Primary Meta Tags -->
+    
+    
+    
+    <meta name="keywords" content="machine learning, ML, deep learning, neural networks, Python, NumPy, transformers, CNN, PyTorch, coding practice, interview prep, AI, artificial intelligence, learn ML, ML tutorials" />
+    <meta name="author" content="Siddharth Choudhary" />
+    <meta name="robots" content="index, follow" />
+    
+
+    <!-- Copyright -->
+    <meta name="copyright" content="Copyright 2024-2026 Siddharth Choudhary. All rights reserved." />
+    <meta name="rights" content="Educational content may not be reproduced without permission." />
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website" />
+    
+    
+    
+    
+    <meta property="og:site_name" content="ML Grind" />
+
+    <!-- Twitter -->
+    
+    
+    
+    
+    
+
+    <!-- Structured Data - Course/Learning Platform -->
+    
+    
+
+    <!-- Google Analytics (gtag.js) -->
+    <script>
+      (function() {
+        try {
+          if (navigator.doNotTrack === '1' || localStorage.getItem('mlgrind-analytics-disabled') === 'true') return;
+        } catch (_) { return; }
+        if (location.hostname === 'localhost' || location.hostname === '127.0.0.1') return;
+        window.dataLayer = window.dataLayer || [];
+        window.gtag = function(){dataLayer.push(arguments);};
+        gtag('js', new Date());
+        var config = {send_page_view: false, page_location: location.origin + location.pathname, allow_google_signals: false, allow_ad_personalization_signals: false};
+        var campaign = new URLSearchParams(location.search);
+        var fields = {utm_source: 'campaign_source', utm_medium: 'campaign_medium', utm_campaign: 'campaign_name', utm_content: 'campaign_content'};
+        Object.keys(fields).forEach(function(key) {
+          var value = campaign.get(key);
+          if (value && /^[a-zA-Z0-9_-]{1,64}$/.test(value)) config[fields[key]] = value;
+        });
+        gtag('config', 'G-08K80C8WQX', config);
+        var script = document.createElement('script');
+        script.async = true;
+        script.src = 'https://www.googletagmanager.com/gtag/js?id=G-08K80C8WQX';
+        document.head.appendChild(script);
+      })();
+    </script>
+
+    <!-- Single Page Apps for GitHub Pages -->
+    <script type="text/javascript">
+      (function(l) {
+        if (l.search[1] === '/' ) {
+          var decoded = l.search.slice(1).split('&').map(function(s) {
+            return s.replace(/~and~/g, '&')
+          }).join('?');
+          window.history.replaceState(null, null,
+              l.pathname.slice(0, -1) + decoded + l.hash
+          );
+        }
+      }(window.location))
+    </script>
+    <style>#boot-splash{z-index:9999;background:#f9fafb;justify-content:center;align-items:center;transition:opacity .2s;animation:.3s 8s forwards boot-hide;display:flex;position:fixed;inset:0}html.dark #boot-splash{background:#0c0f14}#boot-splash span{border:3px solid #6c5ce740;border-top-color:#6c5ce7;border-radius:50%;width:28px;height:28px;animation:.8s linear infinite boot-spin}@keyframes boot-spin{to{transform:rotate(360deg)}}@keyframes boot-hide{to{opacity:0;visibility:hidden}}</style>
+    <noscript><style>#boot-splash{display:none}</style></noscript>
+    <script type="module" crossorigin src="/assets/index-D9T1P59t.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/rolldown-runtime-BLXQ4ufn.js">
+    <link rel="modulepreload" crossorigin href="/assets/vendor-editor-wdsf-bJZ.js">
+    <link rel="modulepreload" crossorigin href="/assets/vendor-react-DJVwNNaf.js">
+    <link rel="modulepreload" crossorigin href="/assets/vendor-firebase-Bokn20pp.js">
+    <link rel="modulepreload" crossorigin href="/assets/problem-data-BG7MmzfT.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-Cv29USYb.css">
+  <title>Token Cross-Entropy and Perplexity - LLM Internals | ML Grind</title>
+<meta name="description" content="Implement Token Cross-Entropy and Perplexity from scratch in NumPy or PyTorch. A easy exercise with examples, hints and tests that run in your browser. No install or account needed." data-rh="true" />
+<link rel="canonical" href="https://mlgrind.dev/problem/llm-internals/perplexity" data-rh="true" />
+<meta property="og:title" content="Token Cross-Entropy and Perplexity - LLM Internals | ML Grind" data-rh="true" />
+<meta property="og:description" content="Implement Token Cross-Entropy and Perplexity from scratch in NumPy or PyTorch. A easy exercise with examples, hints and tests that run in your browser. No install or account needed." data-rh="true" />
+<meta property="og:url" content="https://mlgrind.dev/problem/llm-internals/perplexity" data-rh="true" />
+<meta property="og:image" content="https://mlgrind.dev/og-card.png" />
+<meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Token Cross-Entropy and Perplexity - LLM Internals | ML Grind" data-rh="true" />
+<meta name="twitter:description" content="Implement Token Cross-Entropy and Perplexity from scratch in NumPy or PyTorch. A easy exercise with examples, hints and tests that run in your browser. No install or account needed." data-rh="true" />
+<meta name="twitter:image" content="https://mlgrind.dev/og-card.png" />
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Token Cross-Entropy and Perplexity - LLM Internals","description":"Implement Token Cross-Entropy and Perplexity from scratch in NumPy or PyTorch. A easy exercise with examples, hints and tests that run in your browser. No install or account needed.","url":"https://mlgrind.dev/problem/llm-internals/perplexity","isAccessibleForFree":true,"inLanguage":"en"}</script></head>
+  <body>
+    <div id="boot-splash" aria-hidden="true"><span></span></div>
+    <div id="root"><div class="min-h-screen bg-gray-50 dark:bg-dark-900 text-gray-900 dark:text-dark-100"><header class="p-6 border-b border-gray-200 dark:border-dark-500"><a href="/" class="font-semibold text-xl">ML Grind</a><nav class="flex flex-wrap gap-5 mt-3 text-sm"><a href="/">Curriculum</a><a href="/challenge">Seven-day challenge</a><a href="/scratchpad">Python scratchpad</a></nav></header><main class="max-w-4xl mx-auto p-6 space-y-6"><h1 class="font-display text-4xl">Token Cross-Entropy and Perplexity - LLM Internals</h1><p class="text-lg text-gray-600 dark:text-dark-200">Implement Token Cross-Entropy and Perplexity from scratch in NumPy or PyTorch. A easy exercise with examples, hints and tests that run in your browser. No install or account needed.</p><div class="prose dark:prose-invert max-w-none"><h2>Token Cross-Entropy and Perplexity</h2>
+<h3>What you&#x27;ll build</h3>
+<p>The language-modeling loss and its standard evaluation metric: per-token negative log-likelihood from logits and targets, with a padding mask, averaged into a mean NLL and exponentiated into perplexity.</p>
+<h3>Background</h3>
+<p>Every LLM is pretrained by minimizing next-token cross-entropy, and <strong>perplexity</strong> is how papers report it: &quot;the effective number of tokens the model is choosing between&quot;. A model that is uniform over <code>V</code> tokens has perplexity exactly <code>V</code>; a perfect model has perplexity 1. Batches are padded to a common length, so padded positions must be excluded, or the reported loss depends on how much padding the batch happened to have.</p>
+<h3>Formula</h3>
+<pre><code class="language-text">log_probs  = log_softmax(logits, axis=-1)          # z - max - log(sum(exp(z - max)))
+token_nll  = -log_probs[..., target]               # one value per position
+mean_nll   = sum(token_nll * mask) / sum(mask)     # nats per real token
+perplexity = exp(mean_nll)
+</code></pre>
+<h3>Inputs</h3>
+<ul>
+<li><code>logits</code>: float array <code>(..., V)</code>, e.g. <code>(T, V)</code> or <code>(B, T, V)</code></li>
+<li><code>targets</code>: integer array <code>(...)</code> of token ids in <code>[0, V)</code>; <code>targets[b, t]</code> is the token that follows position <code>t</code> (already shifted)</li>
+<li><code>mask</code>: array <code>(...)</code> with 1 for real tokens and 0 for padding, or None (every position counts)</li>
+</ul>
+<h3>Expected Return Format</h3>
+<p>A dictionary with these keys:</p>
+<ul>
+<li><code>&#x27;token_nll&#x27;</code>: per-position NLL, same shape as <code>targets</code>, <strong>0 where masked</strong></li>
+<li><code>&#x27;mean_nll&#x27;</code>: mean NLL over unmasked positions (Python float, in nats)</li>
+<li><code>&#x27;perplexity&#x27;</code>: <code>exp(mean_nll)</code> (Python float)</li>
+</ul>
+<h3>Edge cases and conventions</h3>
+<ul>
+<li>Use a stable log-softmax: logits around 1000 must not overflow.</li>
+<li>Divide by the number of <strong>real</strong> tokens (<code>mask.sum()</code>), not by the number of positions.</li>
+<li>Natural log (nats). Bits per token would be <code>mean_nll / ln 2</code>.</li>
+</ul>
+<h3>Constraints</h3>
+<p>NumPy only, vectorised (<code>np.take_along_axis</code> for the target gather).</p>
+<h3>Follow-up</h3>
+<ul>
+<li>Why is perplexity only comparable between models that share a tokenizer? How does bits-per-byte fix that?</li>
+<li>Training code often averages per sequence first, then over the batch. When does that differ from the per-token mean here?</li>
+</ul></div><h2 class="text-2xl">Examples</h2><div><pre class="overflow-auto">Input: perplexity(np.zeros((3, 5)), np.array([0, 1, 2]))
+Output: {&#x27;token_nll&#x27;: [1.6094, 1.6094, 1.6094], &#x27;mean_nll&#x27;: 1.6094, &#x27;perplexity&#x27;: 5.0}</pre><p>Uniform predictions over 5 tokens: NLL = log 5 at every position.</p></div><div><pre class="overflow-auto">Input: perplexity(np.array([[2.0, 1.0, 0.0], [0.0, 0.0, 3.0]]), np.array([0, 2]))
+Output: token_nll = [0.4076, 0.0949]</pre><p>-log softmax at the target index: the model is confident and right at both positions.</p></div><h2 id="practice" class="text-2xl">Practice in Python</h2><pre class="overflow-auto p-4 bg-gray-100 dark:bg-dark-800">import numpy as np
+
+def perplexity(logits, targets, mask=None):
+    &quot;&quot;&quot;
+    Next-token cross-entropy and perplexity.
+
+    Args:
+        logits: (..., V)
+        targets: (...) integer token ids
+        mask: (...) 1 for real tokens, 0 for padding (None = all real)
+
+    Returns:
+        dict with &#x27;token_nll&#x27; (same shape as targets, 0 where masked),
+        &#x27;mean_nll&#x27; (float, nats) and &#x27;perplexity&#x27; (float, exp(mean_nll))
+    &quot;&quot;&quot;
+    # Your code here
+    pass
+</pre><p>The interactive editor loads with Python and NumPy. Run your implementation against 6 tests, or use the progressive hints.</p><p><a href="/section/llm-internals">More exercises in this section →</a></p><noscript><p>JavaScript is required to execute Python, save progress, and use the interactive editor. Exercise descriptions and examples remain available here.</p></noscript></main><footer class="p-6 text-sm"><a href="https://itzsid.github.io/" target="_blank" rel="noopener noreferrer">Siddharth Choudhary</a> · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a> · <a href="https://github.com/mlgrind/mlgrind.github.io">GitHub</a></footer></div></div>
+    <script>
+      // Apply theme before React loads to prevent flash
+      (function() {
+        var saved = null;
+        try { saved = localStorage.getItem('ml-lab-dark-mode'); } catch (_) {}
+        if (saved === 'false') {
+          document.documentElement.classList.remove('dark');
+        }
+      })();
+    </script>
+  </body>
+</html>
