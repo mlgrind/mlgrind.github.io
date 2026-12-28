@@ -15,7 +15,7 @@ export default function PrivacyPage() {
 
         <div className="prose prose-gray max-w-none">
           <p className="text-gray-600 dark:text-dark-200 mb-6">
-            <strong>Last updated:</strong> November 11, 2026
+            <strong>Last updated:</strong> December 28, 2026
           </p>
 
           <section className="mb-8">
@@ -77,6 +77,10 @@ export default function PrivacyPage() {
               <li><strong>Progress data:</strong> problem status, saved code for each track, flash card review schedules, and timestamps, plus the time of your last sync</li>
               <li><strong>Sign-in log:</strong> each sign-in records your account ID, name, email, profile photo URL, the time, and your browser&apos;s user-agent string, for security and to understand usage</li>
             </ul>
+            <p className="text-gray-600 dark:text-dark-200 mb-4">
+              If you sign in, we may occasionally email you to ask for feedback about the Service.
+              These are not marketing emails, and you can reply at any time to ask us to stop.
+            </p>
             <p className="text-gray-600 dark:text-dark-200 mb-4">
               Database rules let your signed-in account read and write only your own progress. The site
               operator can also access this data to run and support the Service. You can use every
