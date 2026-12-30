@@ -83,10 +83,11 @@ Both columns end up identical because the second column is just 10 times the fir
 3. **Broadcasting Operations**: centre rows and columns, add a bias and scale rows without loops.
 4. **Aggregation Functions**: global, per-row and per-column statistics plus a 2D \`argmax\`/\`argmin\`.
 5. **Reshape and Transpose**: regroup a vector into 2D and 3D arrays, permute axes and flatten back.
+6. **Outlier Cleaning and Top-k** (challenge): combine masks, broadcasting and sorting to clean a feature matrix and rank its features, with no functions named for you.
 
 Next: **Python Basics for ML** for quick vectorisation warm-ups, **Einstein Summation** for a single notation covering all of these operations, and **Normalize Features** in Data Preprocessing, which reuses the standardisation above.
     `,
-    problems: ['numpy-array-creation', 'numpy-indexing', 'numpy-broadcasting', 'numpy-aggregations', 'numpy-reshape-transpose'],
+    problems: ['numpy-array-creation', 'numpy-indexing', 'numpy-broadcasting', 'numpy-aggregations', 'numpy-reshape-transpose', 'numpy-outlier-top-k'],
   },
   {
     id: 'python-basics',

@@ -75,7 +75,7 @@ src/
 ├── data/
 │   ├── sections.ts          # Section definitions with intros (21 sections)
 │   ├── curriculum.ts        # Groups the sections into the 6 parts shown in the sidebar and on the home page
-│   └── problems/            # Problem definitions by section (149 problems)
+│   └── problems/            # Problem definitions by section (150 problems)
 │       ├── pytorch/         # PyTorch tracks, one file per section (Record<problemId, LanguageVariant>)
 │       ├── index.ts         # Exports all problems (attaches PyTorch tracks as problem.pytorch)
 │       ├── numpy-fundamentals.ts   # Part 1: Foundations
@@ -119,7 +119,7 @@ src/
 
 ### Data Layer
 - **`src/data/sections.ts`** - Defines the 21 learning sections organized in 5 parts (Foundations → Data → Classical ML → Deep Learning → Capstone)
-- **`src/data/problems/*.ts`** - Problem definitions with descriptions, starter code, test cases, hints, solutions (149 problems total)
+- **`src/data/problems/*.ts`** - Problem definitions with descriptions, starter code, test cases, hints, solutions (150 problems total)
 
 ### Authentication & Sync
 - **`src/lib/firebase.ts`** - Initializes Firebase app from `VITE_FIREBASE_*` env vars. Exports `auth`, `db` (Firestore), `googleProvider`, and `isConfigured` boolean. Gracefully no-ops when env vars are missing.
@@ -148,7 +148,7 @@ Sections are organized in a logical learning progression:
 ### Part 1: Foundations
 | Section | File | Problems |
 |---------|------|----------|
-| **NumPy Fundamentals** | `numpy-fundamentals.ts` | Array Creation, Indexing, Broadcasting, Aggregations, Reshape/Transpose |
+| **NumPy Fundamentals** | `numpy-fundamentals.ts` | Array Creation, Indexing, Broadcasting, Aggregations, Reshape/Transpose, Outlier Cleaning and Top-k (hard) |
 | **Python Basics for ML** | `python-basics.ts` | Array Sum, Matrix Multiply, Broadcast Add |
 | **Einstein Summation** | `einsum.ts` | Basics, Matrix Ops, Batch Ops, Advanced (Multi-Head), Equivalences |
 | **PyTorch Basics** | `pytorch-basics.ts` | Tensor Creation, Operations, Autograd Concepts, NN Modules, Loss Functions, ..., Training Loop, Minibatches (DataLoader) |
@@ -272,6 +272,8 @@ def function_name(arr):
 6. Run `npm test`: `src/__tests__/solutions.test.ts` checks every NumPy and PyTorch solution against its own tests with the production harness, and that PyTorch starter code doesn't pass
 
 ### Problem Description Best Practices
+
+**Don't put the answer in the description.** Say what to return, not the call that returns it ("the third column as a 1D array", not `arr[:, 2]`), and write formulas in maths notation. Exact code belongs in the later hints. `problems.test.ts` fails if half of a solution's lines appear in its description.
 
 When writing problem descriptions, follow these guidelines to ensure clarity:
 

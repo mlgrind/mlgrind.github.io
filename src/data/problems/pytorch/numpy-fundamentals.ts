@@ -100,7 +100,7 @@ def create_arrays() -> dict:
   },
 
   'numpy-indexing': {
-    note: 'Tensors support the same slicing as NumPy except negative steps: arr[::-1] raises an error, so use torch.flip.',
+    note: 'Tensors support the same slicing as NumPy except negative steps: a slice like t[::-1] raises an error, so reversing needs a torch function.',
     starterCode: `import torch
 
 def advanced_indexing(arr: torch.Tensor) -> dict:
@@ -114,7 +114,7 @@ def advanced_indexing(arr: torch.Tensor) -> dict:
         dict with keys:
             'row_1':    second row, shape (n_cols,)
             'col_2':    third column, shape (n_rows,)
-            'subarray': rows 1-2, columns 2-4 (arr[1:3, 2:5])
+            'subarray': rows 1 to 2 and columns 2 to 4, both ends included
             'diagonal': main diagonal, shape (min(n_rows, n_cols),)
             'reversed': arr with its rows in reverse order
     """
@@ -203,10 +203,10 @@ def broadcasting_ops(arr: torch.Tensor, bias: torch.Tensor, scale: torch.Tensor)
 
     Returns:
         dict with keys (each computed from the original arr, shape (m, n)):
-            'row_centered': arr minus each row's mean
-            'col_centered': arr minus each column's mean
-            'biased':       arr + bias (bias added to every row)
-            'scaled':       arr * scale (row i multiplied by scale[i, 0])
+            'row_centered': each row shifted to mean 0
+            'col_centered': each column shifted to mean 0
+            'biased':       bias[j] added to column j of every row
+            'scaled':       row i multiplied by scale[i, 0]
     """
     # Your code here
     pass
@@ -384,7 +384,7 @@ def compute_aggregations(arr: torch.Tensor) -> dict:
   },
 
   'numpy-reshape-transpose': {
-    note: 'torch uses .view/.reshape, .T (2D), .permute(...) (np.transpose with an axis order) and .flatten(). .view only works on contiguous tensors, so flatten arr_2d, not its transpose.',
+    note: 'Reordering more than two dims uses .permute in torch (np.transpose with an axis order). .view only works on contiguous tensors, so flatten arr_2d, not its transpose.',
     starterCode: `import torch
 
 def reshape_transpose(arr: torch.Tensor) -> dict:
@@ -399,7 +399,7 @@ def reshape_transpose(arr: torch.Tensor) -> dict:
             'arr_2d':            arr reshaped to (4, 6)
             'arr_3d':            arr reshaped to (2, 3, 4)
             'arr_2d_transposed': arr_2d transposed, shape (6, 4)
-            'arr_3d_swapped':    arr_3d with dims reversed (2, 1, 0), shape (4, 3, 2)
+            'arr_3d_swapped':    arr_3d with its dims in reverse order, shape (4, 3, 2)
             'arr_flat':          arr_2d flattened back to shape (24,)
     """
     # Your code here
@@ -476,6 +476,148 @@ def reshape_transpose(arr: torch.Tensor) -> dict:
       'Use view/reshape for arr_2d and arr_3d, .T and .permute for the transposed keys, and flatten arr_2d at the end.',
       'arr.view(4, 6) (or reshape(4, -1)), arr.view(2, 3, 4), arr_2d.T, arr_3d.permute(2, 1, 0), arr_2d.flatten().',
       'Pitfall: view(6, 4) is not a transpose (wrong values, right shape). And .view on a permuted tensor raises an error because it is no longer contiguous; use .reshape or .contiguous() there.',
+    ],
+  },
+  'numpy-outlier-top-k': {
+    note: 'X is a float tensor here. Check what torch.std divides by, and what torch promises about the order of ties.',
+    examples: [
+      {
+        input: 'clean_and_rank(torch.tensor([[1, 10], [2, 20], [3, 30], [4, 40], [5, 50], [100, 60.0]]), 2.0, 1)["cleaned"][5]',
+        output: '[3.0, 60.0]',
+        explanation: '100 is more than 2 standard deviations from its column mean, so it becomes the mean of 1, 2, 3, 4 and 5. Nothing in the second column is an outlier.',
+      },
+      {
+        input: 'clean_and_rank(torch.tensor([[1, 5, 0], [2, 1, 9], [4, 2, 3.0]]), 2.0, 2)["top_idx"]',
+        output: '[[1, 0], [2, 1], [0, 1]]',
+        explanation: 'Each row lists its two most unusual columns, the most unusual first.',
+      },
+    ],
+    starterCode: `import torch
+
+def clean_and_rank(X: torch.Tensor, z_max: float, k: int) -> dict:
+    """
+    Replace outliers per column, standardise, and rank features per row.
+
+    Args:
+        X:     2D tensor of shape (n, d), one row per sample
+        z_max: an entry further than z_max standard deviations from its
+               column mean is an outlier
+        k:     number of features to report per row, 1 <= k <= d
+
+    Returns:
+        dict with keys:
+            'outliers':     bool (n, d)
+            'cleaned':      float (n, d)
+            'standardized': float (n, d)
+            'top_idx':      int (n, k), largest absolute value first
+            'top_values':   float (n, k), signed values at top_idx
+    """
+    # Your code here
+    pass
+`,
+    solution: `import torch
+
+def clean_and_rank(X: torch.Tensor, z_max: float, k: int) -> dict:
+    """
+    Returns:
+        dict with 'outliers', 'cleaned', 'standardized', 'top_idx', 'top_values'.
+    """
+    # 1. Per-column statistics have shape (d,) and broadcast over the rows
+    outliers = (X - X.mean(dim=0)).abs() > z_max * X.std(dim=0, unbiased=False)
+
+    # 2. Mean of the kept entries: zero out the outliers, divide by the kept count
+    kept_mean = X.masked_fill(outliers, 0.0).sum(dim=0) / (~outliers).sum(dim=0)
+    cleaned = torch.where(outliers, kept_mean, X)   # new tensor, X is untouched
+
+    # 3. Divide by 1 where the column is constant, then force those columns to 0
+    std = cleaned.std(dim=0, unbiased=False)
+    constant = std < 1e-12
+    centred = cleaned - cleaned.mean(dim=0)
+    standardized = (centred / std.masked_fill(constant, 1.0)).masked_fill(constant, 0.0)
+
+    # 4. torch.topk doesn't promise an order for ties, so use a stable sort
+    top_idx = torch.argsort(-standardized.abs(), dim=1, stable=True)[:, :k]
+    top_values = torch.gather(standardized, 1, top_idx)
+
+    return {
+        'outliers': outliers,
+        'cleaned': cleaned,
+        'standardized': standardized,
+        'top_idx': top_idx,
+        'top_values': top_values,
+    }
+`,
+    testCases: [
+      {
+        id: '1',
+        description: 'Outlier mask',
+        input: 'clean_and_rank(torch.tensor([[1, 10], [2, 20], [3, 30], [4, 40], [5, 50], [100, 60]], dtype=torch.float64), 2.0, 1)["outliers"].tolist()',
+        expected: '[[False, False], [False, False], [False, False], [False, False], [False, False], [True, False]]',
+        hidden: false,
+      },
+      {
+        id: '2',
+        description: 'Outlier replaced by the mean of the kept entries',
+        input: 'clean_and_rank(torch.tensor([[1, 10], [2, 20], [3, 30], [4, 40], [5, 50], [100, 60]], dtype=torch.float64), 2.0, 1)["cleaned"].tolist()',
+        expected: '[[1.0, 10.0], [2.0, 20.0], [3.0, 30.0], [4.0, 40.0], [5.0, 50.0], [3.0, 60.0]]',
+        hidden: false,
+      },
+      {
+        id: '3',
+        description: 'Standardised values',
+        input: 'clean_and_rank(torch.tensor([[1, 10], [2, 20], [3, 30], [4, 40], [5, 50], [100, 60]], dtype=torch.float64), 2.0, 1)["standardized"].round(decimals=4).tolist()',
+        expected: '[[-1.5492, -1.4639], [-0.7746, -0.8783], [0.0, -0.2928], [0.7746, 0.2928], [1.5492, 0.8783], [0.0, 1.4639]]',
+        hidden: false,
+      },
+      {
+        id: '4',
+        description: 'Top-2 columns and signed values',
+        input: '(lambda r: (r["top_idx"].tolist(), r["top_values"].round(decimals=4).tolist()))(clean_and_rank(torch.tensor([[1, 5, 0], [2, 1, 9], [4, 2, 3]], dtype=torch.float64), 2.0, 2))',
+        expected: '([[1, 0], [2, 1], [0, 1]], [[1.3728, -1.069], [1.3363, -0.9806], [1.3363, -0.3922]])',
+        hidden: false,
+      },
+      {
+        id: '5',
+        description: 'Column that is constant after cleaning becomes 0',
+        input: 'clean_and_rank(torch.tensor([[5, 1, 0], [5, 2, 3], [5, 3, 1], [5, 4, 2], [5, 5, 5], [5, 6, 4], [99, 7, 6]], dtype=torch.float64), 2.0, 1)["standardized"][:, 0].round(decimals=4).tolist()',
+        expected: '[0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]',
+        hidden: true,
+      },
+      {
+        id: '6',
+        description: 'Ties go to the lower column index',
+        input: 'clean_and_rank(torch.tensor([[1, -1, 2, 1], [2, -2, 0, 2], [3, -3, 1, 3], [4, -4, 5, 4]], dtype=torch.float64), 3.0, 4)["top_idx"].tolist()',
+        expected: '[[0, 1, 3, 2], [2, 0, 1, 3], [2, 0, 1, 3], [2, 0, 1, 3]]',
+        hidden: true,
+      },
+      {
+        id: '7',
+        description: 'Exactly z_max standard deviations is not an outlier',
+        input: 'bool(clean_and_rank(torch.tensor([[-1, 0], [1, 2], [-1, 4], [1, 6]], dtype=torch.float64), 1.0, 1)["outliers"][:, 0].any())',
+        expected: 'False',
+        hidden: true,
+      },
+      {
+        id: '8',
+        description: 'Input is not modified',
+        input: '(lambda X: (clean_and_rank(X, 2.0, 1), X.tolist())[1])(torch.tensor([[1, 10], [2, 20], [3, 30], [4, 40], [5, 50], [100, 60]], dtype=torch.float64))',
+        expected: '[[1, 10], [2, 20], [3, 30], [4, 40], [5, 50], [100, 60]]',
+        hidden: true,
+      },
+      {
+        id: '9',
+        description: 'Larger input: every output has the right shape, and columns have mean 0 and standard deviation 1',
+        input: '(lambda r: (tuple(r["top_idx"].shape), tuple(r["top_values"].shape), bool(torch.allclose(r["standardized"].mean(dim=0), torch.zeros(20, dtype=torch.float64), atol=1e-8)), bool(torch.allclose(r["standardized"].std(dim=0, unbiased=False), torch.ones(20, dtype=torch.float64)))))(clean_and_rank(torch.randn(500, 20, dtype=torch.float64), 2.5, 3))',
+        expected: '((500, 3), (500, 3), True, True)',
+        hidden: true,
+      },
+    ],
+    hints: [
+      'Do it one step at a time and write down the shape of every intermediate. Everything computed per column has shape (d,); everything per row has shape (n, k).',
+      'Step 1 is a comparison that gives a boolean array. For step 2 you need a sum and a count over the kept entries only. For step 3, decide what to divide by when a column is constant.',
+      'torch.where(mask, a, b) and masked_fill pick values without changing the input. Summing a boolean tensor counts its True entries. torch.argsort gives the indices that would sort a tensor.',
+      'top_idx = torch.argsort(-Z.abs(), dim=1, stable=True)[:, :k], and torch.gather(Z, 1, top_idx) picks the matching values from each row.',
+      'Pitfalls: torch.std divides by n - 1 unless you pass unbiased=False; torch.topk doesn\'t guarantee the order of ties; and Z[:, top_idx] doesn\'t pick per row, it returns a 3D tensor.',
     ],
   },
 };

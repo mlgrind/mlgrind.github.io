@@ -472,12 +472,12 @@ The closed-form forward process \`q(x_t | x_0)\`: jump straight from clean data 
 ### Background
 Adding \`N(0, β_t)\` noise T times in a row is equivalent to adding a single Gaussian whose size depends only on \`ᾱ_t\`. That is what makes diffusion training cheap: pick a random t, noise the batch in one shot, and train the network to predict ε.
 
-### Formula
+### The distribution
 \`\`\`text
-ε    ~ N(0, I)                                      # same shape as x_0
-x_t  = sqrt(ᾱ_t) · x_0 + sqrt(1 − ᾱ_t) · ε
+q(x_t | x_0) = Normal( mean = √ᾱ_t · x_0 ,  variance = (1 − ᾱ_t) · I )
 \`\`\`
-- \`ᾱ_t = alpha_bars[t]\` (0-indexed, as in **Diffusion Noise Schedule**)
+- \`ᾱ_t\` is entry \`t\` of \`alpha_bars\` (0-indexed, as in **Diffusion Noise Schedule**)
+- Sample from it with the reparameterization trick: draw \`ε ~ N(0, I)\` with the shape of \`x_0\`, then shift and scale it. Mind the difference between a variance and a standard deviation.
 - \`ᾱ_t = 1\` returns \`x_0\` unchanged; \`ᾱ_t → 0\` gives (almost) pure noise
 - The variance is preserved: if \`x_0\` has unit variance, so does \`x_t\`
 
@@ -496,7 +496,7 @@ The starter code calls \`np.random.seed(42)\`. Keep it and draw the noise **once
 NumPy only, vectorised.
 
 ### Follow-up
-- In training, t is sampled per example. How would you vectorise with a \`(batch,)\` array of timesteps? (Index \`alpha_bars[t]\` and reshape to \`(batch, 1, ...)\`.)
+- In training, t is sampled per example. How would you vectorise with a \`(batch,)\` array of timesteps? What shape must the coefficients have to broadcast against \`x_0\`?
 - Why predict ε instead of x_0 directly?
     `,
     examples: [

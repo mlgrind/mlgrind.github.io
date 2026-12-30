@@ -308,7 +308,7 @@ def initialize_weights(n_in, n_out, method='xavier'):
     ],
   },
   'batch-norm': {
-    note: "Implement with tensor ops (mean, var(unbiased=False)). Don't use F.batch_norm or nn.BatchNorm1d.",
+    note: "Implement with tensor ops, and check which variance torch computes by default. Don't use F.batch_norm or nn.BatchNorm1d.",
     starterCode: `import torch
 
 def batch_norm_forward(X, gamma, beta, eps=1e-5):

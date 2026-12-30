@@ -191,8 +191,8 @@ Selecting the right slice is daily work in ML: one sample is a row of the design
 ### Rules
 - \`arr[i]\` is row \`i\`; \`arr[:, j]\` is column \`j\`. Both come back 1D.
 - Slices are **half-open**: \`arr[r0:r1, c0:c1]\` takes rows \`r0 .. r1 - 1\` and columns \`c0 .. c1 - 1\`.
-- A negative step walks backwards: \`arr[::-1]\` reverses the order along axis 0.
-- \`np.diag(arr)\` returns \`arr[i, i]\` for \`i = 0 .. min(n_rows, n_cols) - 1\`, so it also works on non-square arrays.
+- A slice can take a third part, the step: \`arr[start:stop:step]\`. A negative step walks backwards.
+- The main diagonal is the entries \`[i, i]\`. It exists for non-square arrays too, with \`min(n_rows, n_cols)\` entries.
 - Basic slices return **views** that share memory with \`arr\`. Writing to a view changes \`arr\`; call \`.copy()\` when you need an independent array.
 
 For example, \`arr = np.arange(20).reshape(4, 5)\` is:
@@ -208,14 +208,14 @@ For example, \`arr = np.arange(20).reshape(4, 5)\` is:
 
 ### Expected Return Format
 Return a dictionary with these keys:
-- \`'row_1'\`: the second row, \`arr[1]\`, shape \`(n_cols,)\`
-- \`'col_2'\`: the third column, \`arr[:, 2]\`, shape \`(n_rows,)\`
-- \`'subarray'\`: rows 1-2 and columns 2-4, i.e. \`arr[1:3, 2:5]\` (columns past the edge are simply dropped)
+- \`'row_1'\`: the second row, shape \`(n_cols,)\`
+- \`'col_2'\`: the third column as a 1D array, shape \`(n_rows,)\`
+- \`'subarray'\`: rows 1 to 2 and columns 2 to 4, counting from 0 and including both ends (columns past the edge are simply dropped)
 - \`'diagonal'\`: the main diagonal, shape \`(min(n_rows, n_cols),)\`
 - \`'reversed'\`: \`arr\` with its rows in reverse order (last row first), columns unchanged
 
 ### Constraints
-Use indexing and slicing (plus \`np.diag\`); no Python loops.
+Use indexing and slicing, plus one library function for the diagonal; no Python loops.
 
 ### Follow-up
 - "Advanced" (fancy) indexing uses arrays as indices: \`arr[[0, 2]]\` picks rows 0 and 2, \`arr[arr % 2 == 0]\` picks the even entries. Unlike slices, both return copies. Why can't they be views?
@@ -251,7 +251,7 @@ def advanced_indexing(arr: np.ndarray) -> dict:
         dict with keys:
             'row_1':    second row, shape (n_cols,)
             'col_2':    third column, shape (n_rows,)
-            'subarray': rows 1-2, columns 2-4 (arr[1:3, 2:5])
+            'subarray': rows 1 to 2 and columns 2 to 4, both ends included
             'diagonal': main diagonal, shape (min(n_rows, n_cols),)
             'reversed': arr with its rows in reverse order
     """
@@ -358,12 +358,11 @@ Broadcasting is how a bias vector gets added to every row of a layer's output, h
 2. Each pair of dimensions must be equal, or one of them must be 1. A missing leading dimension counts as 1.
 3. Dimensions of size 1 are stretched to match the other array.
 
-| Operation | Shapes | Result |
-|-----------|--------|--------|
-| \`arr - arr.mean(axis=1, keepdims=True)\` | \`(m, n)\` and \`(m, 1)\` | \`(m, n)\` |
-| \`arr - arr.mean(axis=0)\` | \`(m, n)\` and \`(n,)\` | \`(m, n)\` |
-| \`arr + bias\` | \`(m, n)\` and \`(n,)\` | \`(m, n)\` |
-| \`arr * scale\` | \`(m, n)\` and \`(m, 1)\` | \`(m, n)\` |
+| Left | Right | Result |
+|------|-------|--------|
+| \`(3, 4)\` | \`(4,)\` | \`(3, 4)\`: the vector is applied to every row |
+| \`(3, 4)\` | \`(3, 1)\` | \`(3, 4)\`: one value per row |
+| \`(3, 4)\` | \`(3,)\` | error: 4 and 3 don't match |
 
 ### Inputs
 - \`arr\`: 2D numeric array of shape \`(m, n)\`, e.g. \`(3, 4)\`
@@ -372,14 +371,14 @@ Broadcasting is how a bias vector gets added to every row of a layer's output, h
 
 ### Expected Return Format
 Return a dictionary with these keys. Each value is computed from the **original** \`arr\` (the operations are not chained) and has shape \`(m, n)\`:
-- \`'row_centered'\`: \`arr\` minus each row's mean, so every row of the result has mean 0
-- \`'col_centered'\`: \`arr\` minus each column's mean, so every column of the result has mean 0
-- \`'biased'\`: \`arr + bias\`, i.e. \`bias[j]\` added to column \`j\` of every row
-- \`'scaled'\`: \`arr * scale\`, i.e. row \`i\` multiplied by \`scale[i, 0]\`
+- \`'row_centered'\`: every row shifted so that its mean is 0
+- \`'col_centered'\`: every column shifted so that its mean is 0
+- \`'biased'\`: \`bias[j]\` added to column \`j\` of every row
+- \`'scaled'\`: row \`i\` multiplied by \`scale[i, 0]\`
 
 ### Edge cases and conventions
 - Means are floats, so the centred outputs are float even for integer input.
-- \`arr.mean(axis=1)\` has shape \`(m,)\`. Subtracting it from an \`(m, n)\` array either fails (when \`m != n\`) or, for a square matrix, silently subtracts along the **wrong axis**. Keep the reduced axis with \`keepdims=True\`.
+- Reducing over an axis removes it, so the row means come out with shape \`(m,)\`. Combining that with an \`(m, n)\` array either fails (when \`m != n\`) or, for a square matrix, silently works along the **wrong axis**. Check it against rule 1 and decide what shape you need.
 
 ### Constraints
 Use broadcasting; no Python loops, \`np.tile\` or \`np.repeat\`.
@@ -418,10 +417,10 @@ def broadcasting_ops(arr: np.ndarray, bias: np.ndarray, scale: np.ndarray) -> di
 
     Returns:
         dict with keys (each computed from the original arr, shape (m, n)):
-            'row_centered': arr minus each row's mean
-            'col_centered': arr minus each column's mean
-            'biased':       arr + bias (bias added to every row)
-            'scaled':       arr * scale (row i multiplied by scale[i, 0])
+            'row_centered': each row shifted to mean 0
+            'col_centered': each column shifted to mean 0
+            'biased':       bias[j] added to column j of every row
+            'scaled':       row i multiplied by scale[i, 0]
     """
     # Your code here
     pass
@@ -710,8 +709,8 @@ Shape changes glue ML pipelines together: flattening images before a linear laye
 ### Key ideas
 - NumPy stores arrays in row-major (C) order: the **last** axis changes fastest.
 - \`reshape\` keeps that order and regroups it. In a \`(4, 6)\` array, entry \`[i, j]\` is element \`6*i + j\` of the vector; in a \`(2, 3, 4)\` array, entry \`[i, j, k]\` is element \`12*i + 4*j + k\`. One dimension may be \`-1\` ("infer it").
-- \`transpose\` reorders axes: \`out = a.transpose(2, 1, 0)\` means \`out[k, j, i] = a[i, j, k]\`. For 2D, \`a.T[j, i] = a[i, j]\`. No data moves; only the strides change.
-- \`flatten()\` reads an array back out in row-major order (always a copy); \`ravel()\` does the same but returns a view when it can.
+- \`transpose\` reorders axes. In 2D, entry \`[j, i]\` of the result is entry \`[i, j]\` of the input. In 3D you say which order you want the old axes in. No data moves; only the strides change.
+- Flattening reads an array back out in row-major order. NumPy has one method that always copies and one that returns a view when it can.
 
 ### Inputs
 - \`arr\`: 1D array of exactly 24 elements (the tests mostly use \`np.arange(24)\`).
@@ -721,15 +720,15 @@ Return a dictionary with these keys:
 - \`'arr_2d'\`: \`arr\` reshaped to \`(4, 6)\`
 - \`'arr_3d'\`: \`arr\` reshaped to \`(2, 3, 4)\`
 - \`'arr_2d_transposed'\`: transpose of \`arr_2d\`, shape \`(6, 4)\`
-- \`'arr_3d_swapped'\`: \`arr_3d\` with its axes reversed, \`transpose(2, 1, 0)\`, shape \`(4, 3, 2)\`
+- \`'arr_3d_swapped'\`: \`arr_3d\` with its axes in reverse order, so \`out[k, j, i] = arr_3d[i, j, k]\`, shape \`(4, 3, 2)\`
 - \`'arr_flat'\`: \`arr_2d\` flattened back to 1D in row-major order, shape \`(24,)\` (equal to the input)
 
 ### Edge cases and conventions
-- \`arr_2d.reshape(6, 4)\` has the right shape but is **not** the transpose: its first row is \`[0, 1, 2, 3]\`, while the transpose's first row is \`[0, 6, 12, 18]\`.
+- Reshaping \`arr_2d\` to \`(6, 4)\` gives the right shape but is **not** the transpose: its first row is \`[0, 1, 2, 3]\`, while the transpose's first row is \`[0, 6, 12, 18]\`.
 - Flattening the transposed array gives a different order (\`[0, 6, 12, 18, 1, ...]\`), which is why \`'arr_flat'\` flattens \`arr_2d\`.
 
 ### Constraints
-Use \`reshape\`, \`transpose\`/\`.T\` and \`flatten\`/\`ravel\`; no loops.
+Use array methods that change the shape or the axis order; no loops and no index arithmetic.
 
 ### Follow-up
 - Convert a batch of images from \`(N, H, W, C)\` to \`(N, C, H, W)\`. Which axis order do you pass to \`transpose\`?
@@ -766,7 +765,7 @@ def reshape_transpose(arr: np.ndarray) -> dict:
             'arr_2d':            arr reshaped to (4, 6)
             'arr_3d':            arr reshaped to (2, 3, 4)
             'arr_2d_transposed': arr_2d transposed, shape (6, 4)
-            'arr_3d_swapped':    arr_3d with axes reversed (2, 1, 0), shape (4, 3, 2)
+            'arr_3d_swapped':    arr_3d with its axes in reverse order, shape (4, 3, 2)
             'arr_flat':          arr_2d flattened back to shape (24,)
     """
     # Your code here
@@ -865,6 +864,197 @@ def reshape_transpose(arr: np.ndarray) -> dict:
         'arr_flat': arr_flat,
     }
     # reshape and transpose are O(1) views; flatten copies in O(n).
+`,
+  },
+  {
+    id: 'numpy-outlier-top-k',
+    title: 'Outlier Cleaning and Top-k',
+    section: 'numpy-fundamentals',
+    difficulty: 'hard',
+    description: `
+## Outlier Cleaning and Top-k
+
+### What you'll build
+A function \`clean_and_rank(X, z_max, k)\` that removes extreme values from a feature matrix, standardises what is left, and reports the \`k\` most unusual features of every sample. This is the chapter's challenge: it combines indexing, broadcasting, aggregation and masking, and it doesn't tell you which functions to use.
+
+### Background
+One broken sensor reading can stretch a feature's standard deviation so far that every normal value looks like 0 after standardisation. Pipelines therefore clean each feature before scaling it. Ranking features by how far they sit from the mean is then a simple way to explain why a sample looks unusual.
+
+### Steps
+1. **Find outliers.** An entry is an outlier if its distance from its column's mean is **strictly greater** than \`z_max\` times its column's standard deviation. Use the statistics of the original \`X\`.
+2. **Clean.** Replace each outlier with the mean of the entries in its column that are **not** outliers.
+3. **Standardise.** Compute the mean and standard deviation of each cleaned column, and use them to give the column mean 0 and standard deviation 1.
+4. **Rank.** In each row, find the \`k\` columns whose standardised values are largest **in absolute value**.
+
+### Inputs
+- \`X\`: 2D numeric array of shape \`(n, d)\`, one row per sample
+- \`z_max\`: float, at least 1
+- \`k\`: integer, \`1 <= k <= d\`
+
+### Expected Return Format
+Return a dictionary with these keys:
+- \`'outliers'\`: boolean array \`(n, d)\`, True where the entry is an outlier
+- \`'cleaned'\`: float array \`(n, d)\`, the result of step 2
+- \`'standardized'\`: float array \`(n, d)\`, the result of step 3
+- \`'top_idx'\`: integer array \`(n, k)\`, the column indices from step 4, largest first
+- \`'top_values'\`: float array \`(n, k)\`, the standardised values at those indices, **with their sign**
+
+### Edge cases and conventions
+- All standard deviations are population ones (divide by \`n\`).
+- A cleaned column whose standard deviation is below \`1e-12\` is constant: its standardised values are all 0.
+- Ties in absolute value go to the **lower** column index.
+- \`X\` may hold integers (in the NumPy track), but a replacement value usually isn't one.
+- Don't modify \`X\`.
+
+### Constraints
+No Python loops or comprehensions.
+
+### Follow-up
+- The outliers themselves inflate the mean and standard deviation used to detect them. With \`n\` samples, no entry can be more than \`(n - 1) / sqrt(n)\` standard deviations from the mean. What does that say about \`z_max = 3\` on 10 samples?
+- Which statistics could you use in step 1 that a single extreme value can't move much?
+- For \`d\` in the millions and a small \`k\`, how would you avoid sorting every row?
+    `,
+    examples: [
+      {
+        input: 'clean_and_rank(np.array([[1, 10], [2, 20], [3, 30], [4, 40], [5, 50], [100, 60]]), 2.0, 1)["cleaned"][5]',
+        output: '[3.0, 60.0]',
+        explanation: '100 is more than 2 standard deviations from its column mean, so it becomes the mean of 1, 2, 3, 4 and 5. Nothing in the second column is an outlier.',
+      },
+      {
+        input: 'clean_and_rank(np.array([[1, 5, 0], [2, 1, 9], [4, 2, 3]]), 2.0, 2)["top_idx"]',
+        output: '[[1, 0], [2, 1], [0, 1]]',
+        explanation: 'Each row lists its two most unusual columns, the most unusual first.',
+      },
+    ],
+    starterCode: `import numpy as np
+
+def clean_and_rank(X: np.ndarray, z_max: float, k: int) -> dict:
+    """
+    Replace outliers per column, standardise, and rank features per row.
+
+    Args:
+        X:     2D array of shape (n, d), one row per sample
+        z_max: an entry further than z_max standard deviations from its
+               column mean is an outlier
+        k:     number of features to report per row, 1 <= k <= d
+
+    Returns:
+        dict with keys:
+            'outliers':     bool (n, d)
+            'cleaned':      float (n, d)
+            'standardized': float (n, d)
+            'top_idx':      int (n, k), largest absolute value first
+            'top_values':   float (n, k), signed values at top_idx
+    """
+    # Your code here
+    pass
+`,
+    testCases: [
+      {
+        id: '1',
+        description: 'Outlier mask',
+        input: 'clean_and_rank(np.array([[1, 10], [2, 20], [3, 30], [4, 40], [5, 50], [100, 60]]), 2.0, 1)["outliers"].tolist()',
+        expected: '[[False, False], [False, False], [False, False], [False, False], [False, False], [True, False]]',
+        hidden: false,
+      },
+      {
+        id: '2',
+        description: 'Outlier replaced by the mean of the kept entries',
+        input: 'clean_and_rank(np.array([[1, 10], [2, 20], [3, 30], [4, 40], [5, 50], [100, 60]]), 2.0, 1)["cleaned"].tolist()',
+        expected: '[[1.0, 10.0], [2.0, 20.0], [3.0, 30.0], [4.0, 40.0], [5.0, 50.0], [3.0, 60.0]]',
+        hidden: false,
+      },
+      {
+        id: '3',
+        description: 'Standardised values',
+        input: 'np.round(clean_and_rank(np.array([[1, 10], [2, 20], [3, 30], [4, 40], [5, 50], [100, 60]]), 2.0, 1)["standardized"], 4).tolist()',
+        expected: '[[-1.5492, -1.4639], [-0.7746, -0.8783], [0.0, -0.2928], [0.7746, 0.2928], [1.5492, 0.8783], [0.0, 1.4639]]',
+        hidden: false,
+      },
+      {
+        id: '4',
+        description: 'Top-2 columns and signed values',
+        input: '(lambda r: (r["top_idx"].tolist(), np.round(r["top_values"], 4).tolist()))(clean_and_rank(np.array([[1, 5, 0], [2, 1, 9], [4, 2, 3]]), 2.0, 2))',
+        expected: '([[1, 0], [2, 1], [0, 1]], [[1.3728, -1.069], [1.3363, -0.9806], [1.3363, -0.3922]])',
+        hidden: false,
+      },
+      {
+        id: '5',
+        description: 'Column that is constant after cleaning becomes 0',
+        input: 'np.round(clean_and_rank(np.array([[5, 1, 0], [5, 2, 3], [5, 3, 1], [5, 4, 2], [5, 5, 5], [5, 6, 4], [99, 7, 6]]), 2.0, 1)["standardized"][:, 0], 4).tolist()',
+        expected: '[0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]',
+        hidden: true,
+      },
+      {
+        id: '6',
+        description: 'Ties go to the lower column index',
+        input: 'clean_and_rank(np.array([[1, -1, 2, 1], [2, -2, 0, 2], [3, -3, 1, 3], [4, -4, 5, 4]]), 3.0, 4)["top_idx"].tolist()',
+        expected: '[[0, 1, 3, 2], [2, 0, 1, 3], [2, 0, 1, 3], [2, 0, 1, 3]]',
+        hidden: true,
+      },
+      {
+        id: '7',
+        description: 'Exactly z_max standard deviations is not an outlier',
+        input: 'bool(clean_and_rank(np.array([[-1, 0], [1, 2], [-1, 4], [1, 6]]), 1.0, 1)["outliers"][:, 0].any())',
+        expected: 'False',
+        hidden: true,
+      },
+      {
+        id: '8',
+        description: 'Input is not modified',
+        input: '(lambda X: (clean_and_rank(X, 2.0, 1), X.tolist())[1])(np.array([[1, 10], [2, 20], [3, 30], [4, 40], [5, 50], [100, 60]]))',
+        expected: '[[1, 10], [2, 20], [3, 30], [4, 40], [5, 50], [100, 60]]',
+        hidden: true,
+      },
+      {
+        id: '9',
+        description: 'Larger input: every output has the right shape, and columns have mean 0 and standard deviation 1',
+        input: '(lambda r: (tuple(r["top_idx"].shape), tuple(r["top_values"].shape), bool(np.allclose(r["standardized"].mean(axis=0), 0, atol=1e-8)), bool(np.allclose(r["standardized"].std(axis=0), 1))))(clean_and_rank(np.random.randn(500, 20), 2.5, 3))',
+        expected: '((500, 3), (500, 3), True, True)',
+        hidden: true,
+      },
+    ],
+    hints: [
+      'Do it one step at a time and write down the shape of every intermediate. Everything computed per column has shape (d,); everything per row has shape (n, k).',
+      'Step 1 is a comparison that gives a boolean array. For step 2 you need a sum and a count over the kept entries only. For step 3, decide what to divide by when a column is constant.',
+      'np.where(mask, a, b) picks between two arrays without changing either, and broadcasts a (d,) array. Summing a boolean array counts its True entries. np.argsort gives the indices that would sort an array.',
+      'top_idx = np.argsort(-np.abs(Z), axis=1, kind=\'stable\')[:, :k], and np.take_along_axis(Z, top_idx, axis=1) picks the matching values from each row.',
+      'Pitfalls: writing float means into an integer copy of X truncates them; the default argsort isn\'t stable, and reversing an ascending sort breaks ties the wrong way; and Z[:, top_idx] doesn\'t pick per row, it returns a 3D array.',
+    ],
+    solution: `import numpy as np
+
+def clean_and_rank(X: np.ndarray, z_max: float, k: int) -> dict:
+    """
+    Returns:
+        dict with 'outliers', 'cleaned', 'standardized', 'top_idx', 'top_values'.
+    """
+    # 1. Per-column statistics have shape (d,) and broadcast over the rows
+    outliers = np.abs(X - X.mean(axis=0)) > z_max * X.std(axis=0)
+
+    # 2. Mean of the kept entries: zero out the outliers, divide by the kept count.
+    #    With z_max >= 1 a column always keeps at least one entry.
+    kept_mean = np.where(outliers, 0, X).sum(axis=0) / (~outliers).sum(axis=0)
+    cleaned = np.where(outliers, kept_mean, X)      # new float array, X is untouched
+
+    # 3. Divide by 1 where the column is constant, then force those columns to 0
+    std = cleaned.std(axis=0)
+    constant = std < 1e-12
+    centred = cleaned - cleaned.mean(axis=0)
+    standardized = np.where(constant, 0.0, centred / np.where(constant, 1.0, std))
+
+    # 4. Sorting the negated values gives largest first; a stable sort keeps the
+    #    lower column index first on ties
+    top_idx = np.argsort(-np.abs(standardized), axis=1, kind='stable')[:, :k]
+    top_values = np.take_along_axis(standardized, top_idx, axis=1)
+
+    return {
+        'outliers': outliers,
+        'cleaned': cleaned,
+        'standardized': standardized,
+        'top_idx': top_idx,
+        'top_values': top_values,
+    }
+    # O(n * d log d) time, dominated by the sort; O(n * d) extra space.
 `,
   },
 ];

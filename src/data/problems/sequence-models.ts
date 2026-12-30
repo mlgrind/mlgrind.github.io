@@ -419,20 +419,19 @@ One time step of a Gated Recurrent Unit, matching PyTorch's \`nn.GRUCell\` exact
 The GRU (Cho et al., 2014) merges the LSTM's cell and hidden state into one vector and uses two gates instead of three. It has 3 weight blocks instead of 4 (25% fewer parameters) and usually trains about as well. Its update rule is a learned interpolation between the old state and a candidate.
 
 ### Formula
+For one example, with \`σ\` the sigmoid and \`⊙\` the element-wise product:
 \`\`\`text
-gi = x @ W_ih.T + b_ih              # (N, 3H), split into  i_r, i_z, i_n
-gh = h_prev @ W_hh.T + b_hh         # (N, 3H), split into  h_r, h_z, h_n
-
-r = sigmoid(i_r + h_r)              # reset gate
-z = sigmoid(i_z + h_z)              # update gate
-n = tanh(i_n + r * h_n)             # candidate state
-h = (1 - z) * n + z * h_prev
+r  = σ( W_ir x + b_ir + W_hr h + b_hr )            reset
+z  = σ( W_iz x + b_iz + W_hz h + b_hz )            update
+n  = tanh( W_in x + b_in + r ⊙ (W_hn h + b_hn) )   candidate
+h' = (1 − z) ⊙ n + z ⊙ h                           new state
 \`\`\`
+Your function gets a batch, with one example per **row**, and the three weight blocks of each kind stacked into one matrix.
 
 ### Conventions to get right
-- **Gate order \`r, z, n\`** along the first axis of the weights (rows \`0:H\`, \`H:2H\`, \`2H:3H\`), as in \`nn.GRUCell.weight_ih\` / \`weight_hh\`. Weights are \`(out, in)\`, hence \`.T\`.
-- **The update gate \`z\` keeps the old state**: \`z = 1\` copies \`h_prev\`, \`z = 0\` takes the candidate \`n\`. Some papers swap the roles of \`z\` and \`1 - z\`; PyTorch uses the form above.
-- **Reset gate placement**: \`r\` multiplies \`h_n = h_prev @ W_hn.T + b_hn\`, **including the bias \`b_hn\`**, *after* the matrix product. The original paper computes \`(r * h_prev) @ W_hn.T\` instead, which gives different numbers. Follow PyTorch. This is why the input and hidden projections must stay separate (you can't add \`gi + gh\` before splitting).
+- **Gate order \`r, z, n\`** along the first axis of the weights and biases (rows \`0:H\`, \`H:2H\`, \`2H:3H\`), as in \`nn.GRUCell.weight_ih\` / \`weight_hh\`. Weights are stored as \`(out, in)\`, so check the orientation of your matrix products.
+- **The update gate \`z\` keeps the old state**: \`z = 1\` copies the old state, \`z = 0\` takes the candidate. Some papers swap the roles of \`z\` and \`1 - z\`; PyTorch uses the form above.
+- **Reset gate placement**: \`r\` multiplies the whole hidden projection, **including its bias \`b_hn\`**, *after* the matrix product. The original paper applies \`r\` to \`h\` before the product instead, which gives different numbers. Follow PyTorch. What does this mean for adding the input and hidden projections together early?
 
 ### Inputs
 | Tensor | Shape |

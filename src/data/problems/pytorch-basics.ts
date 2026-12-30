@@ -13,20 +13,18 @@ export const pytorchBasicsProblems: Problem[] = [
 
 ### Background
 Every model starts from tensors: weights from random normals, biases from zeros, position indices from \`arange\`, masks from \`eye\` or \`full\`. PyTorch's creation API mirrors NumPy's almost one to one, with two differences worth memorising:
-- **Sizes**: PyTorch takes them as separate arguments (\`torch.zeros(3, 4)\`), NumPy as a tuple (\`np.zeros((3, 4))\`). Both accept a tuple.
+- **Sizes**: PyTorch takes them as separate arguments (\`torch.zeros(2, 5)\`), NumPy as a tuple (\`np.zeros((2, 5))\`). Both accept a tuple.
 - **Default dtypes**: PyTorch makes floats \`float32\` and integers \`int64\`; NumPy makes floats \`float64\`. Mixing the two is a classic source of dtype errors.
 
-### API Reference
-| Key | PyTorch | NumPy |
-|-----|---------|-------|
-| \`'from_list'\` | \`torch.tensor([1, 2, 3, 4], dtype=torch.float32)\` | \`np.array([1, 2, 3, 4], dtype=np.float32)\` |
-| \`'zeros'\` | \`torch.zeros(3, 4)\` | \`np.zeros((3, 4))\` |
-| \`'ones'\` | \`torch.ones(2, 3)\` | \`np.ones((2, 3))\` |
-| \`'randn'\` | \`torch.randn(2, 3)\` | \`np.random.randn(2, 3)\` |
-| \`'arange'\` | \`torch.arange(10)\` | \`np.arange(10)\` |
-| \`'linspace'\` | \`torch.linspace(0, 1, 5)\` | \`np.linspace(0, 1, 5)\` |
-| \`'eye'\` | \`torch.eye(4)\` | \`np.eye(4)\` |
-| \`'full'\` | \`torch.full((2, 3), 7.0)\` | \`np.full((2, 3), 7.0)\` |
+### The functions you need
+Each key below maps to exactly one of these. The names are the same in both libraries, except the last row. Matching each function to its key, and getting the arguments right, is the exercise.
+
+| Takes | Functions |
+|-------|-----------|
+| a size | \`zeros\`, \`ones\`, \`eye\`, \`randn\` (\`np.random.randn\` in NumPy) |
+| a size and a value | \`full\` |
+| a range | \`arange\` (excludes the end), \`linspace\` (includes it) |
+| existing data | \`torch.tensor\` / \`np.array\` |
 
 ### Expected Return Format
 Return a dictionary with these keys:
@@ -44,7 +42,7 @@ Return a dictionary with these keys:
 - Only \`'from_list'\` needs an explicit dtype; the others use the library defaults.
 
 ### Constraints
-Use the creation functions in the table; no Python loops.
+Use one creation function per key; no Python loops, and don't type out values except in \`'from_list'\`.
 
 ### Follow-up
 - \`torch.tensor(arr)\` copies its input, while \`torch.from_numpy(arr)\` shares memory with the NumPy array. When does that matter?
@@ -123,7 +121,7 @@ def create_tensors() -> dict:
       },
     ],
     hints: [
-      'Each key maps to one creation function; the table in the description names them all.',
+      'Each key maps to one creation function. Ask what it needs: a size, a size and a value, a range, or existing data?',
       'Sizes: np.zeros((3, 4)) takes a tuple, np.random.randn(2, 3) takes separate integers.',
       'np.array([1, 2, 3, 4], dtype=np.float32) sets the dtype; np.linspace(0, 1, 5) includes both endpoints; np.full((2, 3), 7.0) fills with one value.',
       'Keep np.random.seed(42) before np.random.randn, otherwise "randn" changes on every call.',
@@ -522,12 +520,12 @@ In PyTorch every layer is an \`nn.Module\`: it owns its parameters, defines \`fo
 
 ### Specification
 - **\`Linear(in_features, out_features)\`** computes \`Y = X @ W + b\`.
-  - \`self.W\`: shape \`(in_features, out_features)\`, initialised to \`randn * 0.01\` (small random values break the symmetry between units).
+  - \`self.W\`: shape \`(in_features, out_features)\`, drawn from a standard normal and scaled down by a factor of 100 (small random values break the symmetry between units).
   - \`self.b\`: shape \`(out_features,)\`, initialised to zeros.
   - \`forward(x)\`: \`x\` of shape \`(batch, in_features)\` returns \`(batch, out_features)\`.
-- **\`ReLU\`**: \`forward(x)\` returns \`max(0, x)\` element-wise, same shape.
+- **\`ReLU\`**: \`forward(x)\` replaces negative entries with 0 and leaves the rest unchanged, same shape.
 - **\`Sequential(*layers)\`**: \`forward(x)\` passes \`x\` through the layers in order and returns the last output.
-- **\`create_mlp(input_dim, hidden_dim, output_dim)\`** returns \`Sequential(Linear(input_dim, hidden_dim), ReLU(), Linear(hidden_dim, output_dim))\`.
+- **\`create_mlp(input_dim, hidden_dim, output_dim)\`** returns your \`Sequential\` holding a linear layer, a ReLU and a second linear layer. It maps \`(batch, input_dim)\` to \`(batch, output_dim)\` through \`hidden_dim\` units.
 
 A 2-layer MLP has \`input_dim*hidden_dim + hidden_dim + hidden_dim*output_dim + output_dim\` parameters: 325 for \`(10, 20, 5)\`.
 
@@ -563,8 +561,8 @@ class Linear:
     """Linear layer: Y = X @ W + b"""
 
     def __init__(self, in_features: int, out_features: int):
-        # Create self.W (in_features, out_features) with np.random.randn(...) * 0.01
-        # and self.b (out_features,) with zeros
+        # Create self.W (in_features, out_features), small random values,
+        # and self.b (out_features,), zeros
         # Your code here
         pass
 
@@ -1944,15 +1942,11 @@ def sgd_momentum_step(params, grads, velocity, lr=0.01, momentum=0.9):
 ### Background
 A fixed learning rate is rarely best. Early in training, Adam's second-moment estimates are noisy and large updates can destabilise the model, so the rate is **warmed up** from 0. Later, smaller steps let the model settle into a minimum, so the rate is **decayed**. Warmup + cosine decay is the standard schedule for transformers (GPT-3, LLaMA, ViT).
 
-### Formula
-\`\`\`text
-if step < warmup_steps:                       # linear warmup, 0 -> base_lr
-    lr = base_lr * step / warmup_steps
-else:                                         # cosine decay, base_lr -> min_lr
-    progress = (step - warmup_steps) / (total_steps - warmup_steps)    # 0 -> 1
-    lr = min_lr + 0.5 * (base_lr - min_lr) * (1 + cos(π * progress))
-\`\`\`
-At \`progress = 0\` the cosine term is 1 (\`lr = base_lr\`), at \`0.5\` it is 0 (half way between the two), at \`1\` it is -1 (\`lr = min_lr\`).
+### The schedule
+- **Warmup** (\`step < warmup_steps\`): the rate rises in a straight line, from 0 at step 0 to \`base_lr\` at \`warmup_steps\`.
+- **Cosine decay** (from \`warmup_steps\` on): the rate follows half a cosine wave, from \`base_lr\` at \`warmup_steps\` down to \`min_lr\` at \`total_steps\`. It is flat at both ends and steepest in the middle, and half way through the decay it is exactly half way between \`base_lr\` and \`min_lr\`.
+
+Work out the decay formula yourself: \`cos\` goes from 1 to -1 as its argument goes from 0 to π. First turn the step into a progress value from 0 to 1, then shift and scale the cosine so that it runs from \`base_lr\` to \`min_lr\`.
 
 ### Inputs
 - \`step\`: integer in \`[0, total_steps]\`.

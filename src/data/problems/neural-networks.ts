@@ -21,26 +21,19 @@ X (m, n_features) -> [W1, b1] -> ReLU -> (m, n_hidden) -> [W2, b2] -> softmax ->
 \`\`\`
 
 ### Forward pass
-\`\`\`text
-Z1 = X @ W1 + b1          # (m, n_hidden)
-A1 = relu(Z1)             # (m, n_hidden)
-Z2 = A1 @ W2 + b2         # (m, n_classes), the logits
-output = softmax(Z2)      # row-wise probabilities
-cache = (X, Z1, A1, Z2, W1, W2)
-\`\`\`
+Follow the diagram. Call the values before the ReLU \`Z1\`, the values after it \`A1\`, and the logits \`Z2\`. The output is the softmax of the logits, taken over each row. Keep \`(X, Z1, A1, Z2, W1, W2)\` as the cache: the backward pass needs them.
 
 ### Backward pass
-The loss is the mean cross-entropy \`L = -(1/m) * sum(Y * log(output))\`, with \`Y\` one-hot. Softmax followed by cross-entropy has a famously simple gradient with respect to the logits, \`output - Y\` (per example; the \`1/m\` comes from the mean):
+The loss is the mean cross-entropy over the batch, with \`Y\` one-hot:
 \`\`\`text
-dZ2 = output - Y                      # (m, n_classes)
-dW2 = (1/m) * A1.T @ dZ2              # (n_hidden, n_classes)
-db2 = (1/m) * sum(dZ2, axis=0)        # (n_classes,)
-dA1 = dZ2 @ W2.T                      # (m, n_hidden)
-dZ1 = dA1 * (Z1 > 0)                  # ReLU passes gradient only where Z1 > 0
-dW1 = (1/m) * X.T @ dZ1               # (n_features, n_hidden)
-db1 = (1/m) * sum(dZ1, axis=0)        # (n_hidden,)
+L = −(1/m) Σ_i Σ_c  Y_ic · log(output_ic)
 \`\`\`
-Every gradient has the same shape as its parameter: a quick sanity check.
+Start from one known result: for a single example, the gradient of softmax followed by cross-entropy with respect to the logits is **the predicted probabilities minus the one-hot label**. Derive the rest with the chain rule, moving from the output back to the input:
+1. For an affine layer \`Z = A W + b\`, how does the loss change with \`W\`, with \`b\`, and with the layer's input \`A\`?
+2. For the ReLU, which units let the gradient through?
+3. Repeat step 1 for the first layer.
+
+Every gradient has the same shape as its parameter. If a shape doesn't fit, a transpose or a sum over the batch is missing.
 
 ### Inputs
 - \`X\`: \`(m, n_features)\`; \`W1\`: \`(n_features, n_hidden)\`; \`b1\`: \`(n_hidden,)\`; \`W2\`: \`(n_hidden, n_classes)\`; \`b2\`: \`(n_classes,)\`
@@ -545,12 +538,12 @@ The forward pass of batch normalization for a 2-D batch of activations, in train
 BatchNorm (Ioffe & Szegedy, 2015) keeps each layer's inputs at a stable scale, which allows higher learning rates and makes deep CNNs much easier to train. Because the statistics come from the batch, every example's output depends slightly on the others, which also acts as a mild regulariser.
 
 ### Formula
-For \`X\` of shape \`(batch, features)\`, per feature \`j\`:
+For \`X\` with \`N\` rows (examples), and for each feature \`j\`:
 \`\`\`text
-1. mu_j    = mean(X[:, j])                       # batch mean,            shape (features,)
-2. var_j   = mean((X[:, j] - mu_j)^2)            # biased batch variance, shape (features,)
-3. X_norm  = (X - mu) / sqrt(var + eps)          # shape (batch, features)
-4. out     = gamma * X_norm + beta               # learned scale and shift, broadcast over rows
+μ_j   = (1/N) Σ_i X_ij                batch mean
+σ²_j  = (1/N) Σ_i (X_ij − μ_j)²       batch variance
+X̂_ij  = (X_ij − μ_j) / √(σ²_j + ε)   normalised
+out_ij = γ_j · X̂_ij + β_j            scale and shift
 \`\`\`
 
 ### Inputs
@@ -561,15 +554,15 @@ For \`X\` of shape \`(batch, features)\`, per feature \`j\`:
 ### Expected return format
 Return the tuple \`(out, cache)\`:
 - \`out\`: \`(batch, features)\`, the normalised, scaled and shifted output
-- \`cache\`: the tuple \`(X, X_norm, mu, var, gamma, eps)\`, in this order, for the backward pass
+- \`cache\`: the tuple \`(X, X_norm, mu, var, gamma, eps)\`, in this order, for the backward pass (\`X_norm\` is X̂, \`mu\` is μ and \`var\` is σ²)
 
 ### Edge cases and conventions
-- Use the **biased** variance (divide by \`batch\`, NumPy's default \`np.var\`), as BatchNorm does in training.
+- Use the **biased** variance (divide by \`batch\`, not \`batch - 1\`), as BatchNorm does in training.
 - \`eps\` goes **inside** the square root.
 - A constant feature has \`var = 0\`; \`eps\` keeps the division finite and \`X_norm\` becomes 0.
 
 ### Constraints
-NumPy only; vectorised over the batch (reduce with \`axis=0\`).
+NumPy only; vectorised, with no loops over examples or features.
 
 ### Follow-up
 - At inference time BatchNorm uses running averages of \`mu\` and \`var\` collected during training. What goes wrong if you forget \`model.eval()\`?

@@ -7,7 +7,7 @@ import { LanguageVariant } from '../../../types';
  */
 export const pytorchBasicsPyTorch: Record<string, LanguageVariant> = {
   'tensor-creation': {
-    note: 'Use the torch creation functions. torch.tensor infers int64 from a list of ints, so pass dtype=torch.float32; torch.manual_seed(42) makes torch.randn reproducible.',
+    note: 'Use the torch creation functions. torch.tensor infers int64 from a list of ints, so set the dtype yourself. Keep the torch.manual_seed(42) line, which makes the random tensor reproducible.',
     examples: [
       {
         input: 'r = create_tensors()\nr["linspace"]',
@@ -88,7 +88,7 @@ def create_tensors() -> dict:
       },
     ],
     hints: [
-      'Each key maps to one torch creation function; the table in the description names them all.',
+      'Each key maps to one torch creation function. Ask what it needs: a size, a size and a value, a range, or existing data?',
       'Sizes can be separate integers, torch.zeros(3, 4) and torch.randn(2, 3); torch.full takes the size as a tuple: torch.full((2, 3), 7.0).',
       'torch.tensor([1, 2, 3, 4], dtype=torch.float32) sets the dtype; torch.linspace(0, 1, 5) includes both endpoints; torch.eye(4) is the identity.',
       'torch.tensor on a list of ints gives int64, not float32, so pass dtype. And keep torch.manual_seed(42) before torch.randn, or "randn" changes on every call.',

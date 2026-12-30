@@ -40,6 +40,29 @@ describe('Problems Data', () => {
     }
   });
 
+  it('should not give the solution away in the description', () => {
+    const squash = (s: string) => s.replace(/#.*$/gm, '').replace(/\s+/g, '').replace(/"/g, "'");
+    const leaky: string[] = [];
+    for (const problem of allProblems) {
+      const description = squash(problem.description);
+      const starter = new Set(problem.starterCode.split('\n').map(squash));
+      // The code to the right of "=" on each line the learner has to write.
+      // Lines that only return or pack names, seed, import or declare don't count.
+      const expressions = problem.solution
+        .replace(/"""[\s\S]*?"""/g, '')
+        .split('\n')
+        .map(squash)
+        .filter((line) => line && !starter.has(line) && !/^(import|from|def|class)|seed\(/.test(line))
+        .map((line) => line.replace(/^return/, '').replace(/^[\w,[\].']+=(?!=)/, '').replace(/^'\w+':/, '').replace(/,$/, ''))
+        .filter((code) => code.length > 5 && !/^\(?[\w,]+\)?$/.test(code));
+      const found = expressions.filter((code) => description.includes(code));
+      if (found.length >= 2 && found.length / expressions.length >= 0.5) {
+        leaky.push(`${problem.id}: ${found.join(' | ')}`);
+      }
+    }
+    expect(leaky).toEqual([]);
+  });
+
   it('should have valid test cases', () => {
     for (const problem of allProblems) {
       for (const testCase of problem.testCases) {

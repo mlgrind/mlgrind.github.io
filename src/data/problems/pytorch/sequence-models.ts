@@ -246,7 +246,7 @@ def lstm_cell(x, h_prev, c_prev, W_ih, W_hh, b_ih, b_hh):
   },
 
   'gru-cell': {
-    note: `Implement it with tensor ops (@, torch.sigmoid, torch.tanh, .chunk); nn.GRU and nn.GRUCell aren't allowed (and aren't in the browser shim). Follow nn.GRUCell's conventions: weights (3H, D) and (3H, H), gate order r, z, n, r multiplies (h_prev @ W_hn.T + b_hn), and z = 1 keeps h_prev.`,
+    note: `Implement it with tensor ops (@, torch.sigmoid, torch.tanh, .chunk); nn.GRU and nn.GRUCell aren't allowed (and aren't in the browser shim). Follow nn.GRUCell's conventions: weights (3H, D) and (3H, H), gate order r, z, n, and the reset gate applied after the matrix product.`,
     starterCode: `import torch
 
 def gru_cell(x, h_prev, W_ih, W_hh, b_ih, b_hh):
