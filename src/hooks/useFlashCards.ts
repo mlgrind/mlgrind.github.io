@@ -122,15 +122,31 @@ export function useFlashCards() {
     setProgress({ ...prev, [cardId]: nextState(prev[cardId], cardId, correct) });
   }, []);
 
-  /** Cards to study now: never-seen cards plus reviewed cards whose interval has passed. */
+  /** Make a card due now, e.g. after a wrong quiz answer. Its ease is kept. */
+  const flagCard = useCallback((cardId: string) => {
+    const prev = getSnapshot();
+    const now = new Date().toISOString();
+    setProgress({
+      ...prev,
+      [cardId]: {
+        cardId,
+        ease: prev[cardId]?.ease ?? 2.5,
+        interval: 1,
+        repetitions: 0,
+        nextReview: now,
+        lastReviewed: now,
+      },
+    });
+  }, []);
+
+  /** Cards to study now: reviewed cards whose interval has passed, then never-seen cards. */
   const getDueCards = useCallback((sectionId?: string) => {
     const now = new Date().toISOString();
     const cards = sectionId ? flashCards.filter(c => c.sectionId === sectionId) : flashCards;
-    return cards.filter(card => {
-      const p = progress[card.id];
-      if (!p) return true;
-      return p.nextReview <= now;
-    });
+    return [
+      ...cards.filter(card => progress[card.id] && progress[card.id].nextReview <= now),
+      ...cards.filter(card => !progress[card.id]),
+    ];
   }, [progress]);
 
   const getDueCount = useCallback((sectionId?: string) => getDueCards(sectionId).length, [getDueCards]);
@@ -155,6 +171,7 @@ export function useFlashCards() {
   return {
     progress,
     reviewCard,
+    flagCard,
     getDueCards,
     getDueCount,
     getReviewDueCount,

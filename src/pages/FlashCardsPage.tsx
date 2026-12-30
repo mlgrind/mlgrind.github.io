@@ -1,5 +1,5 @@
 import { useState, useMemo, useCallback, useEffect } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import ReactMarkdown from 'react-markdown';
 import { sections } from '../data/sections';
 import { useFlashCards } from '../hooks/useFlashCards';
@@ -10,7 +10,12 @@ import { problemHref } from '../data/learningPaths';
 
 export default function FlashCardsPage() {
   const { getDueCards, reviewCard, allCards, progress, hasStarted } = useFlashCards();
-  const [selectedSection, setSelectedSection] = useState<string | null>(null);
+  const [searchParams] = useSearchParams();
+  // ?section=<id> preselects a chapter (linked from the chapter quizzes).
+  const [selectedSection, setSelectedSection] = useState<string | null>(() => {
+    const id = searchParams.get('section');
+    return sections.some(s => s.id === id) ? id : null;
+  });
   const [showAnswer, setShowAnswer] = useState(false);
   const [reviewedCount, setReviewedCount] = useState(0);
   const [browsing, setBrowsing] = useState(false);

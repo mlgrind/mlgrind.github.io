@@ -10,7 +10,8 @@ type Event =
   | "first_pass"
   | "return_visit"
   | "path_opened"
-  | "challenge_shared";
+  | "challenge_shared"
+  | "quiz_completed";
 export function track(
   event: Event,
   params: {
@@ -19,6 +20,7 @@ export function track(
     path_id?: string;
     source?: string;
     language?: Language;
+    score?: number;
   } = {},
 ) {
   if (import.meta.env.DEV || typeof window === "undefined") return;

@@ -2,6 +2,8 @@ import { useState, useEffect } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import ReactMarkdown from 'react-markdown';
 import LecturePlayer from '../components/LecturePlayer/LecturePlayer';
+import Quiz from '../components/Quiz/Quiz';
+import { quizzes } from '../data/quizzes';
 import { lectures } from '../data/lectures';
 import remarkGfm from 'remark-gfm';
 import { sections } from '../data/sections';
@@ -255,6 +257,8 @@ export default function SectionPage() {
           })}
         </div>
       </div>
+
+      {quizzes[section.id] && <Quiz key={section.id} sectionId={section.id} questions={quizzes[section.id]} />}
     </div>
   );
 }

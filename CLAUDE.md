@@ -130,6 +130,9 @@ src/
 ### State Management
 - **`src/context/ProgressContext.tsx`** - React Context for tracking problem completion, saved code. Stored in localStorage under key `ml-interview-progress`. NumPy code is saved as `code` (backward compatible), PyTorch code as `codes.pytorch`, and `solvedIn` lists the tracks a problem was solved in. When signed in, also syncs to Firestore with debounced writes (2s). Merges local + cloud progress on login.
 
+### Chapter Quizzes
+- **`src/data/quizzes.ts`** - 5 questions per section, shown under the problem list by `src/components/Quiz/Quiz.tsx` (NumPy Fundamentals and PyTorch Basics so far). A wrong answer makes the question's flash card due now (`flagCard`). Questions with `prints: true` are executed by `quizzes.test.ts`, which checks the marked answer. Best scores stay in localStorage (`ml-grind-quiz-best-{sectionId}`)
+
 ### Python Execution
 - **`public/python-worker.js`** - Classic Web Worker that loads Pyodide + NumPy. For PyTorch runs it fetches and installs `public/py/torch_shim.py` on first use only
 - **`src/hooks/usePyodide.ts`** - Starts the worker, 30s timeout and Stop (both restart the worker), `runCode`, `runTests(code, tests, functionName, language)`, captures stdout/stderr

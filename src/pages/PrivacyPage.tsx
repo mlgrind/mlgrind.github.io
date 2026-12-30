@@ -44,6 +44,7 @@ export default function PrivacyPage() {
               <li><strong>Saved code:</strong> your code for each problem, in each track</li>
               <li><strong>Scratchpad code:</strong> code you've written in the Python scratchpad</li>
               <li><strong>Flash card progress:</strong> which cards you've reviewed and when each is next due (synced to your account too when you are signed in)</li>
+              <li><strong>Quiz scores:</strong> your best score on each chapter quiz</li>
               <li><strong>Preferences:</strong> light or dark theme, your preferred track, whether Vim keys are on, which sidebar groups are open, and whether analytics is turned off</li>
               <li><strong>Analytics markers:</strong> your last visit date and whether you've run or passed a first exercise, used to count returning visits and first runs</li>
             </ul>
@@ -92,7 +93,7 @@ export default function PrivacyPage() {
             <p className="text-gray-600 dark:text-dark-200 mb-4">
               We use Google Analytics 4 to understand how the Service is used. It records page views
               and usage events: opening exercises and learning paths, running code, passing tests,
-              first runs and passes, sharing a challenge, signing in, and returning on another day.
+              first runs and passes, finishing a chapter quiz (with the score), sharing a challenge, signing in, and returning on another day.
               Events carry exercise, section, and path identifiers and the track you used, never your
               code, test inputs, or results. Google Analytics also collects standard technical data
               such as approximate location, browser and device type, and the referring page, and may
