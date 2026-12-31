@@ -80,13 +80,13 @@
     </script>
     <style>#boot-splash{z-index:9999;background:#f9fafb;justify-content:center;align-items:center;transition:opacity .2s;animation:.3s 8s forwards boot-hide;display:flex;position:fixed;inset:0}html.dark #boot-splash{background:#0c0f14}#boot-splash span{border:3px solid #6c5ce740;border-top-color:#6c5ce7;border-radius:50%;width:28px;height:28px;animation:.8s linear infinite boot-spin}@keyframes boot-spin{to{transform:rotate(360deg)}}@keyframes boot-hide{to{opacity:0;visibility:hidden}}</style>
     <noscript><style>#boot-splash{display:none}</style></noscript>
-    <script type="module" crossorigin src="/assets/index-B1WOhv4i.js"></script>
+    <script type="module" crossorigin src="/assets/index-BEUv-dWP.js"></script>
     <link rel="modulepreload" crossorigin href="/assets/rolldown-runtime-BLXQ4ufn.js">
     <link rel="modulepreload" crossorigin href="/assets/vendor-editor-wdsf-bJZ.js">
     <link rel="modulepreload" crossorigin href="/assets/vendor-react-DJVwNNaf.js">
     <link rel="modulepreload" crossorigin href="/assets/vendor-firebase-Bokn20pp.js">
-    <link rel="modulepreload" crossorigin href="/assets/problem-data-ZBb7mrxt.js">
-    <link rel="stylesheet" crossorigin href="/assets/index-P3BS0mi1.css">
+    <link rel="modulepreload" crossorigin href="/assets/problem-data-DP_O82_h.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-EsSyQpEm.css">
   <title>Diffusion Forward Process - Generative Models | ML Grind</title>
 <meta name="description" content="Implement Diffusion Forward Process from scratch in NumPy or PyTorch. A medium exercise with examples, hints and tests that run in your browser. No install or account needed." data-rh="true" />
 <link rel="canonical" href="https://mlgrind.dev/problem/generative-models/diffusion-forward" data-rh="true" />
@@ -107,12 +107,12 @@
 <p>The closed-form forward process <code>q(x_t | x_0)</code>: jump straight from clean data to its noisy version at step t, and return the noise you used (it is the training target of the denoiser).</p>
 <h3>Background</h3>
 <p>Adding <code>N(0, β_t)</code> noise T times in a row is equivalent to adding a single Gaussian whose size depends only on <code>ᾱ_t</code>. That is what makes diffusion training cheap: pick a random t, noise the batch in one shot, and train the network to predict ε.</p>
-<h3>Formula</h3>
-<pre><code class="language-text">ε    ~ N(0, I)                                      # same shape as x_0
-x_t  = sqrt(ᾱ_t) · x_0 + sqrt(1 − ᾱ_t) · ε
+<h3>The distribution</h3>
+<pre><code class="language-text">q(x_t | x_0) = Normal( mean = √ᾱ_t · x_0 ,  variance = (1 − ᾱ_t) · I )
 </code></pre>
 <ul>
-<li><code>ᾱ_t = alpha_bars[t]</code> (0-indexed, as in <strong>Diffusion Noise Schedule</strong>)</li>
+<li><code>ᾱ_t</code> is entry <code>t</code> of <code>alpha_bars</code> (0-indexed, as in <strong>Diffusion Noise Schedule</strong>)</li>
+<li>Sample from it with the reparameterization trick: draw <code>ε ~ N(0, I)</code> with the shape of <code>x_0</code>, then shift and scale it. Mind the difference between a variance and a standard deviation.</li>
 <li><code>ᾱ_t = 1</code> returns <code>x_0</code> unchanged; <code>ᾱ_t → 0</code> gives (almost) pure noise</li>
 <li>The variance is preserved: if <code>x_0</code> has unit variance, so does <code>x_t</code></li>
 </ul>
@@ -130,7 +130,7 @@ x_t  = sqrt(ᾱ_t) · x_0 + sqrt(1 − ᾱ_t) · ε
 <p>NumPy only, vectorised.</p>
 <h3>Follow-up</h3>
 <ul>
-<li>In training, t is sampled per example. How would you vectorise with a <code>(batch,)</code> array of timesteps? (Index <code>alpha_bars[t]</code> and reshape to <code>(batch, 1, ...)</code>.)</li>
+<li>In training, t is sampled per example. How would you vectorise with a <code>(batch,)</code> array of timesteps? What shape must the coefficients have to broadcast against <code>x_0</code>?</li>
 <li>Why predict ε instead of x_0 directly?</li>
 </ul></div><h2 class="text-2xl">Examples</h2><div><pre class="overflow-auto">Input: x_0 = np.array([[1.0, -1.0]]), t = 1, alpha_bars = np.array([0.9, 0.5])
 Output: x_t = [[1.0583, -0.8049]], noise = [[0.4967, -0.1383]]</pre><p>ᾱ_1 = 0.5, so x_t = sqrt(0.5)·x_0 + sqrt(0.5)·ε with ε the first draws after seed 42</p></div><div><pre class="overflow-auto">Input: x_0 = np.array([[1.0, 2.0, 3.0]]), t = 0, alpha_bars = np.array([1.0, 0.5, 0.1])

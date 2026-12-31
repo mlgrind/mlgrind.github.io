@@ -81,13 +81,13 @@
     </script>
     <style>#boot-splash{z-index:9999;background:#f9fafb;justify-content:center;align-items:center;transition:opacity .2s;animation:.3s 8s forwards boot-hide;display:flex;position:fixed;inset:0}html.dark #boot-splash{background:#0c0f14}#boot-splash span{border:3px solid #6c5ce740;border-top-color:#6c5ce7;border-radius:50%;width:28px;height:28px;animation:.8s linear infinite boot-spin}@keyframes boot-spin{to{transform:rotate(360deg)}}@keyframes boot-hide{to{opacity:0;visibility:hidden}}</style>
     <noscript><style>#boot-splash{display:none}</style></noscript>
-    <script type="module" crossorigin src="/assets/index-B1WOhv4i.js"></script>
+    <script type="module" crossorigin src="/assets/index-BEUv-dWP.js"></script>
     <link rel="modulepreload" crossorigin href="/assets/rolldown-runtime-BLXQ4ufn.js">
     <link rel="modulepreload" crossorigin href="/assets/vendor-editor-wdsf-bJZ.js">
     <link rel="modulepreload" crossorigin href="/assets/vendor-react-DJVwNNaf.js">
     <link rel="modulepreload" crossorigin href="/assets/vendor-firebase-Bokn20pp.js">
-    <link rel="modulepreload" crossorigin href="/assets/problem-data-ZBb7mrxt.js">
-    <link rel="stylesheet" crossorigin href="/assets/index-P3BS0mi1.css">
+    <link rel="modulepreload" crossorigin href="/assets/problem-data-DP_O82_h.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-EsSyQpEm.css">
   <title>Tensor Creation - PyTorch Basics | ML Grind</title>
 <meta name="description" content="Implement Tensor Creation from scratch in NumPy or PyTorch. A easy exercise with examples, hints and tests that run in your browser. No install or account needed." data-rh="true" />
 <link rel="canonical" href="https://mlgrind.dev/problem/pytorch-basics/tensor-creation" data-rh="true" />
@@ -108,11 +108,12 @@
 <h3>Background</h3>
 <p>Every model starts from tensors: weights from random normals, biases from zeros, position indices from <code>arange</code>, masks from <code>eye</code> or <code>full</code>. PyTorch&#x27;s creation API mirrors NumPy&#x27;s almost one to one, with two differences worth memorising:</p>
 <ul>
-<li><strong>Sizes</strong>: PyTorch takes them as separate arguments (<code>torch.zeros(3, 4)</code>), NumPy as a tuple (<code>np.zeros((3, 4))</code>). Both accept a tuple.</li>
+<li><strong>Sizes</strong>: PyTorch takes them as separate arguments (<code>torch.zeros(2, 5)</code>), NumPy as a tuple (<code>np.zeros((2, 5))</code>). Both accept a tuple.</li>
 <li><strong>Default dtypes</strong>: PyTorch makes floats <code>float32</code> and integers <code>int64</code>; NumPy makes floats <code>float64</code>. Mixing the two is a classic source of dtype errors.</li>
 </ul>
-<h3>API Reference</h3>
-<table><thead><tr><th>Key</th><th>PyTorch</th><th>NumPy</th></tr></thead><tbody><tr><td><code>&#x27;from_list&#x27;</code></td><td><code>torch.tensor([1, 2, 3, 4], dtype=torch.float32)</code></td><td><code>np.array([1, 2, 3, 4], dtype=np.float32)</code></td></tr><tr><td><code>&#x27;zeros&#x27;</code></td><td><code>torch.zeros(3, 4)</code></td><td><code>np.zeros((3, 4))</code></td></tr><tr><td><code>&#x27;ones&#x27;</code></td><td><code>torch.ones(2, 3)</code></td><td><code>np.ones((2, 3))</code></td></tr><tr><td><code>&#x27;randn&#x27;</code></td><td><code>torch.randn(2, 3)</code></td><td><code>np.random.randn(2, 3)</code></td></tr><tr><td><code>&#x27;arange&#x27;</code></td><td><code>torch.arange(10)</code></td><td><code>np.arange(10)</code></td></tr><tr><td><code>&#x27;linspace&#x27;</code></td><td><code>torch.linspace(0, 1, 5)</code></td><td><code>np.linspace(0, 1, 5)</code></td></tr><tr><td><code>&#x27;eye&#x27;</code></td><td><code>torch.eye(4)</code></td><td><code>np.eye(4)</code></td></tr><tr><td><code>&#x27;full&#x27;</code></td><td><code>torch.full((2, 3), 7.0)</code></td><td><code>np.full((2, 3), 7.0)</code></td></tr></tbody></table>
+<h3>The functions you need</h3>
+<p>Each key below maps to exactly one of these. The names are the same in both libraries, except the last row. Matching each function to its key, and getting the arguments right, is the exercise.</p>
+<table><thead><tr><th>Takes</th><th>Functions</th></tr></thead><tbody><tr><td>a size</td><td><code>zeros</code>, <code>ones</code>, <code>eye</code>, <code>randn</code> (<code>np.random.randn</code> in NumPy)</td></tr><tr><td>a size and a value</td><td><code>full</code></td></tr><tr><td>a range</td><td><code>arange</code> (excludes the end), <code>linspace</code> (includes it)</td></tr><tr><td>existing data</td><td><code>torch.tensor</code> / <code>np.array</code></td></tr></tbody></table>
 <h3>Expected Return Format</h3>
 <p>Return a dictionary with these keys:</p>
 <ul>
@@ -131,7 +132,7 @@
 <li>Only <code>&#x27;from_list&#x27;</code> needs an explicit dtype; the others use the library defaults.</li>
 </ul>
 <h3>Constraints</h3>
-<p>Use the creation functions in the table; no Python loops.</p>
+<p>Use one creation function per key; no Python loops, and don&#x27;t type out values except in <code>&#x27;from_list&#x27;</code>.</p>
 <h3>Follow-up</h3>
 <ul>
 <li><code>torch.tensor(arr)</code> copies its input, while <code>torch.from_numpy(arr)</code> shares memory with the NumPy array. When does that matter?</li>

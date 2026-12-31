@@ -80,13 +80,13 @@
     </script>
     <style>#boot-splash{z-index:9999;background:#f9fafb;justify-content:center;align-items:center;transition:opacity .2s;animation:.3s 8s forwards boot-hide;display:flex;position:fixed;inset:0}html.dark #boot-splash{background:#0c0f14}#boot-splash span{border:3px solid #6c5ce740;border-top-color:#6c5ce7;border-radius:50%;width:28px;height:28px;animation:.8s linear infinite boot-spin}@keyframes boot-spin{to{transform:rotate(360deg)}}@keyframes boot-hide{to{opacity:0;visibility:hidden}}</style>
     <noscript><style>#boot-splash{display:none}</style></noscript>
-    <script type="module" crossorigin src="/assets/index-B1WOhv4i.js"></script>
+    <script type="module" crossorigin src="/assets/index-BEUv-dWP.js"></script>
     <link rel="modulepreload" crossorigin href="/assets/rolldown-runtime-BLXQ4ufn.js">
     <link rel="modulepreload" crossorigin href="/assets/vendor-editor-wdsf-bJZ.js">
     <link rel="modulepreload" crossorigin href="/assets/vendor-react-DJVwNNaf.js">
     <link rel="modulepreload" crossorigin href="/assets/vendor-firebase-Bokn20pp.js">
-    <link rel="modulepreload" crossorigin href="/assets/problem-data-ZBb7mrxt.js">
-    <link rel="stylesheet" crossorigin href="/assets/index-P3BS0mi1.css">
+    <link rel="modulepreload" crossorigin href="/assets/problem-data-DP_O82_h.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-EsSyQpEm.css">
   <title>NumPy Fundamentals | ML Grind</title>
 <meta name="description" content="Create, index, broadcast, reduce and reshape NumPy arrays: the operations every ML codebase is built on." data-rh="true" />
 <link rel="canonical" href="https://mlgrind.dev/section/numpy-fundamentals" data-rh="true" />
@@ -154,8 +154,9 @@ Z = (X - mu) / sigma               # (3, 2) - (2,) broadcasts over rows
 <li><strong>Broadcasting Operations</strong>: centre rows and columns, add a bias and scale rows without loops.</li>
 <li><strong>Aggregation Functions</strong>: global, per-row and per-column statistics plus a 2D <code>argmax</code>/<code>argmin</code>.</li>
 <li><strong>Reshape and Transpose</strong>: regroup a vector into 2D and 3D arrays, permute axes and flatten back.</li>
+<li><strong>Outlier Cleaning and Top-k</strong> (challenge): combine masks, broadcasting and sorting to clean a feature matrix and rank its features, with no functions named for you.</li>
 </ol>
-<p>Next: <strong>Python Basics for ML</strong> for quick vectorisation warm-ups, <strong>Einstein Summation</strong> for a single notation covering all of these operations, and <strong>Normalize Features</strong> in Data Preprocessing, which reuses the standardisation above.</p></div><h2 class="text-2xl">Practice exercises</h2><ol><li><a href="/problem/numpy-fundamentals/numpy-array-creation">Array Creation Methods →</a></li><li><a href="/problem/numpy-fundamentals/numpy-indexing">Indexing and Slicing →</a></li><li><a href="/problem/numpy-fundamentals/numpy-broadcasting">Broadcasting Operations →</a></li><li><a href="/problem/numpy-fundamentals/numpy-aggregations">Aggregation Functions →</a></li><li><a href="/problem/numpy-fundamentals/numpy-reshape-transpose">Reshape and Transpose →</a></li></ol><noscript><p>JavaScript is required to execute Python, save progress, and use the interactive editor. Exercise descriptions and examples remain available here.</p></noscript></main><footer class="p-6 text-sm"><a href="https://itzsid.github.io/" target="_blank" rel="noopener noreferrer">Siddharth Choudhary</a> · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a> · <a href="https://github.com/mlgrind/mlgrind.github.io">GitHub</a></footer></div></div>
+<p>Next: <strong>Python Basics for ML</strong> for quick vectorisation warm-ups, <strong>Einstein Summation</strong> for a single notation covering all of these operations, and <strong>Normalize Features</strong> in Data Preprocessing, which reuses the standardisation above.</p></div><h2 class="text-2xl">Practice exercises</h2><ol><li><a href="/problem/numpy-fundamentals/numpy-array-creation">Array Creation Methods →</a></li><li><a href="/problem/numpy-fundamentals/numpy-indexing">Indexing and Slicing →</a></li><li><a href="/problem/numpy-fundamentals/numpy-broadcasting">Broadcasting Operations →</a></li><li><a href="/problem/numpy-fundamentals/numpy-aggregations">Aggregation Functions →</a></li><li><a href="/problem/numpy-fundamentals/numpy-reshape-transpose">Reshape and Transpose →</a></li><li><a href="/problem/numpy-fundamentals/numpy-outlier-top-k">Outlier Cleaning and Top-k →</a></li></ol><noscript><p>JavaScript is required to execute Python, save progress, and use the interactive editor. Exercise descriptions and examples remain available here.</p></noscript></main><footer class="p-6 text-sm"><a href="https://itzsid.github.io/" target="_blank" rel="noopener noreferrer">Siddharth Choudhary</a> · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a> · <a href="https://github.com/mlgrind/mlgrind.github.io">GitHub</a></footer></div></div>
     <script>
       // Apply theme before React loads to prevent flash
       (function() {

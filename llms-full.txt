@@ -23,19 +23,20 @@ ML Grind is a LeetCode-style web application for learning machine learning throu
 
 ## Complete Curriculum
 
-21 sections, 149 problems.
+21 sections, 150 problems.
 
 ### Section 01: NumPy Fundamentals
 
 **URL**: /section/numpy-fundamentals
 **Summary**: Create, index, broadcast, reduce and reshape NumPy arrays: the operations every ML codebase is built on.
-**Problems** (5):
+**Problems** (6):
 
 1. **Array Creation Methods** (`/problem/numpy-fundamentals/numpy-array-creation`) — easy
 2. **Indexing and Slicing** (`/problem/numpy-fundamentals/numpy-indexing`) — medium
 3. **Broadcasting Operations** (`/problem/numpy-fundamentals/numpy-broadcasting`) — medium
 4. **Aggregation Functions** (`/problem/numpy-fundamentals/numpy-aggregations`) — easy
 5. **Reshape and Transpose** (`/problem/numpy-fundamentals/numpy-reshape-transpose`) — medium
+6. **Outlier Cleaning and Top-k** (`/problem/numpy-fundamentals/numpy-outlier-top-k`) — hard
 
 ---
 

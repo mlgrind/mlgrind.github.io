@@ -80,13 +80,13 @@
     </script>
     <style>#boot-splash{z-index:9999;background:#f9fafb;justify-content:center;align-items:center;transition:opacity .2s;animation:.3s 8s forwards boot-hide;display:flex;position:fixed;inset:0}html.dark #boot-splash{background:#0c0f14}#boot-splash span{border:3px solid #6c5ce740;border-top-color:#6c5ce7;border-radius:50%;width:28px;height:28px;animation:.8s linear infinite boot-spin}@keyframes boot-spin{to{transform:rotate(360deg)}}@keyframes boot-hide{to{opacity:0;visibility:hidden}}</style>
     <noscript><style>#boot-splash{display:none}</style></noscript>
-    <script type="module" crossorigin src="/assets/index-B1WOhv4i.js"></script>
+    <script type="module" crossorigin src="/assets/index-BEUv-dWP.js"></script>
     <link rel="modulepreload" crossorigin href="/assets/rolldown-runtime-BLXQ4ufn.js">
     <link rel="modulepreload" crossorigin href="/assets/vendor-editor-wdsf-bJZ.js">
     <link rel="modulepreload" crossorigin href="/assets/vendor-react-DJVwNNaf.js">
     <link rel="modulepreload" crossorigin href="/assets/vendor-firebase-Bokn20pp.js">
-    <link rel="modulepreload" crossorigin href="/assets/problem-data-ZBb7mrxt.js">
-    <link rel="stylesheet" crossorigin href="/assets/index-P3BS0mi1.css">
+    <link rel="modulepreload" crossorigin href="/assets/problem-data-DP_O82_h.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-EsSyQpEm.css">
   <title>Reshape and Transpose - NumPy Fundamentals | ML Grind</title>
 <meta name="description" content="Implement Reshape and Transpose from scratch in NumPy or PyTorch. A medium exercise with examples, hints and tests that run in your browser. No install or account needed." data-rh="true" />
 <link rel="canonical" href="https://mlgrind.dev/problem/numpy-fundamentals/numpy-reshape-transpose" data-rh="true" />
@@ -111,8 +111,8 @@
 <ul>
 <li>NumPy stores arrays in row-major (C) order: the <strong>last</strong> axis changes fastest.</li>
 <li><code>reshape</code> keeps that order and regroups it. In a <code>(4, 6)</code> array, entry <code>[i, j]</code> is element <code>6*i + j</code> of the vector; in a <code>(2, 3, 4)</code> array, entry <code>[i, j, k]</code> is element <code>12*i + 4*j + k</code>. One dimension may be <code>-1</code> (&quot;infer it&quot;).</li>
-<li><code>transpose</code> reorders axes: <code>out = a.transpose(2, 1, 0)</code> means <code>out[k, j, i] = a[i, j, k]</code>. For 2D, <code>a.T[j, i] = a[i, j]</code>. No data moves; only the strides change.</li>
-<li><code>flatten()</code> reads an array back out in row-major order (always a copy); <code>ravel()</code> does the same but returns a view when it can.</li>
+<li><code>transpose</code> reorders axes. In 2D, entry <code>[j, i]</code> of the result is entry <code>[i, j]</code> of the input. In 3D you say which order you want the old axes in. No data moves; only the strides change.</li>
+<li>Flattening reads an array back out in row-major order. NumPy has one method that always copies and one that returns a view when it can.</li>
 </ul>
 <h3>Inputs</h3>
 <ul>
@@ -124,16 +124,16 @@
 <li><code>&#x27;arr_2d&#x27;</code>: <code>arr</code> reshaped to <code>(4, 6)</code></li>
 <li><code>&#x27;arr_3d&#x27;</code>: <code>arr</code> reshaped to <code>(2, 3, 4)</code></li>
 <li><code>&#x27;arr_2d_transposed&#x27;</code>: transpose of <code>arr_2d</code>, shape <code>(6, 4)</code></li>
-<li><code>&#x27;arr_3d_swapped&#x27;</code>: <code>arr_3d</code> with its axes reversed, <code>transpose(2, 1, 0)</code>, shape <code>(4, 3, 2)</code></li>
+<li><code>&#x27;arr_3d_swapped&#x27;</code>: <code>arr_3d</code> with its axes in reverse order, so <code>out[k, j, i] = arr_3d[i, j, k]</code>, shape <code>(4, 3, 2)</code></li>
 <li><code>&#x27;arr_flat&#x27;</code>: <code>arr_2d</code> flattened back to 1D in row-major order, shape <code>(24,)</code> (equal to the input)</li>
 </ul>
 <h3>Edge cases and conventions</h3>
 <ul>
-<li><code>arr_2d.reshape(6, 4)</code> has the right shape but is <strong>not</strong> the transpose: its first row is <code>[0, 1, 2, 3]</code>, while the transpose&#x27;s first row is <code>[0, 6, 12, 18]</code>.</li>
+<li>Reshaping <code>arr_2d</code> to <code>(6, 4)</code> gives the right shape but is <strong>not</strong> the transpose: its first row is <code>[0, 1, 2, 3]</code>, while the transpose&#x27;s first row is <code>[0, 6, 12, 18]</code>.</li>
 <li>Flattening the transposed array gives a different order (<code>[0, 6, 12, 18, 1, ...]</code>), which is why <code>&#x27;arr_flat&#x27;</code> flattens <code>arr_2d</code>.</li>
 </ul>
 <h3>Constraints</h3>
-<p>Use <code>reshape</code>, <code>transpose</code>/<code>.T</code> and <code>flatten</code>/<code>ravel</code>; no loops.</p>
+<p>Use array methods that change the shape or the axis order; no loops and no index arithmetic.</p>
 <h3>Follow-up</h3>
 <ul>
 <li>Convert a batch of images from <code>(N, H, W, C)</code> to <code>(N, C, H, W)</code>. Which axis order do you pass to <code>transpose</code>?</li>
@@ -159,7 +159,7 @@ def reshape_transpose(arr: np.ndarray) -&gt; dict:
             &#x27;arr_2d&#x27;:            arr reshaped to (4, 6)
             &#x27;arr_3d&#x27;:            arr reshaped to (2, 3, 4)
             &#x27;arr_2d_transposed&#x27;: arr_2d transposed, shape (6, 4)
-            &#x27;arr_3d_swapped&#x27;:    arr_3d with axes reversed (2, 1, 0), shape (4, 3, 2)
+            &#x27;arr_3d_swapped&#x27;:    arr_3d with its axes in reverse order, shape (4, 3, 2)
             &#x27;arr_flat&#x27;:          arr_2d flattened back to shape (24,)
     &quot;&quot;&quot;
     # Your code here

@@ -80,13 +80,13 @@
     </script>
     <style>#boot-splash{z-index:9999;background:#f9fafb;justify-content:center;align-items:center;transition:opacity .2s;animation:.3s 8s forwards boot-hide;display:flex;position:fixed;inset:0}html.dark #boot-splash{background:#0c0f14}#boot-splash span{border:3px solid #6c5ce740;border-top-color:#6c5ce7;border-radius:50%;width:28px;height:28px;animation:.8s linear infinite boot-spin}@keyframes boot-spin{to{transform:rotate(360deg)}}@keyframes boot-hide{to{opacity:0;visibility:hidden}}</style>
     <noscript><style>#boot-splash{display:none}</style></noscript>
-    <script type="module" crossorigin src="/assets/index-B1WOhv4i.js"></script>
+    <script type="module" crossorigin src="/assets/index-BEUv-dWP.js"></script>
     <link rel="modulepreload" crossorigin href="/assets/rolldown-runtime-BLXQ4ufn.js">
     <link rel="modulepreload" crossorigin href="/assets/vendor-editor-wdsf-bJZ.js">
     <link rel="modulepreload" crossorigin href="/assets/vendor-react-DJVwNNaf.js">
     <link rel="modulepreload" crossorigin href="/assets/vendor-firebase-Bokn20pp.js">
-    <link rel="modulepreload" crossorigin href="/assets/problem-data-ZBb7mrxt.js">
-    <link rel="stylesheet" crossorigin href="/assets/index-P3BS0mi1.css">
+    <link rel="modulepreload" crossorigin href="/assets/problem-data-DP_O82_h.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-EsSyQpEm.css">
   <title>Neural Network Modules - PyTorch Basics | ML Grind</title>
 <meta name="description" content="Implement Neural Network Modules from scratch in NumPy or PyTorch. A medium exercise with examples, hints and tests that run in your browser. No install or account needed." data-rh="true" />
 <link rel="canonical" href="https://mlgrind.dev/problem/pytorch-basics/nn-modules" data-rh="true" />
@@ -110,14 +110,14 @@
 <ul>
 <li><strong><code>Linear(in_features, out_features)</code></strong> computes <code>Y = X @ W + b</code>.
 <ul>
-<li><code>self.W</code>: shape <code>(in_features, out_features)</code>, initialised to <code>randn * 0.01</code> (small random values break the symmetry between units).</li>
+<li><code>self.W</code>: shape <code>(in_features, out_features)</code>, drawn from a standard normal and scaled down by a factor of 100 (small random values break the symmetry between units).</li>
 <li><code>self.b</code>: shape <code>(out_features,)</code>, initialised to zeros.</li>
 <li><code>forward(x)</code>: <code>x</code> of shape <code>(batch, in_features)</code> returns <code>(batch, out_features)</code>.</li>
 </ul>
 </li>
-<li><strong><code>ReLU</code></strong>: <code>forward(x)</code> returns <code>max(0, x)</code> element-wise, same shape.</li>
+<li><strong><code>ReLU</code></strong>: <code>forward(x)</code> replaces negative entries with 0 and leaves the rest unchanged, same shape.</li>
 <li><strong><code>Sequential(*layers)</code></strong>: <code>forward(x)</code> passes <code>x</code> through the layers in order and returns the last output.</li>
-<li><strong><code>create_mlp(input_dim, hidden_dim, output_dim)</code></strong> returns <code>Sequential(Linear(input_dim, hidden_dim), ReLU(), Linear(hidden_dim, output_dim))</code>.</li>
+<li><strong><code>create_mlp(input_dim, hidden_dim, output_dim)</code></strong> returns your <code>Sequential</code> holding a linear layer, a ReLU and a second linear layer. It maps <code>(batch, input_dim)</code> to <code>(batch, output_dim)</code> through <code>hidden_dim</code> units.</li>
 </ul>
 <p>A 2-layer MLP has <code>input_dim*hidden_dim + hidden_dim + hidden_dim*output_dim + output_dim</code> parameters: 325 for <code>(10, 20, 5)</code>.</p>
 <h3>Track Differences</h3>
@@ -136,8 +136,8 @@ class Linear:
     &quot;&quot;&quot;Linear layer: Y = X @ W + b&quot;&quot;&quot;
 
     def __init__(self, in_features: int, out_features: int):
-        # Create self.W (in_features, out_features) with np.random.randn(...) * 0.01
-        # and self.b (out_features,) with zeros
+        # Create self.W (in_features, out_features), small random values,
+        # and self.b (out_features,), zeros
         # Your code here
         pass
 

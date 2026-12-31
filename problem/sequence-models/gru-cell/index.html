@@ -81,13 +81,13 @@
     </script>
     <style>#boot-splash{z-index:9999;background:#f9fafb;justify-content:center;align-items:center;transition:opacity .2s;animation:.3s 8s forwards boot-hide;display:flex;position:fixed;inset:0}html.dark #boot-splash{background:#0c0f14}#boot-splash span{border:3px solid #6c5ce740;border-top-color:#6c5ce7;border-radius:50%;width:28px;height:28px;animation:.8s linear infinite boot-spin}@keyframes boot-spin{to{transform:rotate(360deg)}}@keyframes boot-hide{to{opacity:0;visibility:hidden}}</style>
     <noscript><style>#boot-splash{display:none}</style></noscript>
-    <script type="module" crossorigin src="/assets/index-B1WOhv4i.js"></script>
+    <script type="module" crossorigin src="/assets/index-BEUv-dWP.js"></script>
     <link rel="modulepreload" crossorigin href="/assets/rolldown-runtime-BLXQ4ufn.js">
     <link rel="modulepreload" crossorigin href="/assets/vendor-editor-wdsf-bJZ.js">
     <link rel="modulepreload" crossorigin href="/assets/vendor-react-DJVwNNaf.js">
     <link rel="modulepreload" crossorigin href="/assets/vendor-firebase-Bokn20pp.js">
-    <link rel="modulepreload" crossorigin href="/assets/problem-data-ZBb7mrxt.js">
-    <link rel="stylesheet" crossorigin href="/assets/index-P3BS0mi1.css">
+    <link rel="modulepreload" crossorigin href="/assets/problem-data-DP_O82_h.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-EsSyQpEm.css">
   <title>GRU Cell - Sequence Models | ML Grind</title>
 <meta name="description" content="Implement GRU Cell from scratch in NumPy or PyTorch. A medium exercise with examples, hints and tests that run in your browser. No install or account needed." data-rh="true" />
 <link rel="canonical" href="https://mlgrind.dev/problem/sequence-models/gru-cell" data-rh="true" />
@@ -109,19 +109,18 @@
 <h3>Background</h3>
 <p>The GRU (Cho et al., 2014) merges the LSTM&#x27;s cell and hidden state into one vector and uses two gates instead of three. It has 3 weight blocks instead of 4 (25% fewer parameters) and usually trains about as well. Its update rule is a learned interpolation between the old state and a candidate.</p>
 <h3>Formula</h3>
-<pre><code class="language-text">gi = x @ W_ih.T + b_ih              # (N, 3H), split into  i_r, i_z, i_n
-gh = h_prev @ W_hh.T + b_hh         # (N, 3H), split into  h_r, h_z, h_n
-
-r = sigmoid(i_r + h_r)              # reset gate
-z = sigmoid(i_z + h_z)              # update gate
-n = tanh(i_n + r * h_n)             # candidate state
-h = (1 - z) * n + z * h_prev
+<p>For one example, with <code>σ</code> the sigmoid and <code>⊙</code> the element-wise product:</p>
+<pre><code class="language-text">r  = σ( W_ir x + b_ir + W_hr h + b_hr )            reset
+z  = σ( W_iz x + b_iz + W_hz h + b_hz )            update
+n  = tanh( W_in x + b_in + r ⊙ (W_hn h + b_hn) )   candidate
+h&#x27; = (1 − z) ⊙ n + z ⊙ h                           new state
 </code></pre>
+<p>Your function gets a batch, with one example per <strong>row</strong>, and the three weight blocks of each kind stacked into one matrix.</p>
 <h3>Conventions to get right</h3>
 <ul>
-<li><strong>Gate order <code>r, z, n</code></strong> along the first axis of the weights (rows <code>0:H</code>, <code>H:2H</code>, <code>2H:3H</code>), as in <code>nn.GRUCell.weight_ih</code> / <code>weight_hh</code>. Weights are <code>(out, in)</code>, hence <code>.T</code>.</li>
-<li><strong>The update gate <code>z</code> keeps the old state</strong>: <code>z = 1</code> copies <code>h_prev</code>, <code>z = 0</code> takes the candidate <code>n</code>. Some papers swap the roles of <code>z</code> and <code>1 - z</code>; PyTorch uses the form above.</li>
-<li><strong>Reset gate placement</strong>: <code>r</code> multiplies <code>h_n = h_prev @ W_hn.T + b_hn</code>, <strong>including the bias <code>b_hn</code></strong>, <em>after</em> the matrix product. The original paper computes <code>(r * h_prev) @ W_hn.T</code> instead, which gives different numbers. Follow PyTorch. This is why the input and hidden projections must stay separate (you can&#x27;t add <code>gi + gh</code> before splitting).</li>
+<li><strong>Gate order <code>r, z, n</code></strong> along the first axis of the weights and biases (rows <code>0:H</code>, <code>H:2H</code>, <code>2H:3H</code>), as in <code>nn.GRUCell.weight_ih</code> / <code>weight_hh</code>. Weights are stored as <code>(out, in)</code>, so check the orientation of your matrix products.</li>
+<li><strong>The update gate <code>z</code> keeps the old state</strong>: <code>z = 1</code> copies the old state, <code>z = 0</code> takes the candidate. Some papers swap the roles of <code>z</code> and <code>1 - z</code>; PyTorch uses the form above.</li>
+<li><strong>Reset gate placement</strong>: <code>r</code> multiplies the whole hidden projection, <strong>including its bias <code>b_hn</code></strong>, <em>after</em> the matrix product. The original paper applies <code>r</code> to <code>h</code> before the product instead, which gives different numbers. Follow PyTorch. What does this mean for adding the input and hidden projections together early?</li>
 </ul>
 <h3>Inputs</h3>
 <table><thead><tr><th>Tensor</th><th>Shape</th></tr></thead><tbody><tr><td><code>x</code></td><td><code>(N, D)</code></td></tr><tr><td><code>h_prev</code></td><td><code>(N, H)</code></td></tr><tr><td><code>W_ih</code></td><td><code>(3H, D)</code></td></tr><tr><td><code>W_hh</code></td><td><code>(3H, H)</code></td></tr><tr><td><code>b_ih</code>, <code>b_hh</code></td><td><code>(3H,)</code></td></tr></tbody></table>

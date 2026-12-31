@@ -80,13 +80,13 @@
     </script>
     <style>#boot-splash{z-index:9999;background:#f9fafb;justify-content:center;align-items:center;transition:opacity .2s;animation:.3s 8s forwards boot-hide;display:flex;position:fixed;inset:0}html.dark #boot-splash{background:#0c0f14}#boot-splash span{border:3px solid #6c5ce740;border-top-color:#6c5ce7;border-radius:50%;width:28px;height:28px;animation:.8s linear infinite boot-spin}@keyframes boot-spin{to{transform:rotate(360deg)}}@keyframes boot-hide{to{opacity:0;visibility:hidden}}</style>
     <noscript><style>#boot-splash{display:none}</style></noscript>
-    <script type="module" crossorigin src="/assets/index-B1WOhv4i.js"></script>
+    <script type="module" crossorigin src="/assets/index-BEUv-dWP.js"></script>
     <link rel="modulepreload" crossorigin href="/assets/rolldown-runtime-BLXQ4ufn.js">
     <link rel="modulepreload" crossorigin href="/assets/vendor-editor-wdsf-bJZ.js">
     <link rel="modulepreload" crossorigin href="/assets/vendor-react-DJVwNNaf.js">
     <link rel="modulepreload" crossorigin href="/assets/vendor-firebase-Bokn20pp.js">
-    <link rel="modulepreload" crossorigin href="/assets/problem-data-ZBb7mrxt.js">
-    <link rel="stylesheet" crossorigin href="/assets/index-P3BS0mi1.css">
+    <link rel="modulepreload" crossorigin href="/assets/problem-data-DP_O82_h.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-EsSyQpEm.css">
   <title>Broadcasting Operations - NumPy Fundamentals | ML Grind</title>
 <meta name="description" content="Implement Broadcasting Operations from scratch in NumPy or PyTorch. A medium exercise with examples, hints and tests that run in your browser. No install or account needed." data-rh="true" />
 <link rel="canonical" href="https://mlgrind.dev/problem/numpy-fundamentals/numpy-broadcasting" data-rh="true" />
@@ -113,7 +113,7 @@
 <li>Each pair of dimensions must be equal, or one of them must be 1. A missing leading dimension counts as 1.</li>
 <li>Dimensions of size 1 are stretched to match the other array.</li>
 </ol>
-<table><thead><tr><th>Operation</th><th>Shapes</th><th>Result</th></tr></thead><tbody><tr><td><code>arr - arr.mean(axis=1, keepdims=True)</code></td><td><code>(m, n)</code> and <code>(m, 1)</code></td><td><code>(m, n)</code></td></tr><tr><td><code>arr - arr.mean(axis=0)</code></td><td><code>(m, n)</code> and <code>(n,)</code></td><td><code>(m, n)</code></td></tr><tr><td><code>arr + bias</code></td><td><code>(m, n)</code> and <code>(n,)</code></td><td><code>(m, n)</code></td></tr><tr><td><code>arr * scale</code></td><td><code>(m, n)</code> and <code>(m, 1)</code></td><td><code>(m, n)</code></td></tr></tbody></table>
+<table><thead><tr><th>Left</th><th>Right</th><th>Result</th></tr></thead><tbody><tr><td><code>(3, 4)</code></td><td><code>(4,)</code></td><td><code>(3, 4)</code>: the vector is applied to every row</td></tr><tr><td><code>(3, 4)</code></td><td><code>(3, 1)</code></td><td><code>(3, 4)</code>: one value per row</td></tr><tr><td><code>(3, 4)</code></td><td><code>(3,)</code></td><td>error: 4 and 3 don&#x27;t match</td></tr></tbody></table>
 <h3>Inputs</h3>
 <ul>
 <li><code>arr</code>: 2D numeric array of shape <code>(m, n)</code>, e.g. <code>(3, 4)</code></li>
@@ -123,15 +123,15 @@
 <h3>Expected Return Format</h3>
 <p>Return a dictionary with these keys. Each value is computed from the <strong>original</strong> <code>arr</code> (the operations are not chained) and has shape <code>(m, n)</code>:</p>
 <ul>
-<li><code>&#x27;row_centered&#x27;</code>: <code>arr</code> minus each row&#x27;s mean, so every row of the result has mean 0</li>
-<li><code>&#x27;col_centered&#x27;</code>: <code>arr</code> minus each column&#x27;s mean, so every column of the result has mean 0</li>
-<li><code>&#x27;biased&#x27;</code>: <code>arr + bias</code>, i.e. <code>bias[j]</code> added to column <code>j</code> of every row</li>
-<li><code>&#x27;scaled&#x27;</code>: <code>arr * scale</code>, i.e. row <code>i</code> multiplied by <code>scale[i, 0]</code></li>
+<li><code>&#x27;row_centered&#x27;</code>: every row shifted so that its mean is 0</li>
+<li><code>&#x27;col_centered&#x27;</code>: every column shifted so that its mean is 0</li>
+<li><code>&#x27;biased&#x27;</code>: <code>bias[j]</code> added to column <code>j</code> of every row</li>
+<li><code>&#x27;scaled&#x27;</code>: row <code>i</code> multiplied by <code>scale[i, 0]</code></li>
 </ul>
 <h3>Edge cases and conventions</h3>
 <ul>
 <li>Means are floats, so the centred outputs are float even for integer input.</li>
-<li><code>arr.mean(axis=1)</code> has shape <code>(m,)</code>. Subtracting it from an <code>(m, n)</code> array either fails (when <code>m != n</code>) or, for a square matrix, silently subtracts along the <strong>wrong axis</strong>. Keep the reduced axis with <code>keepdims=True</code>.</li>
+<li>Reducing over an axis removes it, so the row means come out with shape <code>(m,)</code>. Combining that with an <code>(m, n)</code> array either fails (when <code>m != n</code>) or, for a square matrix, silently works along the <strong>wrong axis</strong>. Check it against rule 1 and decide what shape you need.</li>
 </ul>
 <h3>Constraints</h3>
 <p>Use broadcasting; no Python loops, <code>np.tile</code> or <code>np.repeat</code>.</p>
@@ -160,10 +160,10 @@ def broadcasting_ops(arr: np.ndarray, bias: np.ndarray, scale: np.ndarray) -&gt;
 
     Returns:
         dict with keys (each computed from the original arr, shape (m, n)):
-            &#x27;row_centered&#x27;: arr minus each row&#x27;s mean
-            &#x27;col_centered&#x27;: arr minus each column&#x27;s mean
-            &#x27;biased&#x27;:       arr + bias (bias added to every row)
-            &#x27;scaled&#x27;:       arr * scale (row i multiplied by scale[i, 0])
+            &#x27;row_centered&#x27;: each row shifted to mean 0
+            &#x27;col_centered&#x27;: each column shifted to mean 0
+            &#x27;biased&#x27;:       bias[j] added to column j of every row
+            &#x27;scaled&#x27;:       row i multiplied by scale[i, 0]
     &quot;&quot;&quot;
     # Your code here
     pass

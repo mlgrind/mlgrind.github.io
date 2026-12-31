@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+  <head>
+<script>history.replaceState(null,"",location.pathname.replace(/\/+$/,"")+location.search+location.hash)</script>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+    <!-- Primary Meta Tags -->
+    
+    
+    
+    <meta name="keywords" content="machine learning, ML, deep learning, neural networks, Python, NumPy, transformers, CNN, PyTorch, coding practice, interview prep, AI, artificial intelligence, learn ML, ML tutorials" />
+    <meta name="author" content="Siddharth Choudhary" />
+    <meta name="robots" content="index, follow" />
+    
+
+    <!-- Copyright -->
+    <meta name="copyright" content="Copyright 2024-2026 Siddharth Choudhary. All rights reserved." />
+    <meta name="rights" content="Educational content may not be reproduced without permission." />
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website" />
+    
+    
+    
+    
+    <meta property="og:site_name" content="ML Grind" />
+
+    <!-- Twitter -->
+    
+    
+    
+    
+    
+
+    <!-- Structured Data - Course/Learning Platform -->
+    
+    
+
+    <!-- Google Analytics (gtag.js) -->
+    <script>
+      (function() {
+        try {
+          if (navigator.doNotTrack === '1' || localStorage.getItem('mlgrind-analytics-disabled') === 'true') return;
+        } catch (_) { return; }
+        if (location.hostname === 'localhost' || location.hostname === '127.0.0.1') return;
+        window.dataLayer = window.dataLayer || [];
+        window.gtag = function(){dataLayer.push(arguments);};
+        gtag('js', new Date());
+        var config = {send_page_view: false, page_location: location.origin + location.pathname, allow_google_signals: false, allow_ad_personalization_signals: false};
+        var campaign = new URLSearchParams(location.search);
+        var fields = {utm_source: 'campaign_source', utm_medium: 'campaign_medium', utm_campaign: 'campaign_name', utm_content: 'campaign_content'};
+        Object.keys(fields).forEach(function(key) {
+          var value = campaign.get(key);
+          if (value && /^[a-zA-Z0-9_-]{1,64}$/.test(value)) config[fields[key]] = value;
+        });
+        gtag('config', 'G-08K80C8WQX', config);
+        var script = document.createElement('script');
+        script.async = true;
+        script.src = 'https://www.googletagmanager.com/gtag/js?id=G-08K80C8WQX';
+        document.head.appendChild(script);
+      })();
+    </script>
+
+    <!-- Single Page Apps for GitHub Pages -->
+    <script type="text/javascript">
+      (function(l) {
+        if (l.search[1] === '/' ) {
+          var decoded = l.search.slice(1).split('&').map(function(s) {
+            return s.replace(/~and~/g, '&')
+          }).join('?');
+          window.history.replaceState(null, null,
+              l.pathname.slice(0, -1) + decoded + l.hash
+          );
+        }
+      }(window.location))
+    </script>
+    <style>#boot-splash{z-index:9999;background:#f9fafb;justify-content:center;align-items:center;transition:opacity .2s;animation:.3s 8s forwards boot-hide;display:flex;position:fixed;inset:0}html.dark #boot-splash{background:#0c0f14}#boot-splash span{border:3px solid #6c5ce740;border-top-color:#6c5ce7;border-radius:50%;width:28px;height:28px;animation:.8s linear infinite boot-spin}@keyframes boot-spin{to{transform:rotate(360deg)}}@keyframes boot-hide{to{opacity:0;visibility:hidden}}</style>
+    <noscript><style>#boot-splash{display:none}</style></noscript>
+    <script type="module" crossorigin src="/assets/index-BEUv-dWP.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/rolldown-runtime-BLXQ4ufn.js">
+    <link rel="modulepreload" crossorigin href="/assets/vendor-editor-wdsf-bJZ.js">
+    <link rel="modulepreload" crossorigin href="/assets/vendor-react-DJVwNNaf.js">
+    <link rel="modulepreload" crossorigin href="/assets/vendor-firebase-Bokn20pp.js">
+    <link rel="modulepreload" crossorigin href="/assets/problem-data-DP_O82_h.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-EsSyQpEm.css">
+  <title>Outlier Cleaning and Top-k - NumPy Fundamentals | ML Grind</title>
+<meta name="description" content="Implement Outlier Cleaning and Top-k from scratch in NumPy or PyTorch. A hard exercise with examples, hints and tests that run in your browser. No install or account needed." data-rh="true" />
+<link rel="canonical" href="https://mlgrind.dev/problem/numpy-fundamentals/numpy-outlier-top-k" data-rh="true" />
+<meta property="og:title" content="Outlier Cleaning and Top-k - NumPy Fundamentals | ML Grind" data-rh="true" />
+<meta property="og:description" content="Implement Outlier Cleaning and Top-k from scratch in NumPy or PyTorch. A hard exercise with examples, hints and tests that run in your browser. No install or account needed." data-rh="true" />
+<meta property="og:url" content="https://mlgrind.dev/problem/numpy-fundamentals/numpy-outlier-top-k" data-rh="true" />
+<meta property="og:image" content="https://mlgrind.dev/og-card.png" />
+<meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Outlier Cleaning and Top-k - NumPy Fundamentals | ML Grind" data-rh="true" />
+<meta name="twitter:description" content="Implement Outlier Cleaning and Top-k from scratch in NumPy or PyTorch. A hard exercise with examples, hints and tests that run in your browser. No install or account needed." data-rh="true" />
+<meta name="twitter:image" content="https://mlgrind.dev/og-card.png" />
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Outlier Cleaning and Top-k - NumPy Fundamentals","description":"Implement Outlier Cleaning and Top-k from scratch in NumPy or PyTorch. A hard exercise with examples, hints and tests that run in your browser. No install or account needed.","url":"https://mlgrind.dev/problem/numpy-fundamentals/numpy-outlier-top-k","isAccessibleForFree":true,"inLanguage":"en"}</script></head>
+  <body>
+    <div id="boot-splash" aria-hidden="true"><span></span></div>
+    <div id="root"><div class="min-h-screen bg-gray-50 dark:bg-dark-900 text-gray-900 dark:text-dark-100"><header class="p-6 border-b border-gray-200 dark:border-dark-500"><a href="/" class="font-semibold text-xl">ML Grind</a><nav class="flex flex-wrap gap-5 mt-3 text-sm"><a href="/">Curriculum</a><a href="/challenge">Seven-day challenge</a><a href="/scratchpad">Python scratchpad</a></nav></header><main class="max-w-4xl mx-auto p-6 space-y-6"><h1 class="font-display text-4xl">Outlier Cleaning and Top-k - NumPy Fundamentals</h1><p class="text-lg text-gray-600 dark:text-dark-200">Implement Outlier Cleaning and Top-k from scratch in NumPy or PyTorch. A hard exercise with examples, hints and tests that run in your browser. No install or account needed.</p><div class="prose dark:prose-invert max-w-none"><h2>Outlier Cleaning and Top-k</h2>
+<h3>What you&#x27;ll build</h3>
+<p>A function <code>clean_and_rank(X, z_max, k)</code> that removes extreme values from a feature matrix, standardises what is left, and reports the <code>k</code> most unusual features of every sample. This is the chapter&#x27;s challenge: it combines indexing, broadcasting, aggregation and masking, and it doesn&#x27;t tell you which functions to use.</p>
+<h3>Background</h3>
+<p>One broken sensor reading can stretch a feature&#x27;s standard deviation so far that every normal value looks like 0 after standardisation. Pipelines therefore clean each feature before scaling it. Ranking features by how far they sit from the mean is then a simple way to explain why a sample looks unusual.</p>
+<h3>Steps</h3>
+<ol>
+<li><strong>Find outliers.</strong> An entry is an outlier if its distance from its column&#x27;s mean is <strong>strictly greater</strong> than <code>z_max</code> times its column&#x27;s standard deviation. Use the statistics of the original <code>X</code>.</li>
+<li><strong>Clean.</strong> Replace each outlier with the mean of the entries in its column that are <strong>not</strong> outliers.</li>
+<li><strong>Standardise.</strong> Compute the mean and standard deviation of each cleaned column, and use them to give the column mean 0 and standard deviation 1.</li>
+<li><strong>Rank.</strong> In each row, find the <code>k</code> columns whose standardised values are largest <strong>in absolute value</strong>.</li>
+</ol>
+<h3>Inputs</h3>
+<ul>
+<li><code>X</code>: 2D numeric array of shape <code>(n, d)</code>, one row per sample</li>
+<li><code>z_max</code>: float, at least 1</li>
+<li><code>k</code>: integer, <code>1 &lt;= k &lt;= d</code></li>
+</ul>
+<h3>Expected Return Format</h3>
+<p>Return a dictionary with these keys:</p>
+<ul>
+<li><code>&#x27;outliers&#x27;</code>: boolean array <code>(n, d)</code>, True where the entry is an outlier</li>
+<li><code>&#x27;cleaned&#x27;</code>: float array <code>(n, d)</code>, the result of step 2</li>
+<li><code>&#x27;standardized&#x27;</code>: float array <code>(n, d)</code>, the result of step 3</li>
+<li><code>&#x27;top_idx&#x27;</code>: integer array <code>(n, k)</code>, the column indices from step 4, largest first</li>
+<li><code>&#x27;top_values&#x27;</code>: float array <code>(n, k)</code>, the standardised values at those indices, <strong>with their sign</strong></li>
+</ul>
+<h3>Edge cases and conventions</h3>
+<ul>
+<li>All standard deviations are population ones (divide by <code>n</code>).</li>
+<li>A cleaned column whose standard deviation is below <code>1e-12</code> is constant: its standardised values are all 0.</li>
+<li>Ties in absolute value go to the <strong>lower</strong> column index.</li>
+<li><code>X</code> may hold integers (in the NumPy track), but a replacement value usually isn&#x27;t one.</li>
+<li>Don&#x27;t modify <code>X</code>.</li>
+</ul>
+<h3>Constraints</h3>
+<p>No Python loops or comprehensions.</p>
+<h3>Follow-up</h3>
+<ul>
+<li>The outliers themselves inflate the mean and standard deviation used to detect them. With <code>n</code> samples, no entry can be more than <code>(n - 1) / sqrt(n)</code> standard deviations from the mean. What does that say about <code>z_max = 3</code> on 10 samples?</li>
+<li>Which statistics could you use in step 1 that a single extreme value can&#x27;t move much?</li>
+<li>For <code>d</code> in the millions and a small <code>k</code>, how would you avoid sorting every row?</li>
+</ul></div><h2 class="text-2xl">Examples</h2><div><pre class="overflow-auto">Input: clean_and_rank(np.array([[1, 10], [2, 20], [3, 30], [4, 40], [5, 50], [100, 60]]), 2.0, 1)[&quot;cleaned&quot;][5]
+Output: [3.0, 60.0]</pre><p>100 is more than 2 standard deviations from its column mean, so it becomes the mean of 1, 2, 3, 4 and 5. Nothing in the second column is an outlier.</p></div><div><pre class="overflow-auto">Input: clean_and_rank(np.array([[1, 5, 0], [2, 1, 9], [4, 2, 3]]), 2.0, 2)[&quot;top_idx&quot;]
+Output: [[1, 0], [2, 1], [0, 1]]</pre><p>Each row lists its two most unusual columns, the most unusual first.</p></div><h2 id="practice" class="text-2xl">Practice in Python</h2><pre class="overflow-auto p-4 bg-gray-100 dark:bg-dark-800">import numpy as np
+
+def clean_and_rank(X: np.ndarray, z_max: float, k: int) -&gt; dict:
+    &quot;&quot;&quot;
+    Replace outliers per column, standardise, and rank features per row.
+
+    Args:
+        X:     2D array of shape (n, d), one row per sample
+        z_max: an entry further than z_max standard deviations from its
+               column mean is an outlier
+        k:     number of features to report per row, 1 &lt;= k &lt;= d
+
+    Returns:
+        dict with keys:
+            &#x27;outliers&#x27;:     bool (n, d)
+            &#x27;cleaned&#x27;:      float (n, d)
+            &#x27;standardized&#x27;: float (n, d)
+            &#x27;top_idx&#x27;:      int (n, k), largest absolute value first
+            &#x27;top_values&#x27;:   float (n, k), signed values at top_idx
+    &quot;&quot;&quot;
+    # Your code here
+    pass
+</pre><p>The interactive editor loads with Python and NumPy. Run your implementation against 9 tests, or use the progressive hints.</p><p><a href="/section/numpy-fundamentals">More exercises in this section →</a></p><noscript><p>JavaScript is required to execute Python, save progress, and use the interactive editor. Exercise descriptions and examples remain available here.</p></noscript></main><footer class="p-6 text-sm"><a href="https://itzsid.github.io/" target="_blank" rel="noopener noreferrer">Siddharth Choudhary</a> · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a> · <a href="https://github.com/mlgrind/mlgrind.github.io">GitHub</a></footer></div></div>
+    <script>
+      // Apply theme before React loads to prevent flash
+      (function() {
+        var saved = null;
+        try { saved = localStorage.getItem('ml-lab-dark-mode'); } catch (_) {}
+        if (saved === 'false') {
+          document.documentElement.classList.remove('dark');
+        }
+      })();
+    </script>
+  </body>
+</html>

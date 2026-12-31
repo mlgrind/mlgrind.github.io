@@ -80,13 +80,13 @@
     </script>
     <style>#boot-splash{z-index:9999;background:#f9fafb;justify-content:center;align-items:center;transition:opacity .2s;animation:.3s 8s forwards boot-hide;display:flex;position:fixed;inset:0}html.dark #boot-splash{background:#0c0f14}#boot-splash span{border:3px solid #6c5ce740;border-top-color:#6c5ce7;border-radius:50%;width:28px;height:28px;animation:.8s linear infinite boot-spin}@keyframes boot-spin{to{transform:rotate(360deg)}}@keyframes boot-hide{to{opacity:0;visibility:hidden}}</style>
     <noscript><style>#boot-splash{display:none}</style></noscript>
-    <script type="module" crossorigin src="/assets/index-B1WOhv4i.js"></script>
+    <script type="module" crossorigin src="/assets/index-BEUv-dWP.js"></script>
     <link rel="modulepreload" crossorigin href="/assets/rolldown-runtime-BLXQ4ufn.js">
     <link rel="modulepreload" crossorigin href="/assets/vendor-editor-wdsf-bJZ.js">
     <link rel="modulepreload" crossorigin href="/assets/vendor-react-DJVwNNaf.js">
     <link rel="modulepreload" crossorigin href="/assets/vendor-firebase-Bokn20pp.js">
-    <link rel="modulepreload" crossorigin href="/assets/problem-data-ZBb7mrxt.js">
-    <link rel="stylesheet" crossorigin href="/assets/index-P3BS0mi1.css">
+    <link rel="modulepreload" crossorigin href="/assets/problem-data-DP_O82_h.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-EsSyQpEm.css">
   <title>MLP Forward &amp; Backward Pass - Neural Networks | ML Grind</title>
 <meta name="description" content="Implement MLP Forward &amp; Backward Pass from scratch in NumPy or PyTorch. A hard exercise with examples, hints and tests that run in your browser. No install or account needed." data-rh="true" />
 <link rel="canonical" href="https://mlgrind.dev/problem/neural-networks/mlp-forward-backward" data-rh="true" />
@@ -111,23 +111,18 @@
 <pre><code class="language-text">X (m, n_features) -&gt; [W1, b1] -&gt; ReLU -&gt; (m, n_hidden) -&gt; [W2, b2] -&gt; softmax -&gt; (m, n_classes)
 </code></pre>
 <h3>Forward pass</h3>
-<pre><code class="language-text">Z1 = X @ W1 + b1          # (m, n_hidden)
-A1 = relu(Z1)             # (m, n_hidden)
-Z2 = A1 @ W2 + b2         # (m, n_classes), the logits
-output = softmax(Z2)      # row-wise probabilities
-cache = (X, Z1, A1, Z2, W1, W2)
-</code></pre>
+<p>Follow the diagram. Call the values before the ReLU <code>Z1</code>, the values after it <code>A1</code>, and the logits <code>Z2</code>. The output is the softmax of the logits, taken over each row. Keep <code>(X, Z1, A1, Z2, W1, W2)</code> as the cache: the backward pass needs them.</p>
 <h3>Backward pass</h3>
-<p>The loss is the mean cross-entropy <code>L = -(1/m) * sum(Y * log(output))</code>, with <code>Y</code> one-hot. Softmax followed by cross-entropy has a famously simple gradient with respect to the logits, <code>output - Y</code> (per example; the <code>1/m</code> comes from the mean):</p>
-<pre><code class="language-text">dZ2 = output - Y                      # (m, n_classes)
-dW2 = (1/m) * A1.T @ dZ2              # (n_hidden, n_classes)
-db2 = (1/m) * sum(dZ2, axis=0)        # (n_classes,)
-dA1 = dZ2 @ W2.T                      # (m, n_hidden)
-dZ1 = dA1 * (Z1 &gt; 0)                  # ReLU passes gradient only where Z1 &gt; 0
-dW1 = (1/m) * X.T @ dZ1               # (n_features, n_hidden)
-db1 = (1/m) * sum(dZ1, axis=0)        # (n_hidden,)
+<p>The loss is the mean cross-entropy over the batch, with <code>Y</code> one-hot:</p>
+<pre><code class="language-text">L = −(1/m) Σ_i Σ_c  Y_ic · log(output_ic)
 </code></pre>
-<p>Every gradient has the same shape as its parameter: a quick sanity check.</p>
+<p>Start from one known result: for a single example, the gradient of softmax followed by cross-entropy with respect to the logits is <strong>the predicted probabilities minus the one-hot label</strong>. Derive the rest with the chain rule, moving from the output back to the input:</p>
+<ol>
+<li>For an affine layer <code>Z = A W + b</code>, how does the loss change with <code>W</code>, with <code>b</code>, and with the layer&#x27;s input <code>A</code>?</li>
+<li>For the ReLU, which units let the gradient through?</li>
+<li>Repeat step 1 for the first layer.</li>
+</ol>
+<p>Every gradient has the same shape as its parameter. If a shape doesn&#x27;t fit, a transpose or a sum over the batch is missing.</p>
 <h3>Inputs</h3>
 <ul>
 <li><code>X</code>: <code>(m, n_features)</code>; <code>W1</code>: <code>(n_features, n_hidden)</code>; <code>b1</code>: <code>(n_hidden,)</code>; <code>W2</code>: <code>(n_hidden, n_classes)</code>; <code>b2</code>: <code>(n_classes,)</code></li>

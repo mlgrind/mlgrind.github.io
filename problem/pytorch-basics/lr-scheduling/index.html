@@ -81,13 +81,13 @@
     </script>
     <style>#boot-splash{z-index:9999;background:#f9fafb;justify-content:center;align-items:center;transition:opacity .2s;animation:.3s 8s forwards boot-hide;display:flex;position:fixed;inset:0}html.dark #boot-splash{background:#0c0f14}#boot-splash span{border:3px solid #6c5ce740;border-top-color:#6c5ce7;border-radius:50%;width:28px;height:28px;animation:.8s linear infinite boot-spin}@keyframes boot-spin{to{transform:rotate(360deg)}}@keyframes boot-hide{to{opacity:0;visibility:hidden}}</style>
     <noscript><style>#boot-splash{display:none}</style></noscript>
-    <script type="module" crossorigin src="/assets/index-B1WOhv4i.js"></script>
+    <script type="module" crossorigin src="/assets/index-BEUv-dWP.js"></script>
     <link rel="modulepreload" crossorigin href="/assets/rolldown-runtime-BLXQ4ufn.js">
     <link rel="modulepreload" crossorigin href="/assets/vendor-editor-wdsf-bJZ.js">
     <link rel="modulepreload" crossorigin href="/assets/vendor-react-DJVwNNaf.js">
     <link rel="modulepreload" crossorigin href="/assets/vendor-firebase-Bokn20pp.js">
-    <link rel="modulepreload" crossorigin href="/assets/problem-data-ZBb7mrxt.js">
-    <link rel="stylesheet" crossorigin href="/assets/index-P3BS0mi1.css">
+    <link rel="modulepreload" crossorigin href="/assets/problem-data-DP_O82_h.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-EsSyQpEm.css">
   <title>Learning Rate Scheduling - PyTorch Basics | ML Grind</title>
 <meta name="description" content="Implement Learning Rate Scheduling from scratch in NumPy or PyTorch. A medium exercise with examples, hints and tests that run in your browser. No install or account needed." data-rh="true" />
 <link rel="canonical" href="https://mlgrind.dev/problem/pytorch-basics/lr-scheduling" data-rh="true" />
@@ -107,14 +107,12 @@
 <p><strong>What you&#x27;ll build:</strong> <code>lr_schedule(step, warmup_steps, total_steps, base_lr, min_lr)</code>, the learning rate at a given step under <strong>linear warmup followed by cosine decay</strong>.</p>
 <h3>Background</h3>
 <p>A fixed learning rate is rarely best. Early in training, Adam&#x27;s second-moment estimates are noisy and large updates can destabilise the model, so the rate is <strong>warmed up</strong> from 0. Later, smaller steps let the model settle into a minimum, so the rate is <strong>decayed</strong>. Warmup + cosine decay is the standard schedule for transformers (GPT-3, LLaMA, ViT).</p>
-<h3>Formula</h3>
-<pre><code class="language-text">if step &lt; warmup_steps:                       # linear warmup, 0 -&gt; base_lr
-    lr = base_lr * step / warmup_steps
-else:                                         # cosine decay, base_lr -&gt; min_lr
-    progress = (step - warmup_steps) / (total_steps - warmup_steps)    # 0 -&gt; 1
-    lr = min_lr + 0.5 * (base_lr - min_lr) * (1 + cos(π * progress))
-</code></pre>
-<p>At <code>progress = 0</code> the cosine term is 1 (<code>lr = base_lr</code>), at <code>0.5</code> it is 0 (half way between the two), at <code>1</code> it is -1 (<code>lr = min_lr</code>).</p>
+<h3>The schedule</h3>
+<ul>
+<li><strong>Warmup</strong> (<code>step &lt; warmup_steps</code>): the rate rises in a straight line, from 0 at step 0 to <code>base_lr</code> at <code>warmup_steps</code>.</li>
+<li><strong>Cosine decay</strong> (from <code>warmup_steps</code> on): the rate follows half a cosine wave, from <code>base_lr</code> at <code>warmup_steps</code> down to <code>min_lr</code> at <code>total_steps</code>. It is flat at both ends and steepest in the middle, and half way through the decay it is exactly half way between <code>base_lr</code> and <code>min_lr</code>.</li>
+</ul>
+<p>Work out the decay formula yourself: <code>cos</code> goes from 1 to -1 as its argument goes from 0 to π. First turn the step into a progress value from 0 to 1, then shift and scale the cosine so that it runs from <code>base_lr</code> to <code>min_lr</code>.</p>
 <h3>Inputs</h3>
 <ul>
 <li><code>step</code>: integer in <code>[0, total_steps]</code>.</li>

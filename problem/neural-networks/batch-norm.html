@@ -80,13 +80,13 @@
     </script>
     <style>#boot-splash{z-index:9999;background:#f9fafb;justify-content:center;align-items:center;transition:opacity .2s;animation:.3s 8s forwards boot-hide;display:flex;position:fixed;inset:0}html.dark #boot-splash{background:#0c0f14}#boot-splash span{border:3px solid #6c5ce740;border-top-color:#6c5ce7;border-radius:50%;width:28px;height:28px;animation:.8s linear infinite boot-spin}@keyframes boot-spin{to{transform:rotate(360deg)}}@keyframes boot-hide{to{opacity:0;visibility:hidden}}</style>
     <noscript><style>#boot-splash{display:none}</style></noscript>
-    <script type="module" crossorigin src="/assets/index-B1WOhv4i.js"></script>
+    <script type="module" crossorigin src="/assets/index-BEUv-dWP.js"></script>
     <link rel="modulepreload" crossorigin href="/assets/rolldown-runtime-BLXQ4ufn.js">
     <link rel="modulepreload" crossorigin href="/assets/vendor-editor-wdsf-bJZ.js">
     <link rel="modulepreload" crossorigin href="/assets/vendor-react-DJVwNNaf.js">
     <link rel="modulepreload" crossorigin href="/assets/vendor-firebase-Bokn20pp.js">
-    <link rel="modulepreload" crossorigin href="/assets/problem-data-ZBb7mrxt.js">
-    <link rel="stylesheet" crossorigin href="/assets/index-P3BS0mi1.css">
+    <link rel="modulepreload" crossorigin href="/assets/problem-data-DP_O82_h.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-EsSyQpEm.css">
   <title>Batch Normalization - Neural Networks | ML Grind</title>
 <meta name="description" content="Implement Batch Normalization from scratch in NumPy or PyTorch. A medium exercise with examples, hints and tests that run in your browser. No install or account needed." data-rh="true" />
 <link rel="canonical" href="https://mlgrind.dev/problem/neural-networks/batch-norm" data-rh="true" />
@@ -108,11 +108,11 @@
 <h3>Background</h3>
 <p>BatchNorm (Ioffe &amp; Szegedy, 2015) keeps each layer&#x27;s inputs at a stable scale, which allows higher learning rates and makes deep CNNs much easier to train. Because the statistics come from the batch, every example&#x27;s output depends slightly on the others, which also acts as a mild regulariser.</p>
 <h3>Formula</h3>
-<p>For <code>X</code> of shape <code>(batch, features)</code>, per feature <code>j</code>:</p>
-<pre><code class="language-text">1. mu_j    = mean(X[:, j])                       # batch mean,            shape (features,)
-2. var_j   = mean((X[:, j] - mu_j)^2)            # biased batch variance, shape (features,)
-3. X_norm  = (X - mu) / sqrt(var + eps)          # shape (batch, features)
-4. out     = gamma * X_norm + beta               # learned scale and shift, broadcast over rows
+<p>For <code>X</code> with <code>N</code> rows (examples), and for each feature <code>j</code>:</p>
+<pre><code class="language-text">μ_j   = (1/N) Σ_i X_ij                batch mean
+σ²_j  = (1/N) Σ_i (X_ij − μ_j)²       batch variance
+X̂_ij  = (X_ij − μ_j) / √(σ²_j + ε)   normalised
+out_ij = γ_j · X̂_ij + β_j            scale and shift
 </code></pre>
 <h3>Inputs</h3>
 <ul>
@@ -124,16 +124,16 @@
 <p>Return the tuple <code>(out, cache)</code>:</p>
 <ul>
 <li><code>out</code>: <code>(batch, features)</code>, the normalised, scaled and shifted output</li>
-<li><code>cache</code>: the tuple <code>(X, X_norm, mu, var, gamma, eps)</code>, in this order, for the backward pass</li>
+<li><code>cache</code>: the tuple <code>(X, X_norm, mu, var, gamma, eps)</code>, in this order, for the backward pass (<code>X_norm</code> is X̂, <code>mu</code> is μ and <code>var</code> is σ²)</li>
 </ul>
 <h3>Edge cases and conventions</h3>
 <ul>
-<li>Use the <strong>biased</strong> variance (divide by <code>batch</code>, NumPy&#x27;s default <code>np.var</code>), as BatchNorm does in training.</li>
+<li>Use the <strong>biased</strong> variance (divide by <code>batch</code>, not <code>batch - 1</code>), as BatchNorm does in training.</li>
 <li><code>eps</code> goes <strong>inside</strong> the square root.</li>
 <li>A constant feature has <code>var = 0</code>; <code>eps</code> keeps the division finite and <code>X_norm</code> becomes 0.</li>
 </ul>
 <h3>Constraints</h3>
-<p>NumPy only; vectorised over the batch (reduce with <code>axis=0</code>).</p>
+<p>NumPy only; vectorised, with no loops over examples or features.</p>
 <h3>Follow-up</h3>
 <ul>
 <li>At inference time BatchNorm uses running averages of <code>mu</code> and <code>var</code> collected during training. What goes wrong if you forget <code>model.eval()</code>?</li>
